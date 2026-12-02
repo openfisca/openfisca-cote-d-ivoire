@@ -1,5 +1,11 @@
 # Changelog
 
+## [#88](https://github.com/openfisca/openfisca-cote-d-ivoire/pull/88)
+
+* Ajoute le barème mensuel de l'ITS 2024 (`bareme_its.yaml`, ordonnance n° 2023-719 du
+  13 septembre 2023, art. 119 bis CGI), daté et sourcé. Non branché à une variable :
+  la bascule IGR→ITS (restructuration) reste à modéliser.
+
 ### 0.9.7 [#XX](https://github.com/openfisca/openfisca-cote-d-ivoire/pull/XX)
 
 * Amélioration technique.
