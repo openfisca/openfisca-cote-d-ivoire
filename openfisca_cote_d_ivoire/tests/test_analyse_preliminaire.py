@@ -1,5 +1,7 @@
 import logging
 
+import pytest
+
 
 from openfisca_cote_d_ivoire.input_data_builder import (
     data_is_available,
@@ -10,9 +12,12 @@ from openfisca_cote_d_ivoire.input_data_builder import (
 from openfisca_cote_d_ivoire.survey_scenarios import CoteDIvoireSurveyScenario
 
 
+DATA_MESSAGE = "Données d'enquête de Côte d'Ivoire absentes (section cote_d_ivoire de raw_data.ini)"
+
+
 def test_analyse_primaire():
     if not data_is_available:
-        return
+        pytest.skip(DATA_MESSAGE)
     year = 2017
     data = create_data_from_stata(create_dataframes = True)
     survey_scenario = CoteDIvoireSurveyScenario(

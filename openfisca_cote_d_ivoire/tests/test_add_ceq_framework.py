@@ -1,5 +1,7 @@
 
 import logging
+
+import pytest
 import sys
 
 
@@ -11,13 +13,14 @@ from openfisca_cote_d_ivoire.tests.test_survey_scenario_from_stata_data import (
     )
 
 
+DATA_MESSAGE = "Données d'enquête de Côte d'Ivoire absentes (section cote_d_ivoire de raw_data.ini)"
 log = logging.getLogger(__name__)
 
 
 def test_add_ceq_framework_to_cote_d_ivoire():
     tax_benefit_system = CoteDIvoireTaxBenefitSystem()
     if not data_is_available:
-        return
+        pytest.skip(DATA_MESSAGE)
     from openfisca_ceq.tools.tax_benefit_system_ceq_completion import add_ceq_framework
     ceq_enhanced_tax_benefit_system = add_ceq_framework(tax_benefit_system)
     data = create_data_from_stata()

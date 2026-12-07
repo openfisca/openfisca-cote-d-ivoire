@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "OpenFisca-COTE-D-IVOIRE"
+version = "1.0.0"
+description = "OpenFisca tax and benefit system for Côte d'Ivoire"
+readme = "README.md"
+license = { text = "AGPL-3.0" }
+authors = [{ name = "OpenFisca Team", email = "contact@openfisca.fr" }]
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+keywords = ["benefit", "cote d'ivoire", "microsimulation", "social", "tax"]
+dependencies = [
+    "OpenFisca-Core >= 43",
+]
+
+[project.optional-dependencies]
+survey = [
+    "OpenFisca-Survey-Manager >= 5.0.1",
+    "pandas",
+    "scipy",
+    "python-slugify >= 3.0.2",
+]
+ceq = [
+    "openfisca-ceq >= 1.0.1",
+]
+dev = [
+    "pytest >= 8.3.3",
+    "yamllint >= 1.11.1",
+    "ruff",
+    "twine >= 6.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/openfisca/openfisca-cote-d-ivoire"
+Repository = "https://github.com/openfisca/openfisca-cote-d-ivoire"
+
+[tool.hatch.build.targets.wheel]
+packages = ["openfisca_cote_d_ivoire"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = [
+    "F403", # star imports
+    "F405", # star imports usage
+    "E501", # line length
+]
+
+[tool.pytest.ini_options]
+addopts = "--showlocals --exitfirst --doctest-modules --disable-pytest-warnings"
+testpaths = ["openfisca_cote_d_ivoire/tests"]
+python_files = ["**/*.py"]

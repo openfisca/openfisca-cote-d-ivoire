@@ -1,5 +1,18 @@
 # Changelog
 
+### 1.0.0
+
+* Amélioration technique. **Rupture de compatibilité** : Python 3.11 ou plus récent, OpenFisca-Core 43 ou plus récent.
+* Détails :
+  - Empaquetage par `pyproject.toml` (hatchling) au lieu de `setup.py` ; `uv.lock` versionné.
+  - Intégration continue par GitHub Actions (Python 3.11 et 3.12, versions minimale et maximale d'OpenFisca-Core : ruff, pytest, tests YAML, contrôle de version et de CHANGELOG, déploiement PyPI) au lieu de CircleCI.
+  - Lint par ruff au lieu de flake8 et autopep8 ; yamllint d'OpenFisca-Tunisie ; tests YAML conformes (booléens en minuscules).
+  - `CoteDIvoireSurveyScenario` porté sur `ReformScenario` d'OpenFisca-Survey-Manager 6 (fichiers Stata lus par pandas) ;
+    `input_data_builder` lit `openfisca_survey_manager.paths`.
+  - Tests nécessitant les données d'enquête (Stata, agrégats, CEQ) : ignorés explicitement (`pytest.skip`) quand les données sont absentes.
+  - `test_aggregates.py` : correction d'une erreur de syntaxe (`formel_informel == ` sans valeur, lu comme `== 1`) et suppression de `pkg_resources`.
+  - Extras : `survey` (OpenFisca-Survey-Manager, pandas, scipy, python-slugify), `ceq` (openfisca-ceq >= 1.0.1), `dev`.
+
 ### 0.9.7 [#XX](https://github.com/openfisca/openfisca-cote-d-ivoire/pull/XX)
 
 * Amélioration technique.
