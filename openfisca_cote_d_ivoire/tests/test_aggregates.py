@@ -1,10 +1,10 @@
 
 import logging
 import os
-import pkg_resources
 
 
 import pandas as pd
+import pytest
 from slugify import slugify
 
 
@@ -32,8 +32,7 @@ def create_survey_sceanrio():
 
 
 def read_aggregates():
-    package_path = pkg_resources.get_distribution("openfisca-cote-d-ivoire").location
-    asset_path = os.path.join(package_path, "openfisca_cote_d_ivoire", 'assets')
+    asset_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'assets')
     file_path = os.path.join(asset_path, 'donnees_de_calage_CIV.csv')
     recettes = pd.read_csv(file_path, sep = ";")
 
@@ -59,6 +58,8 @@ def read_aggregates():
 def test_aggregates():
     recette_by_variable = read_aggregates()
     survey_scenario = create_survey_sceanrio()
+    if survey_scenario is None:
+        pytest.skip("Données d'enquête de Côte d'Ivoire absentes (section cote_d_ivoire de raw_data.ini)")
     period = 2017
     unit = 1.0
     if survey_scenario is not None:
@@ -77,7 +78,7 @@ def test_aggregates():
                 logging.info("Computed value for variable {}:".format(variable))
                 logging.info(
                     (
-                        (survey_scenario.calculate_variable("formel_informel", period) ==)
+                        (survey_scenario.calculate_variable("formel_informel", period) == 1)
                         * survey_scenario.calculate_variable("person_weight", period)
                         ).sum()
                     / unit

@@ -1,5 +1,6 @@
 import logging
-import os
+
+import pytest
 
 
 from openfisca_cote_d_ivoire import CountryTaxBenefitSystem as CoteDIvoireTaxBenefitSystem
@@ -10,13 +11,13 @@ from openfisca_cote_d_ivoire.input_data_builder import (
     )
 
 
+DATA_MESSAGE = "Données d'enquête de Côte d'Ivoire absentes (section cote_d_ivoire de raw_data.ini)"
 log = logging.getLogger(__file__)
 
 
 def test_survey_scenario(create_dataframes = True):
-    circleci = 'CIRCLECI' in os.environ
-    if circleci or not data_is_available:
-        return
+    if not data_is_available:
+        pytest.skip(DATA_MESSAGE)
 
     year = 2017
     data = create_data_from_stata(create_dataframes = create_dataframes)
@@ -36,9 +37,8 @@ def test_survey_scenario(create_dataframes = True):
 
 
 def test_ceq_survey_scenario(create_dataframes = True):
-    circleci = 'CIRCLECI' in os.environ
-    if circleci or not data_is_available:
-        return
+    if not data_is_available:
+        pytest.skip(DATA_MESSAGE)
     from openfisca_ceq.tools.tax_benefit_system_ceq_completion import (
         add_ceq_framework,
         ceq_variables,
@@ -47,7 +47,7 @@ def test_ceq_survey_scenario(create_dataframes = True):
     tax_benefit_system = CoteDIvoireTaxBenefitSystem()
     ceq_enhanced_tax_benefit_system = add_ceq_framework(tax_benefit_system)
     if not data_is_available:
-        return
+        pytest.skip(DATA_MESSAGE)
     data = create_data_from_stata()
     year = 2017
     survey_scenario = CoteDIvoireSurveyScenario(

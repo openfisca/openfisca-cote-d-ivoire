@@ -1,7 +1,7 @@
 import pandas as pd
 
 try:
-    from openfisca_survey_manager.aggregates import AbstractAggregates
+    from openfisca_survey_manager.policy.aggregates import AbstractAggregates
 except Exception:
     pass
 
