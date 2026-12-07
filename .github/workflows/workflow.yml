@@ -145,9 +145,9 @@ jobs:
     runs-on: ubuntu-24.04
     needs: [ check-for-functional-changes ]
     if: needs.check-for-functional-changes.outputs.status == 'success'
-    env:
-      PYPI_USERNAME: __token__
-      PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
+    permissions:
+      contents: write # Publish the git tag
+      id-token: write # PyPI Trusted Publishing (no token): publisher declared on pypi.org for this workflow
     steps:
       - uses: actions/checkout@v4
         with:
@@ -163,6 +163,6 @@ jobs:
       - name: Build package
         run: uv build
       - name: Upload a Python package to PyPi
-        run: uv run twine upload dist/* --username $PYPI_USERNAME --password $PYPI_TOKEN
+        run: uv publish --trusted-publishing always
       - name: Publish a git tag
         run: "${GITHUB_WORKSPACE}/.github/publish-git-tag.sh"
