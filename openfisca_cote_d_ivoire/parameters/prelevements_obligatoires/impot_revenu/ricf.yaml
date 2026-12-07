@@ -1,0 +1,62 @@
+description: Réduction d'impôt pour charges de famille (RICF) de l'ITS, montant mensuel selon le nombre de parts
+metadata:
+  type: single_amount
+  threshold_unit: parts
+  amount_unit: currency
+  reference:
+  - Note de service DGI n° 00026/MFB/DGI/DLCD du 3 janvier 2024, p. 2 - https://dgi.gouv.ci/assets/documents/DOCTRINE%20FISCALE%202024/IMPOTS%20DIRECTS/IMPOT%20SUR%20LES%20TRAITEMENTS,%20SALAIRES,%20PENSIONS%20ET%20RENTES%20VIAGERES/N%C2%B0%2000026%20MFB%20DGI%20DLCD%20DU%2003%20JAN%202024%20Pr%C3%A9cisions%20relatives%20aux%20am%C3%A9nagements%20...%20des%20salari%C3%A9s.pdf
+brackets:
+- threshold:
+    '2024-01-01':
+      value: 1
+  amount:
+    '2024-01-01':
+      value: 0
+- threshold:
+    '2024-01-01':
+      value: 1.5
+  amount:
+    '2024-01-01':
+      value: 5500
+- threshold:
+    '2024-01-01':
+      value: 2
+  amount:
+    '2024-01-01':
+      value: 11000
+- threshold:
+    '2024-01-01':
+      value: 2.5
+  amount:
+    '2024-01-01':
+      value: 16500
+- threshold:
+    '2024-01-01':
+      value: 3
+  amount:
+    '2024-01-01':
+      value: 22000
+- threshold:
+    '2024-01-01':
+      value: 3.5
+  amount:
+    '2024-01-01':
+      value: 27500
+- threshold:
+    '2024-01-01':
+      value: 4
+  amount:
+    '2024-01-01':
+      value: 33000
+- threshold:
+    '2024-01-01':
+      value: 4.5
+  amount:
+    '2024-01-01':
+      value: 38500
+- threshold:
+    '2024-01-01':
+      value: 5
+  amount:
+    '2024-01-01':
+      value: 44000

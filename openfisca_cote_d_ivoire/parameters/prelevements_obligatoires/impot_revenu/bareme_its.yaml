@@ -1,0 +1,44 @@
+metadata:
+  description: Barème mensuel de l'impôt sur les traitements et salaires (ITS), réforme
+    2024
+  reference:
+  - Ordonnance n° 2023-719 du 13 septembre 2023, art. 119 bis du CGI (ITS)
+  - Note de service DGI n° 00026/MFB/DGI/DLCD du 3 janvier 2024, p. 2 (barème mensuel) - https://dgi.gouv.ci/assets/documents/DOCTRINE%20FISCALE%202024/IMPOTS%20DIRECTS/IMPOT%20SUR%20LES%20TRAITEMENTS,%20SALAIRES,%20PENSIONS%20ET%20RENTES%20VIAGERES/N%C2%B0%2000026%20MFB%20DGI%20DLCD%20DU%2003%20JAN%202024%20Pr%C3%A9cisions%20relatives%20aux%20am%C3%A9nagements%20...%20des%20salari%C3%A9s.pdf
+brackets:
+- rate:
+    '2024-01-01':
+      value: 0.0
+  threshold:
+    '2024-01-01':
+      value: 0.0
+- rate:
+    '2024-01-01':
+      value: 0.16
+  threshold:
+    '2024-01-01':
+      value: 75000.0
+- rate:
+    '2024-01-01':
+      value: 0.21
+  threshold:
+    '2024-01-01':
+      value: 240000.0
+- rate:
+    '2024-01-01':
+      value: 0.24
+  threshold:
+    '2024-01-01':
+      value: 800000.0
+- rate:
+    '2024-01-01':
+      value: 0.28
+  threshold:
+    '2024-01-01':
+      value: 2400000.0
+- rate:
+    '2024-01-01':
+      value: 0.32
+  threshold:
+    '2024-01-01':
+      value: 8000000.0
+unit: currency
