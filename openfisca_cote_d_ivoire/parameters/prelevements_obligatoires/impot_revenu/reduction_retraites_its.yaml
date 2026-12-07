@@ -1,0 +1,18 @@
+description: Réduction de l'ITS des retraités âgés de plus de 70 ans
+metadata:
+  reference:
+  - Note de service DGI n° 00026/MFB/DGI/DLCD du 3 janvier 2024, p. 3 - https://dgi.gouv.ci/assets/documents/DOCTRINE%20FISCALE%202024/IMPOTS%20DIRECTS/IMPOT%20SUR%20LES%20TRAITEMENTS,%20SALAIRES,%20PENSIONS%20ET%20RENTES%20VIAGERES/N%C2%B0%2000026%20MFB%20DGI%20DLCD%20DU%2003%20JAN%202024%20Pr%C3%A9cisions%20relatives%20aux%20am%C3%A9nagements%20...%20des%20salari%C3%A9s.pdf
+taux:
+  description: Taux de réduction de l'impôt des retraités de plus de 70 ans
+  metadata:
+    unit: /1
+  values:
+    2024-01-01:
+      value: 0.75
+age_minimum_exclusif:
+  description: Âge au-delà duquel (strictement) la réduction s'applique
+  metadata:
+    unit: year
+  values:
+    2024-01-01:
+      value: 70

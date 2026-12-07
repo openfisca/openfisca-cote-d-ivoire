@@ -1,5 +1,15 @@
 # Changelog
 
+### 1.1.0
+
+* Ajout.
+* Périodes concernées : à partir du 01/01/2024.
+* Zones impactées : `parameters/prelevements_obligatoires/impot_revenu/`, `variables/prelevements_obligatoires/impots_directs.py`.
+* Détails :
+  - Ajoute l'impôt sur les traitements et salaires (ITS, ordonnance n° 2023-719 du 13 septembre 2023, art. 119 bis du CGI ; note DGI n° 00026 du 3 janvier 2024) : variable `impot_traitements_salaires`, barème `bareme_its`, réduction pour charges de famille `ricf`, abattement des pensions (320 000 F par mois) et réduction de 75 % pour les retraités de plus de 70 ans.
+  - `impot_general_revenu` vaut 0 à partir de 2024 (fusionné dans l'ITS) ; `impot_revenu` et `salaire_net_a_payer` incluent l'ITS.
+  - Limites : barème trimestriel non modélisé ; impôt sur salaire (IS) et contribution nationale (CN) n'étaient pas modélisés.
+
 ### 1.0.0
 
 * Amélioration technique. **Rupture de compatibilité** : Python 3.11 ou plus récent, OpenFisca-Core 43 ou plus récent.

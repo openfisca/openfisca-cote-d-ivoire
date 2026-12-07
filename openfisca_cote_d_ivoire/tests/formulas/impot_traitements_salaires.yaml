@@ -1,0 +1,70 @@
+# Source : note de service DGI n° 00026/MFB/DGI/DLCD du 3 janvier 2024 (ITS, ordonnance n° 2023-719).
+# Montants annuels = 12 × montants mensuels de la note.
+
+- name: Exemple 1 (note DGI n° 00026, p. 3) - pension 380 000/mois, RI 60 000, impôt nul
+  period: 2024
+  input:
+    pension_retraite: 4560000
+    age: 65
+    veuf_ve: true
+    nombre_enfants_a_charge: 3
+  output:
+    nombre_de_parts: 3.5
+    impot_traitements_salaires: 0
+
+- name: Exemple 2 (note DGI n° 00026, p. 3-4) - pension 1 320 000/mois, brut 192 000, RICF 27 500, net 164 500
+  period: 2024
+  input:
+    pension_retraite: 15840000
+    age: 65
+    veuf_ve: true
+    nombre_enfants_a_charge: 3
+  output:
+    impot_traitements_salaires: 1974000
+
+- name: Exemple 3 (note DGI n° 00026, p. 4) - retraité de 75 ans, net 53 500, réduction 75 % -> 13 375/mois
+  period: 2024
+  input:
+    pension_retraite: 9840000
+    age: 75
+    veuf_ve: true
+    nombre_enfants_a_charge: 3
+  output:
+    impot_traitements_salaires: 160500
+
+- name: Salarié célibataire sans enfant (barème p. 2, même base que l'exemple 2 hors RICF)
+  period: 2024
+  input:
+    salaire_imposable: 12000000
+    age: 40
+  output:
+    impot_traitements_salaires: 2304000
+
+- name: RICF mensuelle selon le nombre de parts (note DGI n° 00026, p. 2), base mensuelle 1 000 000 (brut 192 000)
+  period: 2024
+  input:
+    salaire_imposable: [12000000, 12000000, 12000000, 12000000, 12000000, 12000000, 12000000, 12000000, 12000000]
+    nombre_de_parts: [1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]
+  output:
+    impot_traitements_salaires: [2304000, 2238000, 2172000, 2106000, 2040000, 1974000, 1908000, 1842000, 1776000]
+
+- name: Impôt à 0 sur salaire avant 2024 (pas d'ITS)
+  period: 2023
+  input:
+    salaire_imposable: 12000000
+  output:
+    impot_traitements_salaires: 0
+
+- name: IGR supprimé en 2024 (note DGI n° 00026, p. 1, fusion dans l'ITS)
+  period: 2024
+  input:
+    salaire_imposable: 12000000
+  output:
+    impot_general_revenu: 0
+
+- name: IGR inchangé en 2023
+  period: 2023
+  input:
+    salaire_imposable: 1000
+  output:
+    impot_general_revenu: 0

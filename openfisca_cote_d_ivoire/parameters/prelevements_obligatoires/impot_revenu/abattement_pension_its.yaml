@@ -1,0 +1,8 @@
+description: Fraction mensuelle des pensions et rentes viagères exonérée de l'ITS (relevée de 300 000 à 320 000 F)
+metadata:
+  unit: currency
+  reference:
+  - Note de service DGI n° 00026/MFB/DGI/DLCD du 3 janvier 2024, p. 1 - https://dgi.gouv.ci/assets/documents/DOCTRINE%20FISCALE%202024/IMPOTS%20DIRECTS/IMPOT%20SUR%20LES%20TRAITEMENTS,%20SALAIRES,%20PENSIONS%20ET%20RENTES%20VIAGERES/N%C2%B0%2000026%20MFB%20DGI%20DLCD%20DU%2003%20JAN%202024%20Pr%C3%A9cisions%20relatives%20aux%20am%C3%A9nagements%20...%20des%20salari%C3%A9s.pdf
+values:
+  2024-01-01:
+    value: 320000
