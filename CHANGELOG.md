@@ -4,7 +4,7 @@
 
 * Amélioration technique.
 * Détails :
-  - Mise à jour du verrou `uv.lock` (correctifs de sécurité) : OpenFisca-Core 46.1.1, pytest 9.2.0, pyarrow 26.0.1, OpenFisca-CEQ 2.0.1, OpenFisca-Survey-Manager 6.7.0.
+  - Mise à jour du verrou `uv.lock` (correctifs de sécurité) : OpenFisca-Core 46.1.1, pytest 9.2.0, pyarrow 25.0.1, OpenFisca-CEQ 2.0.1, OpenFisca-Survey-Manager 6.7.1.
 
 ### 1.1.0
 
