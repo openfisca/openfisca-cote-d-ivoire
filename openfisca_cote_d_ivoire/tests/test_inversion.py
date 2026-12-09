@@ -12,7 +12,7 @@ from openfisca_cote_d_ivoire.inversion import inverser_salaire_net, points_de_ru
 
 TAX_BENEFIT_SYSTEM = CountryTaxBenefitSystem(coicop = False)
 PARTS = [1, 1.5, 2, 2.5, 3.5, 5]
-PERIODES = ['2016', '2024']
+PERIODES = ['1978', '2016', '2024']
 
 
 def parametres(periode):

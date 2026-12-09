@@ -13,16 +13,38 @@ documentation: |
   (p. ex. 300 000 x 10/110 = 27 273) ; l'écart résiduel vient des arrondis de la source (seuils
   imprimés 547 000 / 548 000, etc.).
 
-  Datation : il n'existe pas de date « inconnue » dans OpenFisca. Le barème est attesté en vigueur
-  au 31 décembre 1997 (FMI, SCR 98/46 ; clé attestee_le) et à l'identique en 2022 (DGI, édition
-  2022) ; la continuité entre ces deux dates est supposée, non vérifiée texte par texte. Il est
-  appliqué par défaut depuis 1950 : le barème antérieur à 1997 n'est pas sourcé. Le FMI imprime
-  10 600 000 pour le seuil supérieur, la DGI 10 106 000 : on retient 10 106 000, cohérent avec la
-  constante 1 183 594 de la formule ; le chiffre du FMI est vraisemblablement une coquille.
+  Datation (il n'existe pas de date « inconnue » dans OpenFisca) :
+  - 1979-01-01 (loi de finances pour 1979, qui « exonère les revenus inférieurs à 300 000 F et
+    atténue les taux » ; le 1er janvier est une convention) : barème actuel. Les résumés du système
+    fiscal du FMI le donnent en décembre 1980 et en janvier 1982 à 1986, publié sur le revenu net
+    de l'IGR (0-300 000 exonéré, puis 10 % jusqu'à 525 000, 15 % jusqu'à 900 000, 20 % jusqu'à
+    1 350 000, 25 % jusqu'à 2 250 000, 35 % jusqu'à 3 750 000, 45 % jusqu'à 7 500 000, 60 %
+    au-delà) ; réécrit sur le revenu avant déduction de l'IGR, il donne les seuils de 1992, 1997 et
+    2022 à 500 F près (547 500, 978 750, 1 518 750, 2 643 750, 4 668 750, 10 106 250 ; on garde les
+    seuils imprimés par la DGI et le FMI). Aucune mesure sur l'IGR de 1981 à 1986, « only minor
+    changes » aux impôts directs en 1987-1988 (FMI) : barème présumé inchangé de 1979 à 2023.
+  - Avant 1979 : barème de janvier 1978 (Banque mondiale, rapport 3113, Annex Table 12), publié
+    sur le revenu net de l'IGR (0-200 000 exonéré, puis 10 % jusqu'à 350 000, 15 % jusqu'à
+    600 000, 20 % jusqu'à 900 000, 25 % jusqu'à 1 500 000, 35 % jusqu'à 2 500 000, 45 % jusqu'à
+    5 000 000, 60 % au-delà ; 5 parts au plus), converti ici avant déduction de l'IGR (seuil +
+    impôt cumulé : 200 000, 365 000, 652 500, 1 012 500, 1 762 500, 3 112 500, 6 737 500 ;
+    interprété). Il est appliqué par défaut depuis 1950 (clé attestee_le) : le barème antérieur à
+    1978 n'est pas sourcé.
+  La base R (formule de 1992, paramètres abattement et abattement_igr) est appliquée telle quelle
+  avant 1992, faute de source : en 1978-1986, les résumés ne citent que les déductions de retraite
+  (jusqu'à 6 %) et de frais (jusqu'à 15 %). Le FMI imprime 10 600 000 pour le seuil supérieur en
+  1992-1997, la DGI 10 106 000 : on retient 10 106 000, cohérent avec la constante 1 183 594 de la
+  formule et avec la conversion du barème de 1979 ; le chiffre du FMI est une coquille.
 metadata:
   unit: currency
-  attestee_le: '1997-12-31'
+  attestee_le: '1978-01-01'
   reference:
+  - Banque mondiale, rapport 3113, Finance in the development of the Ivory Coast, vol. 3, Annex II (31/12/1981), Annex Table 12 « Ivory Coast - Summary of the tax system, January 1978 », IGR (Tax Code art. 85-111), p. 44-49 du PDF - https://documents1.worldbank.org/curated/en/604881468020381349/pdf/multi0page.pdf
+  - FMI, SM/82/85, Ivory Coast - Recent Economic Developments (6 mai 1982), Appendix I « Summary of the Tax System, as at January 1982 », p. 59 du PDF, et Appendix II « Tax Changes From 1978 » (loi de finances 1979), p. 65 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125001734
+  - FMI, SM/81/45, Ivory Coast - Recent Economic Developments (20 février 1981), Appendix I « Summary of the Tax System, as at December 1980 », p. 77 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125004749
+  - FMI, SM/86/128, Ivory Coast - Recent Economic Developments (10 juin 1986), Appendix I « Summary of the Tax System, as at January 1986 », p. 83-89 du PDF, et Appendix II « Tax Changes from 1981 », p. 90-91 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125080507
+  - FMI, SM/89/230, Côte d'Ivoire - Recent Economic Developments (10 novembre 1989), ch. II.3 « Tax revenue » (mesures de 1987-1988), p. 25-28 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125091238
+  - FMI, SM/92/224, Côte d'Ivoire - Recent Economic Developments (23 décembre 1992), Annex II « Summary of Ivoirien Tax System », p. 136-137 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125104102
   - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, 2.1.3 IGR retenu sur les salaires, barème annuel, p. 20-21 du PDF - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
   - FMI, Côte d'Ivoire - Selected Issues and Statistical Appendix, SCR 98/46, Summary of the Tax System as of December 31, 1997, 1.2.4 General income tax, p. 42 (p. 44 du PDF) - https://www.imf.org/external/pubs/ft/scr/1998/cr9846.pdf
 brackets:
@@ -37,40 +59,54 @@ brackets:
       value: 0.0909090909  # 10/110
   threshold:
     1950-01-01:
+      value: 200000
+    1979-01-01:
       value: 300000
 - rate:
     1950-01-01:
       value: 0.1304347826  # 15/115
   threshold:
     1950-01-01:
+      value: 365000
+    1979-01-01:
       value: 547000
 - rate:
     1950-01-01:
       value: 0.1666666667  # 20/120
   threshold:
     1950-01-01:
+      value: 652500
+    1979-01-01:
       value: 979000
 - rate:
     1950-01-01:
       value: 0.2  # 25/125
   threshold:
     1950-01-01:
+      value: 1012500
+    1979-01-01:
       value: 1519000
 - rate:
     1950-01-01:
       value: 0.2592592593  # 35/135
   threshold:
     1950-01-01:
+      value: 1762500
+    1979-01-01:
       value: 2644000
 - rate:
     1950-01-01:
       value: 0.3103448276  # 45/145
   threshold:
     1950-01-01:
+      value: 3112500
+    1979-01-01:
       value: 4669000
 - rate:
     1950-01-01:
       value: 0.375  # 60/160
   threshold:
     1950-01-01:
+      value: 6737500
+    1979-01-01:
       value: 10106000

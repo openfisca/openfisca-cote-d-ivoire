@@ -7,14 +7,31 @@ documentation: |
   130 001-200 000 : coquille probable (deux tranches successives au même taux n'auraient pas de
   sens) ; on retient 5 %, taux du FMI. Fusionnée dans l'ITS à partir de 2024 (ordonnance
   n° 2023-719) : sans objet ensuite.
-  Datation : barème attesté en vigueur au 31/12/1997 (FMI SCR 98/46 ; clé attestee_le) et en 2022
-  (DGI). Appliqué par défaut depuis 1950 : le barème antérieur à 1997 n'est pas sourcé, et la CN
-  n'existe que depuis 1962 (non traduit dans le paramètre).
+  Datation :
+  - 1979-01-01 (loi de finances pour 1979 : exonération des salaires inférieurs à 50 000 F par mois
+    et atténuation des taux ; le 1er janvier est une convention) : barème actuel, donné comme
+    « progressive component » de l'ITS par les résumés du FMI de décembre 1980 et janvier 1982 à
+    1986, puis comme CN en 1992, 1995 et 1997 (FMI) et en 2022 (DGI). Aucune mesure de 1981 à 1986,
+    « only minor changes » aux impôts directs en 1987-1988 : présumé inchangé de 1979 à 2023.
+  - Avant 1979 : barème de janvier 1978 (Banque mondiale, rapport 3113), composante progressive
+    mensuelle de l'ITS : 0 % jusqu'à 30 000 F, 1,5 % jusqu'à 100 000 F, 5 % jusqu'à 150 000 F,
+    10 % au-delà (la source écrit les tranches 30 000-100 000 et 101 000-150 000). Appliqué par
+    défaut depuis 1950 (clé attestee_le) : le barème antérieur à 1978 n'est pas sourcé, et la CN
+    n'existe que depuis 1962 (non traduit dans le paramètre).
+  Assiette : 80 % du brut (paramètre abattement), attestée seulement à partir de 1992 et appliquée
+  telle quelle avant, faute de source (les résumés de 1978-1986 ne précisent pas l'assiette).
+  Non modélisée : la contribution de solidarité nationale de 1 % sur les salaires (même assiette
+  que l'ITS), « temporaire jusqu'au 31/12/1983 » dans les résumés FMI de 1983 à 1986, écartée en
+  1990, présente en 1992 et 1995 ; ses dates de vigueur ne sont pas établies.
 metadata:
-  attestee_le: '1997-12-31'
+  attestee_le: '1978-01-01'
   threshold_unit: currency
   rate_unit: /1
   reference:
+  - Banque mondiale, rapport 3113, Finance in the development of the Ivory Coast, vol. 3, Annex II (31/12/1981), Annex Table 12 « Ivory Coast - Summary of the tax system, January 1978 », ITS (Tax Code art. 47-66), p. 44-49 du PDF - https://documents1.worldbank.org/curated/en/604881468020381349/pdf/multi0page.pdf
+  - FMI, SM/82/85, Ivory Coast - Recent Economic Developments (6 mai 1982), Appendix I « Summary of the Tax System, as at January 1982 », p. 59 du PDF, et Appendix II « Tax Changes From 1978 » (loi de finances 1979), p. 65 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125001734
+  - FMI, SM/86/128, Ivory Coast - Recent Economic Developments (10 juin 1986), Appendix I « Summary of the Tax System, as at January 1986 », p. 83-89 du PDF, et Appendix II « Tax Changes from 1981 », p. 90-91 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125080507
+  - FMI, SM/92/224, Côte d'Ivoire - Recent Economic Developments (23 décembre 1992), Annex II « Summary of Ivoirien Tax System », CN, p. 136-137 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125104102
   - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, 2.1.2 CN, p. 19-20 du PDF - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
   - FMI, SCR 98/46, Summary of the Tax System as of December 31, 1997, 1.2.3 National contribution, p. 41-42 (p. 43-44 du PDF) - https://www.imf.org/external/pubs/ft/scr/1998/cr9846.pdf
 brackets:
@@ -29,16 +46,22 @@ brackets:
       value: 0.015
   threshold:
     1950-01-01:
+      value: 30000
+    1979-01-01:
       value: 50000
 - rate:
     1950-01-01:
       value: 0.05
   threshold:
     1950-01-01:
+      value: 100000
+    1979-01-01:
       value: 130000
 - rate:
     1950-01-01:
       value: 0.10
   threshold:
     1950-01-01:
+      value: 150000
+    1979-01-01:
       value: 200000

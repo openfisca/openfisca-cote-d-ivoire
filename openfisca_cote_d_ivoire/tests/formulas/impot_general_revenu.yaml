@@ -58,14 +58,40 @@
     impot_general_revenu: 483376.74
     salaire_net_a_payer: 4770223.26
 
-- name: Barème défini avant 1997 (valeur attestée en 1997 appliquée par défaut)
+# 1988 : barèmes de la loi de finances 1979 (FMI, résumés de déc. 1980 à janv. 1986 ; « only minor
+# changes » aux impôts directs en 1987-1988), identiques aux barèmes de 1992-2023 : mêmes résultats
+# qu'en 2016. Assiette (80 % du brut) et formule de R de 1992 appliquées par défaut (non attestées
+# avant 1992) ; contribution de solidarité nationale non modélisée.
+- name: Brut 1 200 000, N = 1, en 1988 (barèmes de la loi de finances 1979)
   period: 1988
   absolute_error_margin: 1  # variables en float32
   input:
     salaire_brut: 1200000
   output:
+    impot_traitements_salaires: 14400
+    contribution_nationale: 5400
     impot_general_revenu: 55346.28
     salaire_net_a_payer: 1049253.72
+
+# 1978 : barèmes de janvier 1978 (Banque mondiale, rapport 3113, Annex Table 12, p. 44-49 du PDF).
+# Brut 1 200 000 F par an (100 000 F par mois), célibataire sans enfant (N = 1), formules de 1992
+# appliquées par défaut.
+# - IS = 1,5 % x 80 % x 1 200 000 = 14 400
+# - CN : base mensuelle 80 000 ; 1,5 % x (80 000 - 30 000) = 750 par mois, 9 000 par an
+# - R = 0,85 x (960 000 - 14 400 - 9 000) = 796 110
+# - IGR, barème converti avant déduction de l'IGR (200 000 / 365 000 / 652 500 / ...) :
+#   165 000 x 10/110 + 287 500 x 15/115 + 143 610 x 20/120 = 15 000 + 37 500 + 23 935 = 76 435
+#   (contrôle sur le barème publié, sur le revenu net de l'IGR : 796 110 - 76 435 = 719 675 ;
+#   10 % x 150 000 + 15 % x 250 000 + 20 % x 119 675 = 76 435)
+- name: Brut 1 200 000, N = 1, en 1978 (barèmes de janvier 1978)
+  period: 1978
+  absolute_error_margin: 1  # variables en float32
+  input:
+    salaire_brut: 1200000
+  output:
+    impot_traitements_salaires: 14400
+    contribution_nationale: 9000
+    impot_general_revenu: 76435
 
 - name: CN nulle à partir de 2024 (fusionnée dans l'ITS)
   period: 2024
