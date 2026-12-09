@@ -1,5 +1,17 @@
 # Changelog
 
+### 1.3.0
+
+* Évolution du système socio-fiscal. Résultats modifiés de 1950 à 1978 (CN et IGR sur salaires).
+* Périodes concernées : du 01/01/1950 au 31/12/1978.
+* Zones impactées : `parameters/prelevements_obligatoires/impot_revenu/` (`bareme`, `contribution_nationale`, `impot_salaires`, `abattement`, `abattement_igr`).
+* Détails :
+  - Barèmes de janvier 1978 (Banque mondiale, rapport 3113, Annex Table 12, p. 44-49 du PDF), appliqués par défaut depuis 1950 (`attestee_le: '1978-01-01'`) : CN mensuelle 0 % jusqu'à 30 000 F, 1,5 % jusqu'à 100 000 F, 5 % jusqu'à 150 000 F, 10 % au-delà ; IGR par part publié sur le revenu net de l'IGR (exonération 200 000 F, seuils 350 000 à 5 000 000 F, taux 10 à 60 %), converti avant déduction de l'IGR : 200 000, 365 000, 652 500, 1 012 500, 1 762 500, 3 112 500, 6 737 500 F.
+  - Barèmes en vigueur datés du 01/01/1979 (loi de finances pour 1979), attestés par les résumés du système fiscal du FMI de décembre 1980 à janvier 1986 (SM/81/45, SM/82/85, SM/86/128) ; réécrit avant déduction de l'IGR, le barème de 1979 redonne à 500 F près les seuils de 1992-2022 : valeurs inchangées à partir de 1979. IS de 1,5 % attesté dès 1978.
+  - Inconnues avant 1992, non inventées : l'assiette de 80 % du brut et la formule R = [80 % B - (IS + CN)] x 85 % ne sont attestées qu'à partir de décembre 1992 (FMI SM/92/224, désormais `attestee_le` de `abattement` et `abattement_igr`) et sont appliquées par défaut avant ; la contribution de solidarité nationale de 1 % n'est pas modélisée.
+  - Tests : salaire de 1 200 000 F en 1978 et en 1988 ; aller-retour de l'inversion du net en 1978.
+  - Exemple : brut 1 200 000 F, une part, 1978 : CN 5 400 F et IGR 55 346 F avant, CN 9 000 F et IGR 76 435 F après.
+
 ### 1.2.0
 
 * Évolution du système socio-fiscal. Résultats modifiés de 1950 à 2023 (impôts sur les salaires) et inversion du salaire net modifiée pour toutes les périodes.
