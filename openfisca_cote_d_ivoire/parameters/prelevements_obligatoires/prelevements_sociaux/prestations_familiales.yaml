@@ -1,21 +1,25 @@
 description: Barème des cotisations famille payée par l'employeur (barème mensuel)
 documentation: |
   Branche des prestations familiales de la CNPS : 5,75 % des rémunérations mensuelles soumises à
-  cotisation, dont 0,75 % au titre de l'assurance maternité, entièrement à la charge de
-  l'employeur, sous un plafond mensuel.
-  Datation :
-  - 1999-09-06 (loi n° 99-477 du 2 août 1999 portant modification du Code de prévoyance sociale,
-    art. 10 et 12 ; JORCI du 2 septembre 1999, exécutoire trois jours francs après sa publication selon le
-    décret n° 61-175 du 18 mai 1961, art. 1er) : taux de 5,75 %, attesté aussi par les guides de la CNPS (2021). Appliqué par
-    défaut depuis 1950 (clé attestee_le) ; au 1er janvier 1986, le taux était de 5,5 %
-    (FMI, SM/86/128 ; date d'effet non établie, non saisi).
+  cotisation à compter du 2 août 1999, dont 0,75 % au titre de l'assurance maternité, entièrement à
+  la charge de l'employeur, sous un plafond mensuel.
+  Datation (convention de date du 10/12/2026 : la date de la valeur est la date d'entrée en vigueur) :
+  - 1999-09-06 (entrée en vigueur de la loi n° 99-477 du 2 août 1999 portant modification du Code de
+    prévoyance sociale, art. 10 et 12 ; JORCI du 2 septembre 1999, exécutoire trois jours francs après
+    sa publication selon le décret n° 61-175 du 18 mai 1961, art. 1er) : taux de 5,75 %, attesté aussi
+    par les guides de la CNPS (2021). `metadata.official_journal_date` (date réelle de publication)
+    rattaché à cette clé, pas à la précédente.
+  - 1950-01-01 : taux de 5,5 %, retenu d'après le FMI (SM/86/128, Appendix I, attestation au
+    1er janvier 1986 ; `metadata.attestee_le`), seule référence disponible pour la période antérieure
+    à 1999 ; remplace l'ancienne valeur par défaut (5,75 %), qui recopiait sans source la valeur de la
+    loi de 1999 sur toute la période 1950-1999.
   Plafond : 70 000 F par mois, attesté au 1er janvier 1986 (840 000 F par an, FMI) et en 2013-2022
   (guides de la CNPS), appliqué par défaut depuis 1950 ; 75 000 F à partir du 1er janvier 2023
   (communiqué de la CNPS, à la suite du SMIG de 75 000 F).
 metadata:
-  attestee_le: '1999-09-06'
+  attestee_le: '1986-01-01'
   official_journal_date:
-    1950-01-01: "1999-09-02"
+    1999-09-06: "1999-09-02"
   threshold_unit: currency
   rate_unit: /1
   reference:
@@ -27,6 +31,8 @@ metadata:
 brackets:
 - rate:
     1950-01-01:
+      value: .055
+    1999-09-06:
       value: .0575
   threshold:
     1950-01-01:

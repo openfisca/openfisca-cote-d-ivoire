@@ -1,5 +1,33 @@
 # Changelog
 
+### 1.7.0
+
+* Convention de date du 10/12/2026 (date de la valeur = date d'entrée en vigueur). Zones impactées :
+  `parameters/prelevements_obligatoires/prelevements_sociaux/accidents_du_travail/` (`taux_minimal`,
+  `taux_maximal`), `parameters/prelevements_obligatoires/prelevements_sociaux/prestations_familiales.yaml`,
+  `parameters/prelevements_obligatoires/impots_indirects/droits_accises/` (`boissons`, `tabacs`).
+* AT/MP (`taux_minimal`, `taux_maximal`) et `prestations_familiales` : `metadata.official_journal_date`
+  (JO de la loi n° 99-477 du 2 août 1999, JORCI du 2 septembre 1999) était rattaché à tort à la clé
+  1950-01-01 (valeur par défaut antérieure à 1999, pas la date d'entrée en vigueur de la loi). Ajoutée
+  une clé 1999-09-06 (entrée en vigueur, JO + trois jours francs, décret n° 61-175) portant le JO et
+  la valeur de la loi de 1999 (inchangée pour AT : 2 % et 5 % ; `prestations_familiales` : 5,75 %).
+* `prestations_familiales` : valeur de la clé 1950-01-01 corrigée de 5,75 % à 5,5 %, d'après le FMI
+  (SM/86/128, attestation au 1er janvier 1986), seule référence disponible pour la période antérieure
+  à 1999 (`metadata.attestee_le: '1986-01-01'`). Résultats modifiés de 1950 à 1999-09-05 pour ce
+  paramètre (cotisation famille employeur, -0,25 point).
+* AT (`taux_minimal`, `taux_maximal`) : le FMI (SM/86/128) donne au 1er janvier 1986 un taux AT unique
+  de 2,5 %, qui ne permet pas de distinguer le minimum (2 %) du maximum (5 %) de la fourchette : non
+  utilisé pour redater ou revaloriser ces paramètres ; question ouverte signalée dans la PR et la
+  documentation.
+* `droits_accises/boissons.yaml` et `droits_accises/tabacs.yaml` : la clé 2018-01-01 (annexe fiscale
+  à la loi n° 2017-870 du 27 décembre 2017, JO n° 7 spécial du 29/12/2017) redatée au 2018-01-02.
+  Lecture intégrale (OCR) des articles 8 et 9 de l'annexe fiscale et de sa note de présentation
+  générale : aucune clause d'effet propre (« à compter du 1er janvier 2018 ») pour ces articles, ni
+  disposition générale d'entrée en vigueur ailleurs dans l'annexe. Entrée en vigueur de droit commun
+  (décret n° 61-175, JO + trois jours francs) : 29/12/2017 + 4 jours = 2 janvier 2018, conforme à la
+  note DGI n° 4359 du 29/12/2017 déjà citée dans la documentation. Résultats modifiés pour le 1er
+  janvier 2018 uniquement (un jour).
+
 ### 1.6.0
 
 * Évolution du système socio-fiscal. Résultats modifiés : aucun (les formules calculaient déjà un IS, une CN et un IGR nuls à partir de 2024 ; les paramètres modifiés par ailleurs ne sont pas utilisés par les formules ou ne changent que de métadonnées).
