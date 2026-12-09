@@ -10,7 +10,7 @@ documentation: |
   déductions de retraite (jusqu'à 6 %) et de « specified expenses (up to 15 per cent) », peut-être
   l'origine du facteur 85 %, sans mention de la déduction de l'IS et de la CN. Les résultats avant
   1992 reposent donc sur la formule de 1992. Sans objet à partir de 2024 (IGR sur salaires
-  fusionné dans l'ITS).
+  fusionné dans l'ITS) : clos au 2024-01-01 (valeur null : non défini ensuite).
 metadata:
   attestee_le: '1992-12-23'
   reference:
@@ -21,3 +21,4 @@ metadata:
 unit: /1
 values:
   1950-01-01: 0.85
+  2024-01-01: null

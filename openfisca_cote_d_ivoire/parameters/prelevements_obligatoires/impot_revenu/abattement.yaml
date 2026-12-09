@@ -9,7 +9,7 @@ documentation: |
   allowance of 20 percent ») et en 2022 (DGI). Appliquée par défaut depuis 1950, faute de source :
   les résumés du système fiscal de 1978 à 1986 (Banque mondiale, FMI) ne mentionnent pas cet
   abattement, et sa date d'introduction est inconnue (1979 ? 1987-1991 ?). Les résultats avant 1992
-  reposent donc sur la formule de 1992. Sans objet à partir de 2024 (réforme de l'ITS).
+  reposent donc sur la formule de 1992. Sans objet à partir de 2024 (réforme de l'ITS) : clos au 2024-01-01 (valeur null : non défini ensuite).
 metadata:
   attestee_le: '1992-12-23'
   reference:
@@ -19,3 +19,4 @@ metadata:
 unit: /1
 values:
   1950-01-01: 0.8
+  2024-01-01: null

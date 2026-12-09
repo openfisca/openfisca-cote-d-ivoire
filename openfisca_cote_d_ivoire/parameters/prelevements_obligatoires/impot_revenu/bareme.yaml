@@ -2,7 +2,7 @@ description: Barème de l'impôt général sur le revenu (IGR) retenu sur les sa
 documentation: |
   Barème annuel de l'IGR sur les salaires (art. 243-4° du CGI ancien), appliqué au revenu net
   imposable par part (R/N) puis multiplié par le nombre de parts N. Supprimé pour les revenus à
-  partir de 2024 (fusion dans l'ITS, ordonnance n° 2023-719). La base R est le paramètre
+  partir de 2024 (fusion dans l'ITS, ordonnance n° 2023-719) : barème clos au 2024-01-01 (valeur null : non défini ensuite). La base R est le paramètre
   abattement_igr (R = [80 % B - (IS + CN)] x 85 %).
 
   La source décrit l'impôt par formules : impôt = (R x t / (100 + t)) - k x N, avec t = 10, 15, 20,
@@ -51,62 +51,94 @@ brackets:
 - rate:
     1950-01-01:
       value: 0.0
+    2024-01-01:
+      value: null
   threshold:
     1950-01-01:
       value: 0.0
+    2024-01-01:
+      value: null
 - rate:
     1950-01-01:
       value: 0.0909090909  # 10/110
+    2024-01-01:
+      value: null
   threshold:
     1950-01-01:
       value: 200000
     1979-01-01:
       value: 300000
+    2024-01-01:
+      value: null
 - rate:
     1950-01-01:
       value: 0.1304347826  # 15/115
+    2024-01-01:
+      value: null
   threshold:
     1950-01-01:
       value: 365000
     1979-01-01:
       value: 547000
+    2024-01-01:
+      value: null
 - rate:
     1950-01-01:
       value: 0.1666666667  # 20/120
+    2024-01-01:
+      value: null
   threshold:
     1950-01-01:
       value: 652500
     1979-01-01:
       value: 979000
+    2024-01-01:
+      value: null
 - rate:
     1950-01-01:
       value: 0.2  # 25/125
+    2024-01-01:
+      value: null
   threshold:
     1950-01-01:
       value: 1012500
     1979-01-01:
       value: 1519000
+    2024-01-01:
+      value: null
 - rate:
     1950-01-01:
       value: 0.2592592593  # 35/135
+    2024-01-01:
+      value: null
   threshold:
     1950-01-01:
       value: 1762500
     1979-01-01:
       value: 2644000
+    2024-01-01:
+      value: null
 - rate:
     1950-01-01:
       value: 0.3103448276  # 45/145
+    2024-01-01:
+      value: null
   threshold:
     1950-01-01:
       value: 3112500
     1979-01-01:
       value: 4669000
+    2024-01-01:
+      value: null
 - rate:
     1950-01-01:
       value: 0.375  # 60/160
+    2024-01-01:
+      value: null
   threshold:
     1950-01-01:
       value: 6737500
     1979-01-01:
       value: 10106000
+    2024-01-01:
+      value: null

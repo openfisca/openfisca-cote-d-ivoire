@@ -2,9 +2,11 @@ description: Taxe spéciale sur les boissons
 documentation: |
   Taxe spéciale sur les boissons — Boisson.
   Datation :
-  - 2018-01-01 : étape « Boissons — 1er janvier 2018 »
+  - 2018-01-01 : étape « Boissons — 1er janvier 2018 » ; annexe fiscale à la loi n° 2017-870, publiée au JO n° 7 spécial du 29/12/2017 (loi de finances pour 2018, date du 1er janvier retenue ; la note DGI n° 4359 du 29/12/2017 situe l'entrée en vigueur au 2 janvier, trois jours francs après le JO)
   - 2018-02-15 : étape « Boissons — depuis l'ordonnance n° 2018-145 (février 2018) » ; même date que le taux des tabacs issu de la même ordonnance n° 2018-145 (annonce du Premier ministre du 15/02/2018) ; le 14/02/2018 est la date de signature de l'ordonnance (date de référence) ; date d'effet exacte non établie, texte non vu
 metadata:
+  official_journal_date:
+    2018-01-01: "2017-12-29"
   reference:
   - Annexe fiscale à la loi n° 2017-870 du 27 décembre 2017 (budget 2018), art. 8, p. 42 du PDF (page
     imprimée 17), vérifiée sur l'image - https://www.dgbf.ci/wp-content/uploads/2022/03/11-ANNEXE-FISCALE-2018.pdf

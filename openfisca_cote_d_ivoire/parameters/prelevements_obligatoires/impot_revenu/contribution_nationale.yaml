@@ -6,7 +6,7 @@ documentation: |
   5 % de 130 001 à 200 000 F, 10 % au-delà. La DGI 2022 imprime 1,5 % pour la tranche
   130 001-200 000 : coquille probable (deux tranches successives au même taux n'auraient pas de
   sens) ; on retient 5 %, taux du FMI. Fusionnée dans l'ITS à partir de 2024 (ordonnance
-  n° 2023-719) : sans objet ensuite.
+  n° 2023-719) : sans objet ensuite, barème clos au 2024-01-01 (valeur null : non défini ensuite).
   Datation :
   - 1979-01-01 (loi de finances pour 1979 : exonération des salaires inférieurs à 50 000 F par mois
     et atténuation des taux ; le 1er janvier est une convention) : barème actuel, donné comme
@@ -38,30 +38,46 @@ brackets:
 - rate:
     1950-01-01:
       value: 0.0
+    2024-01-01:
+      value: null
   threshold:
     1950-01-01:
       value: 0.0
+    2024-01-01:
+      value: null
 - rate:
     1950-01-01:
       value: 0.015
+    2024-01-01:
+      value: null
   threshold:
     1950-01-01:
       value: 30000
     1979-01-01:
       value: 50000
+    2024-01-01:
+      value: null
 - rate:
     1950-01-01:
       value: 0.05
+    2024-01-01:
+      value: null
   threshold:
     1950-01-01:
       value: 100000
     1979-01-01:
       value: 130000
+    2024-01-01:
+      value: null
 - rate:
     1950-01-01:
       value: 0.10
+    2024-01-01:
+      value: null
   threshold:
     1950-01-01:
       value: 150000
     1979-01-01:
       value: 200000
+    2024-01-01:
+      value: null

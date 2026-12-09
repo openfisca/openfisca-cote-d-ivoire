@@ -3,11 +3,15 @@ documentation: |
   Droit de vente d'immeubles — prix de cession (art. 760 du CGI).
   Datation :
   - 1950-01-01 (convention, clé attestee_le) : valeur attestée en vigueur au 2011-12-31 (étape « avant 2012 »), date d'effet non établie, appliquée par défaut avant
-  - 2013-05-19 : étape « 2013-2015 (baisse du droit de mutation immobilière) » ; date d'effet calculée (trois jours francs après le JO, décret n° 61-175 ; JO non lu) ; le 24/04/2013 est la date de signature de l'ordonnance n° 2013-280 (date de référence) (statut annonce dans les repères : texte de loi non lu, date d'après les sources citées)
-  - 2014-04-22 : étape « 2013-2015 (baisse du droit de mutation immobilière) » (statut annonce dans les repères : texte de loi non lu, date d'après les sources citées) ; texte rattaché : Ordonnance n° 2014-163 du 2 avril 2014 (transcription par l'étude notariale Angoua, source non officielle)
-  - 2015-04-14 : étape « 2013-2015 (baisse du droit de mutation immobilière) » (statut annonce dans les repères : texte de loi non lu, date d'après les sources citées) ; texte rattaché : Communiqué du Conseil des ministres du 22 avril 2015 (ratification de l'ordonnance n° 2015-206 du 24 mars 2015 modifiant l'article 760 du CGI, tel que modifié par l'ordonnance n° 2014-163), p. 3 du PDF
+  - 2013-05-19 : étape « 2013-2015 (baisse du droit de mutation immobilière) » ; date d'effet calculée (trois jours francs après le JO n° 03 spécial du 15/05/2013, p. 29, décret n° 61-175 ; JO identifié aux index, non lu) ; le 24/04/2013 est la date de signature de l'ordonnance n° 2013-280 (date de référence) (statut annonce dans les repères : texte de loi non lu, date d'après les sources citées)
+  - 2014-04-22 : étape « 2013-2015 (baisse du droit de mutation immobilière) » ; date d'effet calculée (trois jours francs après le JO n° 4 spécial du 18/04/2014, décret n° 61-175) (statut annonce dans les repères : texte de loi non lu, date d'après les sources citées) ; texte rattaché : Ordonnance n° 2014-163 du 2 avril 2014 (transcription par l'étude notariale Angoua, source non officielle)
+  - 2015-04-14 : étape « 2013-2015 (baisse du droit de mutation immobilière) » ; date d'effet calculée (trois jours francs après le JO n° 05 spécial du 10/04/2015, p. 64, décret n° 61-175) (statut annonce dans les repères : texte de loi non lu, date d'après les sources citées) ; texte rattaché : Communiqué du Conseil des ministres du 22 avril 2015 (ratification de l'ordonnance n° 2015-206 du 24 mars 2015 modifiant l'article 760 du CGI, tel que modifié par l'ordonnance n° 2014-163), p. 3 du PDF
 metadata:
   attestee_le: '2011-12-31'
+  official_journal_date:
+    2013-05-19: "2013-05-15"
+    2014-04-22: "2014-04-18"
+    2015-04-14: "2015-04-10"
   reference:
   - Annexe fiscale à l'ordonnance n° 2011-480 du 28 décembre 2011 (budget 2012), art. 21 — exposé des
     motifs (mutation 10 %, bail 2,5 %), p. 75 du PDF (page imprimée 42) - https://www.dgbf.ci/wp-content/uploads/2022/03/ANNEXE-FISCALE-2012.pdf
@@ -26,6 +30,7 @@ metadata:
     n° 2014-163, n° 2015-206 ; crédit-bail réduit de moitié, ord. n° 2015-771) - https://dgi.cgici.com/V2026/page-177.html
   - Ordonnance n° 2014-163 du 2 avril 2014 (transcription par l'étude notariale Angoua, source non officielle)
     - https://etudeangoua.com/2015/09/05/reduction-du-droit-de-mutation-en-matiere-immobiliere/
+  - Décret n° 61-175 du 18 mai 1961 fixant les modes de publication des lois et actes réglementaires (JORCI du 8 juin 1961), art. 1er (exécution trois jours francs après la publication au JO) - https://lexterra.ci/data/textes_autres/Publication/1961-05-18_D61-175_Publication.pdf
   unit: /1
 values:
   1950-01-01:

@@ -4,6 +4,10 @@ documentation: |
   Datation :
   - 2015-01-01 : entrée en vigueur du TEC de la CEDEAO (circulaire n° 1687 du 29/12/2014, date de
     référence) : 1 % ; taux confirmé par les circulaires n° 1883 (2017) et n° 2258 (2023).
+    Déjà perçue sous le TEC de l'UEMOA (depuis 2000 ; texte ivoirien de mise en œuvre non retrouvé),
+    taux antérieur à 2015 non saisi.
+  Paramètre unique de la redevance statistique depuis la version 1.6.0 : le doublon
+  droits_douane.redevance_statistique (1 % depuis 2007, attesté au 1er janvier 2015) est supprimé.
   Aucune variable du modèle n'utilise encore ce paramètre.
 metadata:
   unit: /1
