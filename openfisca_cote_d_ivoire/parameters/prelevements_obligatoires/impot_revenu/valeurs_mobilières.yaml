@@ -9,16 +9,25 @@ description: Impôt sur le revenu des valeurs mobilières (IRVM)
 # commandites, avant leur dissolution ou leur mise à disposition.
 dividendes:
   description: Taux appliqué au dividendes régulièrement mis en paiement par les sociétés
+  metadata:
+    reference:
+    - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, 4.1 IRVM (art. 182 et 183 du CGI), p. 32-33 du PDF (valeur attestée en 2022 ; date de début non vérifiée) - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
   unit: /1
   values:
     2008-01-01: 0.1  # TODO date ?
 
 lots_primes_moins_de_5_ans:
   description: Taux appliqué à tous les produits, lots et primes de remboursement payés aux porteurs d’obligations émises en Côte d’Ivoire et remboursées en cinq ans au moins
+  metadata:
+    reference:
+    - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, 4.1 IRVM (art. 182 et 183 du CGI), p. 32-33 du PDF (valeur attestée en 2022 ; date de début non vérifiée) - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
   values:
     2008-01-01: 0.02  # TODO date ?
 
 lots_obligations_et_autres:
   description: Taux appliqué à tous les produits, lots et primes de remboursement payés aux porteurs d’obligations émises en Côte d’Ivoire et remboursées en cinq ans au moins
+  metadata:
+    reference:
+    - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, 4.1 IRVM (art. 182 et 183 du CGI), p. 32-33 du PDF (valeur attestée en 2022 ; date de début non vérifiée) - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
   values:
     2008-01-01: 0.15  # TODO date ?

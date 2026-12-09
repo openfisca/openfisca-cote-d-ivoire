@@ -1,5 +1,20 @@
-description: Taux TVA réduit
-reference: http://www.dgi.cgici.com/indexs.htm
+description: Taux réduit de TVA (hors taxe)
+documentation: |
+  9 % : attesté en vigueur fin 2011 (l'annexe fiscale pour 2012 en étend le champ) et en 2022.
+  Datation prudente au 1er janvier 2012 : la date d'instauration du taux de 9 % n'est pas connue.
+  Historique connu mais non saisi faute de dates sûres : taux réduit égal à la moitié du taux
+  normal TTC dès 1962 (Banque mondiale DRD-227, p. 12), soit 10 % TTC en 1982-1993 ; 11 % au
+  31/12/1997 (FMI SCR 98/46) ; taux unique de 20 % HT posé par la loi de finances 2001 (art. 6).
+  Valeur par défaut avant 2012 : le taux de 9 % est appliqué depuis 1950 (comme avant la datation
+  des sources ; clé attestee_le), bien qu'il diffère de l'historique connu ci-dessus ; à corriger
+  si l'on simule avant 2012.
+metadata:
+  attestee_le: '2011-12-28'
+  reference:
+  - Annexe fiscale à l'ordonnance n° 2011-480 du 28 décembre 2011 (Budget 2012), art. 2, p. 34-35 du PDF - https://www.dgbf.ci/wp-content/uploads/2022/03/ANNEXE-FISCALE-2012.pdf
+  - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, TVA, taux réduit 9 % (art. 359 du CGI), p. 47-48 du PDF - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
+  - FMI, SCR 98/46, Summary of the Tax System as of December 31, 1997, 5.1.1 VAT (reduced 11 %), p. 44 (p. 46 du PDF) - https://www.imf.org/external/pubs/ft/scr/1998/cr9846.pdf
+  - Banque mondiale, DRD-227, février 1987, p. 12 (p. 19 du PDF) - https://documents1.worldbank.org/curated/en/632961468770351612/pdf/multi-page.pdf
 unit: /1
 values:
-    1950-01-01: 0.09
+  1950-01-01: 0.09

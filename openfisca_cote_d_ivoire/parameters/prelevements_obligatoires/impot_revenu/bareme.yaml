@@ -1,4 +1,30 @@
-description: Bareme de Impot General sur le revenu
+description: Barème de l'impôt général sur le revenu (IGR) retenu sur les salaires, par part (R/N)
+documentation: |
+  Barème annuel de l'IGR sur les salaires (art. 243-4° du CGI ancien), appliqué au revenu net
+  imposable par part (R/N) puis multiplié par le nombre de parts N. Supprimé pour les revenus à
+  partir de 2024 (fusion dans l'ITS, ordonnance n° 2023-719). La base R est le paramètre
+  abattement_igr (R = [80 % B - (IS + CN)] x 85 %).
+
+  La source décrit l'impôt par formules : impôt = (R x t / (100 + t)) - k x N, avec t = 10, 15, 20,
+  25, 35, 45 et 60 %, l'IGR étant déductible de sa propre base (taux effectif maximal 60/160 =
+  37,5 %). Cette écriture équivaut à un barème marginal sur R/N de taux exacts t / (100 + t) :
+  10/110, 15/115, 20/120, 25/125, 35/135, 45/145 et 60/160, saisis ici avec dix décimales. Avec les
+  seuils de la source, ces taux restituent les constantes k publiées à moins de 30 F par part près
+  (p. ex. 300 000 x 10/110 = 27 273) ; l'écart résiduel vient des arrondis de la source (seuils
+  imprimés 547 000 / 548 000, etc.).
+
+  Datation : il n'existe pas de date « inconnue » dans OpenFisca. Le barème est attesté en vigueur
+  au 31 décembre 1997 (FMI, SCR 98/46 ; clé attestee_le) et à l'identique en 2022 (DGI, édition
+  2022) ; la continuité entre ces deux dates est supposée, non vérifiée texte par texte. Il est
+  appliqué par défaut depuis 1950 : le barème antérieur à 1997 n'est pas sourcé. Le FMI imprime
+  10 600 000 pour le seuil supérieur, la DGI 10 106 000 : on retient 10 106 000, cohérent avec la
+  constante 1 183 594 de la formule ; le chiffre du FMI est vraisemblablement une coquille.
+metadata:
+  unit: currency
+  attestee_le: '1997-12-31'
+  reference:
+  - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, 2.1.3 IGR retenu sur les salaires, barème annuel, p. 20-21 du PDF - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
+  - FMI, Côte d'Ivoire - Selected Issues and Statistical Appendix, SCR 98/46, Summary of the Tax System as of December 31, 1997, 1.2.4 General income tax, p. 42 (p. 44 du PDF) - https://www.imf.org/external/pubs/ft/scr/1998/cr9846.pdf
 brackets:
 - rate:
     1950-01-01:
@@ -8,44 +34,43 @@ brackets:
       value: 0.0
 - rate:
     1950-01-01:
-      value: 0.09
+      value: 0.0909090909  # 10/110
   threshold:
     1950-01-01:
       value: 300000
 - rate:
     1950-01-01:
-      value: 0.13
+      value: 0.1304347826  # 15/115
   threshold:
     1950-01-01:
       value: 547000
 - rate:
     1950-01-01:
-      value: 0.167
+      value: 0.1666666667  # 20/120
   threshold:
     1950-01-01:
       value: 979000
 - rate:
     1950-01-01:
-      value: 0.20
+      value: 0.2  # 25/125
   threshold:
     1950-01-01:
       value: 1519000
 - rate:
     1950-01-01:
-      value: 0.26
+      value: 0.2592592593  # 35/135
   threshold:
     1950-01-01:
       value: 2644000
 - rate:
     1950-01-01:
-      value: 0.31
+      value: 0.3103448276  # 45/145
   threshold:
     1950-01-01:
       value: 4669000
 - rate:
     1950-01-01:
-      value: 0.375
+      value: 0.375  # 60/160
   threshold:
     1950-01-01:
       value: 10106000
-

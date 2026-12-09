@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "OpenFisca-COTE-D-IVOIRE"
-version = "1.1.1"
+version = "1.2.0"
 description = "OpenFisca tax and benefit system for Côte d'Ivoire"
 readme = "README.md"
 license = { text = "AGPL-3.0" }

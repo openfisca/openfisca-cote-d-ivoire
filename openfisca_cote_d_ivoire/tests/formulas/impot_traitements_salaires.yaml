@@ -48,12 +48,12 @@
   output:
     impot_traitements_salaires: [2304000, 2238000, 2172000, 2106000, 2040000, 1974000, 1908000, 1842000, 1776000]
 
-- name: Impôt à 0 sur salaire avant 2024 (pas d'ITS)
+- name: Avant 2024, impôt sur les salaires (IS) = 1,5 % x 80 % du brut (DGI 2022, p. 18)
   period: 2023
   input:
-    salaire_imposable: 12000000
+    salaire_brut: 12000000
   output:
-    impot_traitements_salaires: 0
+    impot_traitements_salaires: 144000
 
 - name: IGR supprimé en 2024 (note DGI n° 00026, p. 1, fusion dans l'ITS)
   period: 2024
@@ -62,9 +62,9 @@
   output:
     impot_general_revenu: 0
 
-- name: IGR inchangé en 2023
+- name: IGR nul en 2023 sous le premier seuil (R/N <= 300 000)
   period: 2023
   input:
-    salaire_imposable: 1000
+    salaire_brut: 1000
   output:
     impot_general_revenu: 0

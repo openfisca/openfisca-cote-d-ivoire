@@ -1,5 +1,27 @@
-description: Taux TVA normal
-reference: http://www.dgi.cgici.com/indexs.htm
+description: Taux normal de TVA (hors taxe)
+documentation: |
+  Taux exprimés sur une base hors taxe. Avant 1994, la loi exprimait le taux sur une base taxe
+  comprise (TTC) : 20 % TTC depuis 1982 (Banque mondiale DRD-227, tableau 6), soit 20/80 = 25 % HT
+  (conversion t / (1 - t) décrite par la même source, note 3), chiffre confirmé par le rapport
+  13115-CI (taux normal « ramené de 25 à 20 % » en janvier 1994). Taux TTC antérieurs (DRD-227,
+  tableau 6) : 8 % en 1960-1961, 10 % en 1962-1963, 13 % en 1964-1967, 15 % en 1968-1973, 16 % en
+  1974-1975, 17 % en 1976, 18 % en 1977, 19 % en 1978-1981 ; non saisis (dates au jour près
+  inconnues). Le 1er janvier est une convention pour 1982, 1994 et 2003 (année seule connue).
+  18 % à partir de 2003 : loi de finances 2003 non consultée ; taux attesté en vigueur fin 2011 et
+  en 2022.
+  Valeur par défaut avant 1982 : le taux de 1982 (25 % HT) est appliqué depuis 1950 (clé
+  attestee_le), faute de saisie des taux antérieurs ci-dessus ; à corriger si l'on simule avant
+  1982.
+metadata:
+  attestee_le: '1982-01-01'
+  reference:
+  - Banque mondiale, DRD-227, Heian et Monson, The Value-Added Tax in the Côte d'Ivoire, février 1987, p. 12 (taux TTC, p. 19 du PDF) et tableau 6 (p. 27 du PDF) - https://documents1.worldbank.org/curated/en/632961468770351612/pdf/multi-page.pdf
+  - Banque mondiale, rapport 13115-CI, 7 juin 1994, p. 11 du PDF (réforme de janvier 1994, 25 % → 20 %) - https://documents1.worldbank.org/curated/en/794961468244804646/pdf/multi-page.pdf
+  - FMI, SCR 98/46, Summary of the Tax System as of December 31, 1997, 5.1.1 VAT (20 %), p. 44 (p. 46 du PDF) - https://www.imf.org/external/pubs/ft/scr/1998/cr9846.pdf
+  - Annexe fiscale à l'ordonnance n° 2011-480 du 28 décembre 2011 (Budget 2012), art. 2, exposé des motifs, p. 34 du PDF (18 %) - https://www.dgbf.ci/wp-content/uploads/2022/03/ANNEXE-FISCALE-2012.pdf
+  - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, TVA (art. 339 et suivants du CGI), 18 % sur une base hors taxe, p. 47 du PDF - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
 unit: /1
 values:
-    1950-01-01: 0.18
+  1950-01-01: 0.25
+  1994-01-01: 0.20
+  2003-01-01: 0.18

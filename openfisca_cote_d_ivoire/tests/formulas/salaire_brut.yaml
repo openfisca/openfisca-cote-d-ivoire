@@ -1,19 +1,57 @@
-- name: Salarié au salaire moyen
+# Inversion du salaire net à payer déclaré (salaire) vers le salaire brut (inversion.py).
+# Valeurs attendues recalculées avec les barèmes sourcés (voir impot_general_revenu.yaml).
+
+# Avant 2024 : net 1 200 000, N = 1 -> brut 1 382 288,54 ; vérification :
+# IS = 16 587,46 ; CN = 7 587,46 ; R = 0,85 x (1 105 830,83 - 24 174,93) = 919 407,52 ;
+# IGR = 22 454,55 + (919 407,52 - 547 000) x 15/115 = 71 029,44 ; cotisations = 87 084,18 ;
+# net = 1 382 288,54 - 87 084,18 - 16 587,46 - 7 587,46 - 71 029,44 = 1 200 000.
+- name: Salarié au salaire moyen (2016)
   period: 2016
+  absolute_error_margin: 1  # variables en float32
   input:
     salaire: 1200000
-
   output:
-    salaire_imposable: 1286815.6
-    salaire_brut: 1373335.8
-    impot_general_revenu: 86815.57
+    salaire_brut: 1382288.54
+    salaire_imposable: 1295204.36
+    impot_traitements_salaires: 16587.46
+    contribution_nationale: 7587.46
+    impot_general_revenu: 71029.44
+    salaire_net_a_payer: 1200000
 
+- name: Inversion du cas calculé à la main (brut 1 200 000, N = 1, net 1 049 253,72)
+  period: 2016
+  absolute_error_margin: 1  # variables en float32
+  input:
+    salaire: 1049253.7154
+  output:
+    salaire_brut: 1200000
 
-- name: Salarié au salaire moyen
+- name: Inversion du cas calculé à la main (brut 6 000 000, N = 2, net 4 770 223,26)
+  period: 2016
+  absolute_error_margin: 1  # variables en float32
+  input:
+    salaire: 4770223.2569
+    marie: true
+  output:
+    salaire_brut: 6000000
+
+# À partir de 2024 : brut 12 000 000, N = 1. Cotisations = 756 000 ; base mensuelle ITS =
+# 11 244 000 / 12 = 937 000 ; impôt = 16 % x 165 000 + 21 % x 560 000 + 24 % x 137 000
+# = 26 400 + 117 600 + 32 880 = 176 880 par mois (note DGI n° 00026, p. 2), RICF nulle pour 1 part ;
+# net = 11 244 000 - 12 x 176 880 = 9 121 440.
+- name: Inversion ITS 2024 (brut 12 000 000, N = 1, net 9 121 440)
+  period: 2024
+  absolute_error_margin: 1  # variables en float32
+  input:
+    salaire: 9121440
+  output:
+    salaire_brut: 12000000
+    impot_traitements_salaires: 2122560
+    salaire_net_a_payer: 9121440
+
+- name: Salaire nul ou négatif
   period: 2016
   input:
-    salaire: 1286815.6 - 86815.57
+    salaire: [0, -1000]
   output:
-    salaire_imposable: 1286815.6
-    impot_general_revenu: 86815.57
-    salaire_net_a_payer: 1286815.6 - 86815.57
+    salaire_brut: [0, 0]

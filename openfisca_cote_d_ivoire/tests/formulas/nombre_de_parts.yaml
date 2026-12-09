@@ -26,3 +26,45 @@
     veuf_ve: [true, true, true, true, true, true, true, true, true]
   output:
     nombre_de_parts: [1, 2.5, 3, 3.5, 4, 4.5, 5, 5, 5]
+
+# Cas par situation. Source des deux exemples : note de service DGI n° 00026/MFB/DGI/DLCD du
+# 3 janvier 2024 (p. 3 et 4 du PDF). Aucune source consultée ne donne le tableau des parts pour
+# 1997-2023 : les autres cas suivent la règle du modèle.
+
+- name: Célibataire sans enfant - 1 part
+  period: 2024
+  input:
+    nombre_enfants_a_charge: 0
+  output:
+    nombre_de_parts: 1
+
+- name: Marié sans enfant - 2 parts
+  period: 2024
+  input:
+    marie: true
+    nombre_enfants_a_charge: 0
+  output:
+    nombre_de_parts: 2
+
+- name: Célibataire avec 3 enfants à charge - 3 parts (note DGI n° 00026, p. 3)
+  period: 2024
+  input:
+    nombre_enfants_a_charge: 3
+  output:
+    nombre_de_parts: 3
+
+- name: Veuf avec 3 enfants à charge - 3,5 parts (note DGI n° 00026, p. 4)
+  period: 2024
+  input:
+    veuf_ve: true
+    nombre_enfants_a_charge: 3
+  output:
+    nombre_de_parts: 3.5
+
+- name: Plafond de 5 parts (marié, 10 enfants)
+  period: 2024
+  input:
+    marie: true
+    nombre_enfants_a_charge: 10
+  output:
+    nombre_de_parts: 5

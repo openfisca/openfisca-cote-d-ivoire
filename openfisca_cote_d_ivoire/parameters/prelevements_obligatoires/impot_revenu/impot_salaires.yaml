@@ -1,0 +1,15 @@
+description: Taux de l'impôt sur les salaires (IS, part salariale de l'ITS avant 2024), appliqué au revenu net (80 % du brut)
+documentation: |
+  IS = 1,5 % du revenu net, revenu net = 80 % du salaire brut (paramètre abattement), soit 1,2 % du
+  brut (art. 115 et suivants, art. 120 du CGI ancien). Fusionné dans l'ITS à partir de 2024
+  (ordonnance n° 2023-719) : sans objet ensuite.
+  Datation : taux attesté en vigueur au 31/12/1997 (FMI SCR 98/46 ; clé attestee_le) et en 2022
+  (DGI). Appliqué par défaut depuis 1950 : le taux antérieur à 1997 n'est pas sourcé.
+metadata:
+  attestee_le: '1997-12-31'
+  reference:
+  - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, 2.1.1 IS, p. 18 du PDF - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
+  - FMI, SCR 98/46, Summary of the Tax System as of December 31, 1997, 1.2.2 ITS, p. 41 (p. 43 du PDF) - https://www.imf.org/external/pubs/ft/scr/1998/cr9846.pdf
+unit: /1
+values:
+  1950-01-01: 0.015
