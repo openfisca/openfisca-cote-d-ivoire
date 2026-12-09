@@ -3,7 +3,7 @@ documentation: |
   Tarif extérieur commun (TEC) de la CEDEAO, en vigueur en Côte d'Ivoire depuis le 1er janvier 2015
   (circulaire n° 1687/MPMB/DGD du 29 décembre 2014) : cinq catégories de droit de douane ad valorem
   (0, 5, 10, 20 et 35 %), redevance statistique de 1 % et prélèvement communautaire de la CEDEAO de
-  0,5 % (non modélisé) ; le prélèvement communautaire de solidarité (PCS) de l'UEMOA « demeure » à
+  0,5 % (paramètres du dossier prelevements_communautaires) ; le prélèvement communautaire de solidarité (PCS) de l'UEMOA « demeure » à
   1 % pour les produits des États hors UEMOA pendant une période transitoire de cinq ans. Taux
   maintenus par le passage au SH 2017 au 1er janvier 2018 (circulaire n° 1883 du 12 décembre 2017),
   qui note que le PCS et le prélèvement de l'Union africaine (0,2 %, non modélisé) « demeurent en
@@ -11,7 +11,7 @@ documentation: |
   Datation :
   - 2015-01-01 (circulaire n° 1687) : catégorie 4 (35 %), créée par le TEC CEDEAO (acte additionnel
     A/SA.1/06/09 du 22 juin 2009) ; non définie avant.
-  - Catégories 0 à 3, redevance statistique, PCS : taux attestés au 1er janvier 2015, déjà en
+  - Catégories 0 à 3, PCS : taux attestés au 1er janvier 2015, déjà en
     vigueur sous le TEC de l'UEMOA (quatre bandes de 0, 5, 10 et 20 %, depuis 2000 ; texte ivoirien
     de mise en œuvre non retrouvé). La date conventionnelle de 2007 est conservée, la date
     d'attestation étant notée en métadonnée (clé attestee_le).
@@ -28,7 +28,6 @@ metadata:
   - consommation_intermediaire
   - consommation_finale
   - biens_specifiques
-  - redevance_statistique
   - prelevement_communautaire_de_solidarite
 exonere:
   description: Biens sociaux essentiels
@@ -69,14 +68,6 @@ biens_specifiques:
       value: 0.35
   metadata:
     unit: /1
-redevance_statistique:
-  description: Redevance Statistique (RS)
-  values:
-    2007-01-01:
-      value: 0.01
-  metadata:
-    unit: /1
-    attestee_le: '2015-01-01'
 prelevement_communautaire_de_solidarite:
   description: Prélèvement Communautaire de Solidarité (PCS)
   values:

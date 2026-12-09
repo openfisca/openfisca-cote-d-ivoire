@@ -2,7 +2,7 @@ description: Taux de l'impôt sur les salaires (IS, part salariale de l'ITS avan
 documentation: |
   IS = 1,5 % du revenu net, revenu net = 80 % du salaire brut (paramètre abattement), soit 1,2 % du
   brut (art. 115 et suivants, art. 120 du CGI ancien). Fusionné dans l'ITS à partir de 2024
-  (ordonnance n° 2023-719) : sans objet ensuite.
+  (ordonnance n° 2023-719) : sans objet ensuite, paramètre clos au 2024-01-01 (valeur null : non défini ensuite).
   Datation : taux de 1,5 % attesté en janvier 1978 (Banque mondiale, rapport 3113 ; clé
   attestee_le), en décembre 1980 et janvier 1982 à 1986 (FMI), en décembre 1992 et au 31/12/1997
   (FMI) et en 2022 (DGI) ; présumé inchangé entre ces dates. Appliqué par défaut depuis 1950 : le
@@ -21,3 +21,4 @@ metadata:
 unit: /1
 values:
   1950-01-01: 0.015
+  2024-01-01: null

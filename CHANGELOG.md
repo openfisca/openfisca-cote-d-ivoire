@@ -1,5 +1,18 @@
 # Changelog
 
+### 1.6.0
+
+* Évolution du système socio-fiscal. Résultats modifiés : aucun (les formules calculaient déjà un IS, une CN et un IGR nuls à partir de 2024 ; les paramètres modifiés par ailleurs ne sont pas utilisés par les formules ou ne changent que de métadonnées).
+* Périodes concernées : paramètres de l'IS, de la CN et de l'IGR non définis à partir du 01/01/2024 ; droits d'enregistrement des associations et des immeubles à l'étranger désormais définis avant le 01/01/2024.
+* Zones impactées : `parameters/prelevements_obligatoires/` (`impot_revenu/` : `impot_salaires`, `contribution_nationale`, `bareme`, `abattement`, `abattement_igr` ; `prelevements_sociaux/` : `prestations_familiales`, `accidents_du_travail` ; `droits_enregistrement/` : `vente_immeubles`, `credit_bailleur`, `associations`, `immeubles_etranger` ; `impots_indirects/` : `droits_douane`, `droits_accises/tabacs`, `droits_accises/boissons`).
+* Détails :
+  - Réconciliation avec les repères socio-fiscaux de la Côte d'Ivoire. Règle de date : un texte sans clause d'effet est exécutoire trois jours francs après sa publication au Journal officiel (décret n° 61-175 du 18 mai 1961, art. 1er), date ajoutée aux références.
+  - Prestations familiales, accidents du travail (taux minimal et maximal) : `attestee_le` passe du 02/08/1999 (signature de la loi n° 99-477) au 06/09/1999 (JORCI du 02/09/1999 + trois jours francs).
+  - Date de publication au JO notée dans `metadata.official_journal_date` (format de baremes-ipp-yaml) : vente d'immeubles (2013-2015 : ordonnances n° 2013-280, 2014-163 et 2015-206), crédit-bailleur (2016, ordonnance n° 2015-771, JO à confirmer), loi n° 99-477 (prestations familiales, accidents du travail), annexe fiscale 2018 (tabacs, boissons).
+  - Droits d'enregistrement des associations caritatives (2 %) et des immeubles situés à l'étranger (1,5 %) : valeurs seulement attestées au 01/01/2024, appliquées par défaut depuis 1950 avec `attestee_le: '2024-01-01'`.
+  - Redevance statistique : un seul paramètre, `impots_indirects.prelevements_communautaires.redevance_statistique` (1 % au 01/01/2015) ; le doublon `impots_indirects.droits_douane.redevance_statistique` est supprimé (aucune formule ne l'utilisait).
+  - IS, CN et IGR sur salaires (avec l'abattement de 20 % et le facteur de 85 % de la base de l'IGR) : paramètres clos au 01/01/2024 (valeur `null`), date de la fusion dans l'ITS (ordonnance n° 2023-719).
+
 ### 1.5.0
 
 * Évolution du système socio-fiscal. Résultats modifiés : aucun (paramètres nouveaux, non utilisés par les formules ; taux réduit de TVA non utilisé).

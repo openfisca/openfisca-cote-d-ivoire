@@ -2,8 +2,9 @@ description: Acquisition d'un immeuble par une association caritative
 documentation: |
   Acquisition d'un immeuble par une association caritative — prix d'acquisition (art. 760 du CGI).
   Datation :
-  - 2024-01-01 : étape « à partir de 2024 »
+  - 1950-01-01 (convention, clé attestee_le) : valeur attestée en vigueur au 2024-01-01 (étape « à partir de 2024 »), date d'effet non établie, appliquée par défaut avant
 metadata:
+  attestee_le: '2024-01-01'
   reference:
   - Annexe fiscale à la loi de finances n° 2023-1000 du 18 décembre 2023 (budget 2024), art. 2 (droit
     fixe 25 000 F ; cessions de terrains hors notaire, art. 760), p. 25-27 du PDF (pages imprimées 3-5)
@@ -15,5 +16,5 @@ metadata:
   - Code général des impôts (version HTML DGI 2026), art. 760, 762, 765 - https://dgi.cgici.com/V2026/page-177.html
   unit: /1
 values:
-  2024-01-01:
+  1950-01-01:
     value: 0.02
