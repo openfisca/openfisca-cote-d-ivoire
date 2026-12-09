@@ -1,6 +1,8 @@
 from openfisca_core.model_api import *
 from openfisca_cote_d_ivoire.entities import *
 
+from openfisca_cote_d_ivoire import calculs_salaires
+
 
 class accidents_du_travail(Variable):
     value_type = float
@@ -19,9 +21,10 @@ class cotisations_salariales(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Cotisation sociale salariales"
+    label = "Cotisations sociales salariales"
 
     def formula(person, period):
+        # Même périmètre que calculs_salaires.cotisations_salariales (utilisé par l'inversion).
         return person('retraite_salarie', period)
 
 
@@ -71,16 +74,15 @@ class retraite_salarie(Variable):
     label = "Cotisation sociale retraite (salarié)"
 
     def formula(person, period, parameters):
-        salaire_brut_annuel = person('salaire_brut', period)
-        retraite = parameters(period).prelevements_obligatoires.prelevements_sociaux.retraite
-        return 12 * retraite.salarie.calc(salaire_brut_annuel / 12)
+        p = parameters(period).prelevements_obligatoires
+        return calculs_salaires.retraite_salarie(person('salaire_brut', period), p)
 
 
 class salaire_imposable(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Salaire imposable"
+    label = "Salaire brut diminué des cotisations salariales (base de l'ITS à partir de 2024)"
 
     def formula(person, period, parameters):
         salaire_brut_annuel = person('salaire_brut', period)
@@ -92,7 +94,7 @@ class salaire_super_brut(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Salaire imposable"
+    label = "Salaire super brut (salaire brut et cotisations employeur)"
 
     def formula(person, period, parameters):
         salaire_brut_annuel = person('salaire_brut', period)
@@ -118,7 +120,7 @@ class sante_salarie(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Cotisation santé employeur"
+    label = "Cotisation santé salarié"
 
     def formula_2019_07_01(person, period, parameters):
         # TODO FIXME car pas clair

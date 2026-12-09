@@ -15,6 +15,9 @@ description: Impôt sur le revenu des créances
 
 taux:
   description: Taux de l'impôt sur les créances
+  metadata:
+    reference:
+    - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, 4.2 IRC (art. 193 du CGI), p. 34 du PDF (valeur attestée en 2022 ; date de début non vérifiée) - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
   values:
     2008-01-01: 0.18  # TODO date ?
 
@@ -40,11 +43,17 @@ comptes_de_depots_superieur_a_5_ans:
 
 comptes_courants_particuliers:
   description: Taux appliqué aux compte courants des particuliers
+  metadata:
+    reference:
+    - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, 4.2 IRC (art. 193 du CGI), p. 34 du PDF (valeur attestée en 2022 ; date de début non vérifiée) - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
   values:
     2008-01-01: 0.135  # TODO date ?
 
 comptes_courants_entreprises:
   description: Taux appliqué aux compte courants des entreprises
+  metadata:
+    reference:
+    - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, 4.2 IRC (art. 193 du CGI), p. 34 du PDF (valeur attestée en 2022 ; date de début non vérifiée) - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
   values:
     2008-01-01: 0.165  # TODO date ?
 

@@ -1,50 +1,76 @@
+# Impôts sur les salaires avant 2024 : IS, CN et IGR.
+# Sources des barèmes :
+# - DGI, Impôts et taxes en Côte d'Ivoire, édition 2022 : IS p. 18, CN p. 19-20, IGR p. 20-21 du PDF ;
+# - FMI, SCR 98/46, Summary of the Tax System as of December 31, 1997, p. 43-44 du PDF (taux de 5 %
+#   de la CN pour la tranche mensuelle 130 001-200 000, la DGI imprimant 1,5 %, coquille probable).
+# Formules : IS = 1,5 % x 80 % x B ; CN = barème mensuel sur 80 % x B / 12 ;
+# R = [80 % B - (IS + CN)] x 85 % ; IGR = N x barème(R / N), taux marginaux t / (100 + t).
+
 - name: Non imposable
   period: 2016
   input:
-    salaire_imposable: 1000
+    salaire_brut: 1000
   output:
-    salaire_imposable: 1000
     impot_general_revenu: 0
+    contribution_nationale: 0
 
-# TODO modify to test correctly
-# - name: Imposable première tranche
-#   period: 2016
-#   input:
-#     salaire_imposable: 1250 + 100
-#   output:
-#     salaire_imposable: 1250 + 100
-#     impot_general_revenu: 1.6
+# Brut 1 200 000 F par an (100 000 F par mois), célibataire sans enfant (N = 1).
+# - cotisations retraite = 6,3 % x 1 200 000 = 75 600
+# - IS = 1,5 % x 80 % x 1 200 000 = 14 400
+# - CN : base mensuelle 80 % x 100 000 = 80 000 ; 1,5 % x (80 000 - 50 000) = 450 par mois, 5 400 par an
+# - R = 0,85 x (960 000 - 14 400 - 5 400) = 0,85 x 940 200 = 799 170 ; R/N dans la tranche 547 000 - 979 000
+# - IGR = 247 000 x 10/110 + (799 170 - 547 000) x 15/115 = 22 454,545 + 32 891,739 = 55 346,28
+#   (la formule DGI R x 15/115 - 48 913 x N donne 55 326,57 : écart de 20 F dû aux constantes arrondies de la source)
+# - net à payer = 1 200 000 - 75 600 - 14 400 - 5 400 - 55 346,28 = 1 049 253,72
+- name: Brut 1 200 000, N = 1 (calcul à la main, DGI 2022 et FMI 1997)
+  period: 2016
+  absolute_error_margin: 1  # variables en float32
+  input:
+    salaire_brut: 1200000
+  output:
+    retraite_salarie: 75600
+    impot_traitements_salaires: 14400
+    contribution_nationale: 5400
+    impot_general_revenu: 55346.28
+    salaire_net_a_payer: 1049253.72
 
+# Brut 6 000 000 F par an (500 000 F par mois), marié sans enfant (N = 2).
+# - cotisations retraite = 6,3 % x 6 000 000 = 378 000 (sous le plafond mensuel de 1 647 315)
+# - IS = 1,5 % x 80 % x 6 000 000 = 72 000
+# - CN : base mensuelle 400 000 ; 1,5 % x 80 000 + 5 % x 70 000 + 10 % x 200 000 = 1 200 + 3 500 + 20 000
+#   = 24 700 par mois, 296 400 par an
+# - R = 0,85 x (4 800 000 - 72 000 - 296 400) = 3 766 860 ; R/N = 1 883 430 (tranche 1 519 000 - 2 644 000)
+# - IGR par part = 247 000 x 10/110 + 432 000 x 15/115 + 540 000 x 20/120 + 364 430 x 25/125
+#   = 22 454,545 + 56 347,826 + 90 000 + 72 886 = 241 688,37 ; IGR = 2 x 241 688,37 = 483 376,74
+#   (formule DGI : 3 766 860 x 25/125 - 135 000 x 2 = 483 372)
+# - net à payer = 6 000 000 - 378 000 - 72 000 - 296 400 - 483 376,74 = 4 770 223,26
+- name: Brut 6 000 000, marié sans enfant (calcul à la main, DGI 2022 et FMI 1997)
+  period: 2016
+  absolute_error_margin: 1  # variables en float32
+  input:
+    salaire_brut: 6000000
+    marie: true
+  output:
+    nombre_de_parts: 2
+    retraite_salarie: 378000
+    impot_traitements_salaires: 72000
+    contribution_nationale: 296400
+    impot_general_revenu: 483376.74
+    salaire_net_a_payer: 4770223.26
 
-# - name: Imposable première tranche
-#   period: 2016
-#   input:
-#     salaire_imposable: 1530586.8
-#   output:
-#     impot_general_revenu: 24469.387
+- name: Barème défini avant 1997 (valeur attestée en 1997 appliquée par défaut)
+  period: 1988
+  absolute_error_margin: 1  # variables en float32
+  input:
+    salaire_brut: 1200000
+  output:
+    impot_general_revenu: 55346.28
+    salaire_net_a_payer: 1049253.72
 
-
-# - name: Imposable première tranche
-#   period: 2016
-#   input:
-#     salaire_imposable: 1530586.8
-#   output:
-#     impot_general_revenu: 24469.387
-
-
-# - name: Salarié au salaire moyen
-#   period: 2016
-#   input:
-#     salaire_imposable: 1219491.9
-#   output:
-#     impot_general_revenu: 19491.87
-
-
-# - name: Salarié au salaire moyen
-#   period: 2016
-#   input:
-#     salaire_imposable: 1219491.9
-#     marie: True
-
-#   output:
-#     impot_general_revenu: 19471.87
+- name: CN nulle à partir de 2024 (fusionnée dans l'ITS)
+  period: 2024
+  input:
+    salaire_brut: 6000000
+  output:
+    contribution_nationale: 0
+    impot_general_revenu: 0

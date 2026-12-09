@@ -7,21 +7,21 @@ class salaire(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Salaires et Traitements tirés d'une activitée formelle (activité principale)"
+    label = "Salaires et Traitements tirés d'une activité formelle (activité principale)"
 
 
 class salaire_brut(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Salaires et traitements brut tirés d'une activitée formelle"
+    label = "Salaires et traitements brut tirés d'une activité formelle"
 
 
 class revenus_activites_secondaires(Variable):
     value_type = float
     entity = Person
     definition_period = YEAR
-    label = "Tous les revenus tirés des activitées secondaires"
+    label = "Tous les revenus tirés des activités secondaires"
 
 
 class pension_retraite(Variable):

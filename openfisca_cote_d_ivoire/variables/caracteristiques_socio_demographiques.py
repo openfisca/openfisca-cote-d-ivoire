@@ -65,6 +65,16 @@ class nombre_de_parts(Variable):
     entity = Household
     definition_period = YEAR
     label = "Nombre de parts fiscales pour le calcul de l'impôt sur le revenu"
+    reference = [
+        "Note de service DGI n° 00026/MFB/DGI/DLCD du 3 janvier 2024, exemples d'application : « célibataire avec 3 enfants à charge : 3 parts » (p. 3 du PDF), « veuf avec trois enfants à charge : 3,5 parts » (p. 4 du PDF)",
+        ]
+    documentation = """
+    Une part pour un célibataire ou un veuf sans enfant, deux pour un marié ; une demi-part par
+    enfant à charge ; une demi-part supplémentaire pour un célibataire avec enfants ; plafond de
+    5 parts. La note DGI n° 00026 (2024) ne donne que deux exemples, cohérents avec ces règles ;
+    aucune source consultée ne donne le tableau des parts applicable de 1997 à 2023 (IGR) : les
+    mêmes règles y sont supposées.
+    """
 
     def formula(household, period):
         nombre_enfants_a_charge = household('nombre_enfants_a_charge', period)

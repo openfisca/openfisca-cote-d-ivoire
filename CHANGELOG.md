@@ -1,5 +1,21 @@
 # Changelog
 
+### 1.2.0
+
+* Évolution du système socio-fiscal. Résultats modifiés de 1950 à 2023 (impôts sur les salaires) et inversion du salaire net modifiée pour toutes les périodes.
+* Périodes concernées : du 01/01/1950 au 31/12/2023 (IS, CN, IGR, inversion) ; à partir du 01/01/2024 (inversion du salaire net).
+* Zones impactées : `parameters/prelevements_obligatoires/impot_revenu/`, `parameters/prelevements_obligatoires/impots_indirects/tva/`, `variables/prelevements_obligatoires/`, `variables/caracteristiques_socio_demographiques.py`, `variables/revenus.py`, `calculs_salaires.py`, `inversion.py`.
+* Détails :
+  - Ajoute l'impôt sur les salaires (IS, 1,5 % de 80 % du brut ; paramètre `impot_salaires`), qui devient la formule de `impot_traitements_salaires` avant 2024, et la contribution nationale (CN, barème mensuel sur 80 % du brut : 0 % jusqu'à 50 000 F, 1,5 %, 5 %, 10 % au-delà de 200 000 F ; paramètre `contribution_nationale`) : nouvelle variable `contribution_nationale`, nulle à partir de 2024 (fusion dans l'ITS), comptée dans `impot_revenu` et déduite de `salaire_net_a_payer`. Sources : DGI « Impôts et taxes en Côte d'Ivoire », édition 2022 (p. 18-20) et FMI SCR 98/46 au 31/12/1997 (p. 43-44 du PDF) ; la DGI imprime 1,5 % pour la tranche 130 001-200 000 de la CN, coquille probable : 5 % (FMI) est retenu.
+  - Base de l'IGR conforme à la source : R = [80 % du brut - (IS + CN)] x 85 % (nouveau paramètre `abattement_igr`), au lieu de 80 % du salaire diminué des cotisations sociales ; les versements volontaires de retraite (déductibles dans la limite de 6 %) ne sont pas modélisés.
+  - Taux exacts du barème de l'IGR, t / (100 + t) : 10/110, 15/115, 20/120, 25/125, 35/135, 45/145, 60/160, au lieu des arrondis 0,09, 0,13, 0,167, 0,26 et 0,31. Seuils vérifiés (DGI 2022 et FMI 1997).
+  - Inversion du salaire net à payer (`salaire_brut`) exacte et vectorisée, sans itération : le net étant affine par morceaux et croissant en brut, on calcule par nombre de parts tous les points de rupture (cotisations, CN, seuils de l'IGR ou de l'ITS, RICF) et on interpole. Elle intègre désormais l'IS, la CN et la nouvelle base de l'IGR avant 2024, et l'ITS avec la RICF à partir de 2024 (elle appliquait à tort le barème de l'IGR après 2024). Formules partagées entre variables et inversion dans le nouveau module `calculs_salaires.py`.
+  - Dates : les paramètres attestés au 31/12/1997 (barème de l'IGR, abattement de 20 %, IS, CN, abattement de 85 %) sont appliqués par défaut depuis 1950, la date d'attestation étant notée en métadonnée (`attestee_le`) ; de même pour la TVA (25 % HT appliqué avant 1982, 9 % appliqué avant 2012). Aucun paramètre ne devient indéfini avant 1997.
+  - TVA : taux normal 25 % HT (20 % TTC) en 1982, 20 % en 1994, 18 % en 2003 (Banque mondiale DRD-227 et 13115-CI, FMI, annexe fiscale 2012, DGI 2022) ; taux réduit de 9 % (date d'instauration inconnue). IRC et IRVM : références DGI 2022 ajoutées (valeurs et dates inchangées).
+  - `nombre_de_parts` : référence à la note DGI n° 00026 du 3 janvier 2024 (exemples p. 3 et 4) et tests par situation ; aucune source ne donne le tableau des parts pour 1997-2023.
+  - Libellés corrigés (« revenu », « activité(s) », `salaire_super_brut`, `sante_salarie`, `salaire_imposable`).
+  - Exemple : salaire net à payer de 1 200 000 F par an, une part, 2016 : brut 1 373 336 F avant, 1 382 289 F après.
+
 ### 1.1.1
 
 * Amélioration technique.
