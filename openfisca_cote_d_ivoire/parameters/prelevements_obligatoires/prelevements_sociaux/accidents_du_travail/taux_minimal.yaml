@@ -1,4 +1,20 @@
 description: Taux de cotisation minimale accidents du travail (employeur)
+documentation: |
+  Branche des accidents du travail et maladies professionnelles de la CNPS : taux de 2 % à 5 % selon
+  le risque de l'activité, entièrement à la charge de l'employeur (taux minimal : 2 %).
+  Datation :
+  - 1999-08-02 (loi n° 99-477 du 2 août 1999 portant modification du Code de prévoyance sociale,
+    art. 13 et 17) : fourchette de 2 % à 5 %, attestée aussi par les guides de la CNPS (2021) et la
+    fiche « Recouvrement » (2018). Appliqué par défaut depuis 1950 (clé attestee_le) ; au
+    1er janvier 1986, le FMI donne un taux unique de 2,5 % (SM/86/128 ; non saisi).
+  Plafond mensuel (70 000 F, puis 75 000 F à partir du 1er janvier 2023) non modélisé : la cotisation
+  porte sur le salaire brut entier.
+metadata:
+  attestee_le: '1999-08-02'
+  reference:
+  - Loi n° 99-477 du 2 août 1999 portant modification du Code de prévoyance sociale (JORCI du 2 septembre 1999), art. 13 et 17, p. 3 du PDF (JO p. 707) - https://www.cnps.ci/wp-content/uploads/2020/08/Loi-n%C2%B0-99-477-du-02-ao%C3%BBt-1999-portant-modification-du-Code-de-Pr%C3%A9voyance-Sociale-Amendment-to-the-Social-Security-Code.pdf
+  - CNPS, Guide de l'assuré social (2021), p. 9 du PDF (AT 2 à 5 %) - https://www.cnps.ci/wp-content/uploads/2021/04/GUIDE-ASSURE-SOCIAL.pdf
+  - FMI, SM/86/128, Côte d'Ivoire - Recent Economic Developments (10 juin 1986), Appendix I « Summary of the Tax System, as at January 1986 », 2 « Social Security contributions », p. 84 du PDF (2,5 %) - https://archivescatalog.imf.org/Details/ArchiveExecutive/125080507
 unit: /1
 values:
   1950-01-01: .02
