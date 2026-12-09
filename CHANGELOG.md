@@ -1,5 +1,17 @@
 # Changelog
 
+### 1.4.0
+
+* Évolution du système socio-fiscal. Résultats modifiés en 2012 (cotisations de retraite) et à partir de 2023 (plafonds des cotisations de retraite et de prestations familiales).
+* Périodes concernées : du 11/01/2012 au 31/12/2012 ; à partir du 01/01/2023.
+* Zones impactées : `parameters/prelevements_obligatoires/prelevements_sociaux/` (`retraite/salarie`, `retraite/employeur`, `prestations_familiales`, `accidents_du_travail`), `parameters/prelevements_obligatoires/impots_indirects/droits_douane`.
+* Détails :
+  - Datation des cotisations sociales de la CNPS, jusqu'ici sans référence : taux de retraite de 6,3 % / 7,7 % attestés au 01/01/2013 (ordonnance n° 2012-03 du 11 janvier 2012, art. 22 : 14 %, répartition 55/45), prestations familiales de 5,75 % et accidents du travail de 2 à 5 % au 02/08/1999 (loi n° 99-477, art. 12, 13 et 17) ; valeurs appliquées par défaut depuis 1950 (`attestee_le`), historique antérieur (8 % jusqu'en 2011, état FMI de janvier 1986) documenté mais non saisi.
+  - Retraite en 2012 : 12 % répartis 55/45, soit 5,4 % (salarié) et 6,6 % (employeur), du 11/01/2012 au 31/12/2012 (même ordonnance).
+  - Plafonds au 01/01/2023 (communiqué de la CNPS, SMIG de 75 000 F) : retraite 3 375 000 F par mois au lieu de 1 647 315 F ; prestations familiales 75 000 F au lieu de 70 000 F. Le plafond retraite intermédiaire de 2 700 000 F n'est pas saisi (date d'effet non établie).
+  - Droits de douane : TEC de la CEDEAO au 01/01/2015 (circulaire des Douanes n° 1687 du 29 décembre 2014) ; la catégorie 4 (35 %) est datée du 01/01/2015 au lieu de 2007 ; les autres taux gardent la date conventionnelle de 2007 avec `attestee_le: '2015-01-01'`. PCS de 0,8 % (attesté au 12/12/2017, circulaire n° 1883) non saisi faute de date de passage.
+  - Exemple : brut mensuel de 2 000 000 F en 2023 : retraite salariale 103 781 F avant, 126 000 F après.
+
 ### 1.3.0
 
 * Évolution du système socio-fiscal. Résultats modifiés de 1950 à 1978 (CN et IGR sur salaires).

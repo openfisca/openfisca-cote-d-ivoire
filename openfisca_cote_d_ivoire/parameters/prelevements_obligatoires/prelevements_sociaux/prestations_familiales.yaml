@@ -1,4 +1,25 @@
 description: Barème des cotisations famille payée par l'employeur (barème mensuel)
+documentation: |
+  Branche des prestations familiales de la CNPS : 5,75 % des rémunérations mensuelles soumises à
+  cotisation, dont 0,75 % au titre de l'assurance maternité, entièrement à la charge de
+  l'employeur, sous un plafond mensuel.
+  Datation :
+  - 1999-08-02 (loi n° 99-477 du 2 août 1999 portant modification du Code de prévoyance sociale,
+    art. 10 et 12) : taux de 5,75 %, attesté aussi par les guides de la CNPS (2021). Appliqué par
+    défaut depuis 1950 (clé attestee_le) ; au 1er janvier 1986, le taux était de 5,5 %
+    (FMI, SM/86/128 ; date d'effet non établie, non saisi).
+  Plafond : 70 000 F par mois, attesté au 1er janvier 1986 (840 000 F par an, FMI) et en 2013-2022
+  (guides de la CNPS), appliqué par défaut depuis 1950 ; 75 000 F à partir du 1er janvier 2023
+  (communiqué de la CNPS, à la suite du SMIG de 75 000 F).
+metadata:
+  attestee_le: '1999-08-02'
+  threshold_unit: currency
+  rate_unit: /1
+  reference:
+  - Loi n° 99-477 du 2 août 1999 portant modification du Code de prévoyance sociale (JORCI du 2 septembre 1999), art. 12, p. 2 du PDF (JO p. 706) - https://www.cnps.ci/wp-content/uploads/2020/08/Loi-n%C2%B0-99-477-du-02-ao%C3%BBt-1999-portant-modification-du-Code-de-Pr%C3%A9voyance-Sociale-Amendment-to-the-Social-Security-Code.pdf
+  - CNPS, Guide de l'assuré social (2021), p. 9 du PDF (5,75 % dont 0,75 % maternité sous plafond de 70 000 F) - https://www.cnps.ci/wp-content/uploads/2021/04/GUIDE-ASSURE-SOCIAL.pdf
+  - CNPS, communiqué « Nouveau plafond des cotisations sociales de la CNPS » (janvier 2023), p. 1 du PDF (plafond de 75 000 F au 1er janvier 2023) - https://www.cnps.ci/wp-content/uploads/2023/01/NOUVEAU-PLAFOND-DES-COTISATIONS-SOCIALES-DE-LA-CNPS.pdf
+  - FMI, SM/86/128, Côte d'Ivoire - Recent Economic Developments (10 juin 1986), Appendix I « Summary of the Tax System, as at January 1986 », 2 « Social Security contributions », p. 84 du PDF (5,5 %, plafond de 840 000 F par an) - https://archivescatalog.imf.org/Details/ArchiveExecutive/125080507
 brackets:
 - rate:
     1950-01-01:
@@ -12,3 +33,5 @@ brackets:
   threshold:
     1950-01-01:
       value: 70000.0
+    2023-01-01:
+      value: 75000.0

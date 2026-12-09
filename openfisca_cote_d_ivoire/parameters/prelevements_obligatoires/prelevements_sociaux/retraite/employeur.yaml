@@ -1,7 +1,41 @@
 description: Barème des cotisations employeur de retraite (par mois)
+documentation: |
+  Branche retraite de la CNPS (salariés du secteur privé), barème mensuel. Taux de 14 % depuis le
+  1er janvier 2013, réparti à 55 % pour l'employeur et 45 % pour le salarié, soit 7,7 % à la
+  charge de l'employeur, sous un plafond mensuel égal à 45 fois le SMIG.
+  Datation :
+  - 2013-01-01 (ordonnance n° 2012-03 du 11 janvier 2012, art. 22 nouveau : 14 % au-delà du
+    31 décembre 2012, répartition 55/45) : taux de 7,7 %, attesté aussi par les guides de la CNPS
+    (2021) et la fiche « Recouvrement » (2018). Appliqué par défaut depuis 1950 (clé attestee_le),
+    faute de saisie de l'historique ci-dessous.
+  - 2012-01-11 (même ordonnance, à compter de sa signature et jusqu'au 31 décembre 2012) : 12 %,
+    répartis 55/45, soit 6,6 % à la charge de l'employeur.
+  - Historique connu mais non saisi : 8 % au total jusqu'en 2011 (communiqué du Conseil des
+    ministres du 11 janvier 2012 ; répartition non connue, au moins 50 % pour l'employeur selon
+    l'art. 21 de la loi n° 99-477) ; 1,8 % à la charge de l'employeur, sans plafond, au 1er janvier
+    1986 (FMI, SM/86/128). Dates d'effet antérieures non établies.
+  Plafond : 1 647 315 F par mois (45 x SMIG de 36 607 F, guide de l'employeur de la CNPS), appliqué
+  par défaut depuis 1950 ; 3 375 000 F (45 x 75 000 F) à partir du 1er janvier 2023 (communiqué de la
+  CNPS). Le plafond intermédiaire de 2 700 000 F (45 x 60 000 F, guide de l'assuré social de 2021)
+  n'est pas saisi : sa date d'effet n'est pas établie (SMIG de 60 000 F au 20 novembre 2013).
+metadata:
+  attestee_le: '2013-01-01'
+  threshold_unit: currency
+  rate_unit: /1
+  reference:
+  - Ordonnance n° 2012-03 du 11 janvier 2012 modifiant les articles 22, 50, 95, 149 à 163 ter et complétant l'article 168 de la loi n° 99-477, art. 22 nouveau, p. 1-2 du PDF (copie ressaisie, portail eRegulations Côte d'Ivoire) - https://cotedivoire.eregulations.org/media/ordonnance_code_prevoyance_sociale_225.pdf
+  - Communiqué du Conseil des ministres du 11 janvier 2012 (8 % avant la réforme, 12 % en 2012, 14 % dès janvier 2013), p. 2-3 du PDF - https://www.gouv.ci/uploads/publications/1372331568CCM_11_01_2012.pdf
+  - CNPS, Guide de l'assuré social (2021), p. 9 du PDF (14 %, 7,7 % / 6,3 %) - https://www.cnps.ci/wp-content/uploads/2021/04/GUIDE-ASSURE-SOCIAL.pdf
+  - CNPS, Guide de l'employeur (2021), p. 12 du PDF (répartition 55/45 ; plafond de 1 647 315 F) - https://www.cnps.ci/wp-content/uploads/2021/04/GUIDE-EMPLOYEUR.pdf
+  - CNPS, communiqué « Nouveau plafond des cotisations sociales de la CNPS » (janvier 2023), p. 1 du PDF (plafond retraite de 3 375 000 F au 1er janvier 2023) - https://www.cnps.ci/wp-content/uploads/2023/01/NOUVEAU-PLAFOND-DES-COTISATIONS-SOCIALES-DE-LA-CNPS.pdf
+  - FMI, SM/86/128, Côte d'Ivoire - Recent Economic Developments (10 juin 1986), Appendix I « Summary of the Tax System, as at January 1986 », 2 « Social Security contributions », p. 84 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125080507
 brackets:
 - rate:
     1950-01-01:
+      value: .077
+    2012-01-11:
+      value: .066
+    2013-01-01:
       value: .077
   threshold:
     1950-01-01:
@@ -12,3 +46,5 @@ brackets:
   threshold:
     1950-01-01:
       value: 1647315.0
+    2023-01-01:
+      value: 3375000.0
