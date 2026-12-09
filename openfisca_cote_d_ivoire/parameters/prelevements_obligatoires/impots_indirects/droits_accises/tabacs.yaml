@@ -3,7 +3,7 @@ documentation: |
   Droits d'accises sur les tabacs — taux unique, toutes catégories de tabacs (cigarette électronique, pipes, chicha depuis 2022) ; prix de vente sortie-usine hors TVA ou valeur en douane (art. 418-III et 419 du CGI).
   Datation :
   - 2015-01-01 : étape « Tabacs — 2015-2017 »
-  - 2018-01-01 : étape « Tabacs — 2018 » ; annexe fiscale à la loi n° 2017-870, publiée au JO n° 7 spécial du 29/12/2017 (loi de finances pour 2018, date du 1er janvier retenue ; la note DGI n° 4359 du 29/12/2017 situe l'entrée en vigueur au 2 janvier, trois jours francs après le JO)
+  - 2018-01-02 : étape « Tabacs — 2018 » (corrigée en 2018-01-02, convention de date du 10/12/2026) ; annexe fiscale à la loi n° 2017-870, publiée au JO n° 7 spécial du 29/12/2017 (loi de finances pour 2018). Article 9 (texte) et note de présentation générale relus en entier (OCR, dépôt /tmp) : aucune clause d'effet propre à cet article (pas de « à compter du 1er janvier 2018 »), ni de disposition générale d'entrée en vigueur ailleurs dans l'annexe. Entrée en vigueur de droit commun (décret n° 61-175, trois jours francs après le JO) : 29/12/2017 + 4 jours = 2 janvier 2018, confirmé par la note DGI n° 4359 du 29/12/2017.
   - 2018-02-15 : étape « Tabacs — 2018 » ; texte rattaché : Annexe fiscale à la loi n° 2018-984 du 28 décembre 2018 (budget 2019), art. 10, exposé des motifs (rappel de l'ordonnance n° 2018-145, 38 % → 36 %), p. 38 du PDF (page imprimée 14)
   - 2019-01-01 : étape « Tabacs — 2019 »
   - 2020-01-01 : étape « Tabacs — 2020 »
@@ -14,7 +14,7 @@ documentation: |
   - 2025-01-01 : étape « Tabacs — 2025 »
 metadata:
   official_journal_date:
-    2018-01-01: "2017-12-29"
+    2018-01-02: "2017-12-29"
   reference:
   - Annexe fiscale à la loi n° 2017-870 du 27 décembre 2017 (budget 2018), note de présentation, p. 8
     du PDF (page imprimée VI) — rappel du taux unique de 35 % fixé par l'annexe 2015 - https://www.dgbf.ci/wp-content/uploads/2022/03/11-ANNEXE-FISCALE-2018.pdf
@@ -52,7 +52,7 @@ metadata:
 values:
   2015-01-01:
     value: 0.35
-  2018-01-01:
+  2018-01-02:
     value: 0.38
   2018-02-15:
     value: 0.36
