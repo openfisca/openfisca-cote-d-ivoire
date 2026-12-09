@@ -1,0 +1,26 @@
+description: Allocation familiale de la CNPS, montant mensuel par enfant à charge
+documentation: |
+  Allocation familiale versée par la CNPS aux salariés, par enfant à charge de 1 à 14 ans (18 ans en
+  apprentissage, 21 ans en cas d'études ou d'infirmité ; loi n° 99-477, art. 49), payable par
+  trimestre à terme échu.
+  Datation :
+  - 2015-01-01 : 2 500 F « pour compter du 1er janvier 2015 » (décision du conseil d'administration
+    de la CNPS entérinée par le décret n° 2017-486 du 26 juillet 2017 ; date d'effet rétroactive
+    fixée par le décret, la date du décret est une date de référence).
+  - 2016-07-01 : 5 000 F « pour compter du 1er juillet 2016 » (même décret) ; montant inchangé dans
+    les fiches de la CNPS de 2018 à 2024.
+  Avant 2015 : non défini. 1 500 F pendant « une trentaine d'années » selon le directeur général de
+  la CNPS (propos rapportés par la presse, non vérifiés sur un texte) : non saisi.
+  Aucune variable du modèle n'utilise encore ce paramètre.
+metadata:
+  unit: currency
+  reference:
+  - Communiqué du Conseil des ministres du 26 juillet 2017 (décret portant revalorisation du montant des allocations familiales versées par la CNPS), p. 2-3 du PDF - https://www.gouv.ci/uploads/publications/1501147088CCM%20du%2026%2007%2017-V4%20DEF%20(1).pdf
+  - Décret n° 2017-486 du 26 juillet 2017 portant revalorisation du montant des allocations familiales versées par la CNPS (numéro relevé sur NATLEX, texte non retrouvé en libre accès)
+  - CNPS, Bulletin d'informations statistiques sur les prestations familiales, juin 2022, p. 1 du PDF - https://www.cnps.ci/wp-content/uploads/2023/04/BULLETIN-DINFORMATIONS-STATISTIQUES-SUR-LES-PRESTATIONS-FAMILIALES-JUIN-2022.pdf
+  - CNPS, fiche « Allocations familiales », p. 1 du PDF - https://www.cnps.ci/wp-content/uploads/2022/11/ALLOCATIONS-FAMILIALES-V2.pdf
+values:
+  2015-01-01:
+    value: 2500
+  2016-07-01:
+    value: 5000

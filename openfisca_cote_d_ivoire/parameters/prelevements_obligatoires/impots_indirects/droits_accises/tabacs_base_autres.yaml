@@ -1,0 +1,17 @@
+description: Prix de vente sortie-usine minimal des cigarettes
+documentation: |
+  Prix de vente sortie-usine minimal des cigarettes — autres tabacs (production locale, importations d'un État lié par un accord d'union douanière).
+  Datation :
+  - 2025-01-01 : étape « Tabacs — 2025 »
+metadata:
+  reference:
+  - Annexe fiscale à la loi n° 2024-1109 du 18 décembre 2024 (budget 2025), art. 19, p. 8 (note) et p.
+    85-87 (exposé et texte) du PDF - https://www.dgbf.ci/wp-content/uploads/2025/01/Annexe1-Annexe-Fiscale.pdf
+  - Code général des impôts (HTML DGI 2026), art. 418-III (57 %) et art. 419 (base minimale 20 000 F)
+    - https://dgi.cgici.com/V2026/page-124.html
+  - Code général des impôts (HTML DGI 2026), art. 1085 (7 %) - https://dgi.cgici.com/V2026/page-250.html
+  - Code général des impôts (HTML DGI 2026), art. 1133 (6 %) - https://dgi.cgici.com/V2026/page-284.html
+  unit: currency
+values:
+  2025-01-01:
+    value: 20000

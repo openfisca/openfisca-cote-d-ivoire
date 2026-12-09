@@ -1,0 +1,13 @@
+description: Acquisition par le preneur à la levée de l'option de crédit-bail
+documentation: |
+  Acquisition par le preneur à la levée de l'option de crédit-bail — prix d'acquisition (art. 760 du CGI).
+  Datation :
+  - 2012-01-01 : étape « 2012 (crédit-bail immobilier) »
+metadata:
+  reference:
+  - Annexe fiscale à l'ordonnance n° 2011-480 du 28 décembre 2011 (budget 2012), art. 21 — texte, p. 77
+    du PDF (page imprimée 43) - https://www.dgbf.ci/wp-content/uploads/2022/03/ANNEXE-FISCALE-2012.pdf
+  unit: /1
+values:
+  2012-01-01:
+    value: 0.01

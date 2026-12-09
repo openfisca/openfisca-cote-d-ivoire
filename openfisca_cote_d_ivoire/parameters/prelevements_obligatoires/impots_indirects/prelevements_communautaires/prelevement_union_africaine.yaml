@@ -1,0 +1,16 @@
+description: Prélèvement de l'Union africaine (PUA), en proportion de la valeur en douane
+documentation: |
+  Prélèvement perçu à l'importation en sus des droits de douane du TEC.
+  Datation :
+  - 2018-01-01 : TEC de la CEDEAO base SH 2017 (circulaire n° 1883 du 12/12/2017, date de référence ;
+    clé attestee_le) ; date d'institution du prélèvement non établie.
+  Aucune variable du modèle n'utilise encore ce paramètre.
+metadata:
+  attestee_le: '2018-01-01'
+  unit: /1
+  reference:
+  - Circulaire n° 1883 du 12 décembre 2017 des Douanes ivoiriennes (TEC CEDEAO base SH 2017 ; RS 1 %, PCC 0,5 %, PCS 0,8 %, PUA 0,2 %), p. 1-2 - https://www.douanes.ci/sites/default/files/base_documentaire/3786.pdf
+  - Circulaire n° 2258/MBPE/DGD du 31 juillet 2023 des Douanes ivoiriennes (TEC CEDEAO base SH 2022 au 8 août 2023 ; mêmes taux), p. 2 - https://www.douanes.ci/sites/default/files/base_documentaire/c_2258.pdf
+values:
+  2018-01-01:
+    value: 0.002

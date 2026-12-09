@@ -1,0 +1,25 @@
+description: Échange d'immeubles sans retour
+documentation: |
+  Échange d'immeubles sans retour — valeur d'une des parts (art. 720 du CGI).
+  Datation :
+  - 1950-01-01 (convention, clé attestee_le) : valeur attestée en vigueur au 2011-12-31 (étape « avant 2012 »), date d'effet non établie, appliquée par défaut avant
+  - 2019-01-01 : étape « échanges d'immeubles à partir de 2019 »
+metadata:
+  attestee_le: '2011-12-31'
+  reference:
+  - Annexe fiscale à l'ordonnance n° 2011-480 du 28 décembre 2011 (budget 2012), art. 21 — exposé des
+    motifs (mutation 10 %, bail 2,5 %), p. 75 du PDF (page imprimée 42) - https://www.dgbf.ci/wp-content/uploads/2022/03/ANNEXE-FISCALE-2012.pdf
+  - Annexe fiscale à la loi n° 2018-984 du 28 décembre 2018 (budget 2019), art. 4 — exposé des motifs
+    (échanges 6 % et 5 %), p. 30 du PDF (page imprimée 6) - https://tresor.gouv.ci/tres/wp-content/uploads/2019/01/Annexe_fiscale_2019-1.pdf
+  - Annexe fiscale pour 2017, art. 3 — exposé des motifs (taux de succession pouvant atteindre 45 %, abattement
+    de 20 000 000 F), p. 26 du PDF (page imprimée 5) - https://www.dgbf.ci/wp-content/uploads/2022/03/4-ANNEXE-FISCALE-2017.pdf
+  - Code général des impôts (version HTML DGI 2026), art. 713, 715, 721 et notes d'historique - https://dgi.cgici.com/V2026/page-177.html
+  - Annexe fiscale à la loi n° 2018-984 du 28 décembre 2018 (budget 2019), art. 4, p. 30 du PDF (page
+    imprimée 6) - https://tresor.gouv.ci/tres/wp-content/uploads/2019/01/Annexe_fiscale_2019-1.pdf
+  - Code général des impôts (version HTML DGI 2026), art. 720 - https://dgi.cgici.com/V2026/page-177.html
+  unit: /1
+values:
+  1950-01-01:
+    value: 0.06
+  2019-01-01:
+    value: 0.03

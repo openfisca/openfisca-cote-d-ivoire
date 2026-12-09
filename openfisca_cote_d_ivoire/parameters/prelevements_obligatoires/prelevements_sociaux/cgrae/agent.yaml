@@ -1,0 +1,22 @@
+description: Cotisation de retraite à la CGRAE (agents de l'État), retenue sur le traitement indiciaire de l'agent
+documentation: |
+  Régimes de pensions gérés par la Caisse générale de retraite des agents de l'État (CGRAE) :
+  8,33 % à la charge de l'agent et 16,67 % à la charge de l'État (25 % au total) du traitement
+  indiciaire, pour les fonctionnaires civils (décret n° 2012-365, art. 18), les militaires (art. 37),
+  les agents non titulaires (art. 44) et les ambassadeurs (art. 61).
+  Datation :
+  - 2012-01-01 : entrée en vigueur de l'ordonnance n° 2012-303 du 4 avril 2012 (art. 214), qui renvoie
+    les taux au décret (art. 55) ; décret d'application n° 2012-365 du 18 avril 2012 (date de
+    référence ; le décret ne fixe pas de date d'effet distincte d'après les repères).
+  Avant 2012 : non défini. 6 % (agent) et 12 % (État) « aux lendemains de l'indépendance jusqu'à fin
+  2011 » selon le ministère de la Fonction publique (page web, pas un texte normatif) : non saisi.
+  Aucune variable du modèle n'utilise encore ce paramètre.
+metadata:
+  unit: /1
+  reference:
+  - Ordonnance n° 2012-303 du 4 avril 2012 portant organisation des régimes de pensions gérés par la CGRAE, art. 55 (p. 13 du PDF) et art. 214 (entrée en vigueur au 1er janvier 2012, p. 43) - https://web.sgg.gouv.ci/uploads/publications/1373647429Decret%20N_2012-303.pdf
+  - Décret n° 2012-365 du 18 avril 2012 fixant les modalités d'application de l'ordonnance n° 2012-303, art. 18 (p. 5 du PDF), 37 (p. 9), 44 (p. 10), 61 (p. 13) - https://web.sgg.gouv.ci/uploads/publications/1373647016Decret%20N_2012-365.pdf
+  - Ministère de la Fonction publique, « Comment vite percevoir sa pension » (6 % / 12 % jusqu'en 2011) - https://www.fonctionpublique.gouv.ci/index.php/front-page/navigator/viewpage/_alaune/223
+values:
+  2012-01-01:
+    value: 0.0833

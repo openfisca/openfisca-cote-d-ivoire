@@ -1,0 +1,16 @@
+description: Partage
+documentation: |
+  Partage — actif partagé.
+  Datation :
+  - 1950-01-01 (convention, clé attestee_le) : valeur attestée en vigueur au 2020-01-01 (étape « barème constaté 2020-2023 »), date d'effet non établie, appliquée par défaut avant
+metadata:
+  attestee_le: '2020-01-01'
+  reference:
+  - DGI, Barème de coûts en matière d'enregistrement (actes ou opérations), p. 1 du PDF - https://www.dgi.gouv.ci/assets/documents/muation%20immobiliere/Bareme_couts_matiere_enregistrement_actes.pdf
+  - 'DGI, Doctrine fiscale 2022 — régime fiscal du groupement d''intérêt économique (art. 754 : 0,3 %
+    / 0,1 % ; apports immobiliers 4 %, art. 760 ; meubles 18 000 F, art. 765), p. 349 du PDF - https://dgi.gouv.ci/assets/documents/pdf/DOCTRINE_FISCALE_2022.pdf'
+  - Code général des impôts (version HTML DGI 2026), art. 754 - https://dgi.cgici.com/V2026/page-177.html
+  unit: /1
+values:
+  1950-01-01:
+    value: 0.01

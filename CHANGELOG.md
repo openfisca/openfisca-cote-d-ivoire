@@ -1,5 +1,16 @@
 # Changelog
 
+### 1.5.0
+
+* Évolution du système socio-fiscal. Résultats modifiés : aucun (paramètres nouveaux, non utilisés par les formules ; taux réduit de TVA non utilisé).
+* Périodes concernées : taux réduit de TVA désormais non défini avant le 01/01/2003.
+* Zones impactées : `parameters/prelevements_obligatoires/` (`impots_indirects/droits_accises/`, `impots_indirects/prelevements_communautaires/`, `droits_enregistrement/`, `impot_foncier/`, `prelevements_sociaux/cgrae/`, `impots_indirects/tva/taux_reduit`, `impot_revenu/foncier`), `parameters/prestations/prestations_familiales/`.
+* Détails :
+  - Reprise des paramètres sourcés des repères socio-fiscaux de la Côte d'Ivoire : droits d'accises (tabacs, boissons, marbres et véhicules, cosmétiques, cartouches, eau ; 2015-2026, annexes fiscales et CGI), droits d'enregistrement (mutations, baux, échanges, successions ; 2012-2024), impôt sur le patrimoine foncier et TVHA (2014-2026), prélèvements communautaires à l'importation (RS, PCC, PCS, PUA ; circulaires des Douanes n° 1687, 1883, 2258), cotisations de retraite à la CGRAE (8,33 % / 16,67 % au 01/01/2012), allocation familiale de la CNPS (2 500 F au 01/01/2015, 5 000 F au 01/07/2016).
+  - Dates : date d'effet uniquement ; une date de signature ou de publication est une date de référence (`metadata.reference`) ou d'attestation (`attestee_le`). Valeurs seulement attestées (droits d'enregistrement au 31/12/2011 et en 2020, taxe sur l'eau et cartouches en 2024) : appliquées par défaut depuis 1950 avec `attestee_le`. Droit de vente d'immeubles à 7 % daté du 19/05/2013 (effet calculé) et non du 24/04/2013 (signature de l'ordonnance n° 2013-280) ; taxe sur les boissons de l'ordonnance n° 2018-145 datée du 15/02/2018 (comme les tabacs) et non du 14/02/2018 (signature).
+  - Taux réduit de TVA de 9 % : daté du 01/01/2003 (date conventionnelle de l'étape des repères) avec `attestee_le: '2011-12-28'` (ordonnance n° 2011-480, date de référence) ; texte de rétablissement non retrouvé.
+  - IRF : références DGI 2024 et 2025 et `attestee_le: '2014-01-01'` (valeur et date de 2008 inchangées) ; test YAML.
+
 ### 1.4.0
 
 * Évolution du système socio-fiscal. Résultats modifiés en 2012 (cotisations de retraite) et à partir de 2023 (plafonds des cotisations de retraite et de prestations familiales).

@@ -1,5 +1,20 @@
-description: Impôt sur le revenu foncier (IRF)
-reference: Articles 149 et 156 du Code générale des impôts (http://www.dgi.gouv.ci/index.php/impots-et-taxes/24-vos-besoins/93-impots-fonciers, http://www.dgi.gouv.ci/images/PDF/depliant_impot_foncier.pdf)
+description: Impôt sur le revenu foncier (IRF), taux des personnes physiques
+documentation: |
+  Taux de 3 % de la valeur locative des immeubles productifs de revenus (personnes physiques ; 4 %
+  pour les entreprises et personnes morales, paramètre impot_foncier.irf_entreprises, non utilisé
+  par la formule).
+  Datation : 2008-01-01 conventionnel (aucun texte de 2008 identifié) ; taux attesté en 2014-2023 par
+  la DGI (Le système fiscal ivoirien, 2024) et inchangé en 2025 (DGI, Impôts et taxes en Côte
+  d'Ivoire, édition 2025). Les repères datent l'étape du 01/01/2014 (annexe fiscale 2014, loi
+  n° 2013-908, texte non disponible en libre accès) ; texte fixant les 3 % non retrouvé, la date de
+  2008 est gardée avec la première attestation lue (clé attestee_le).
+  Période : année des revenus fonciers (variable annuelle impot_revenu_foncier).
+metadata:
+  attestee_le: '2014-01-01'
+  reference:
+  - Articles 149 et 156 du Code général des impôts (http://www.dgi.gouv.ci/index.php/impots-et-taxes/24-vos-besoins/93-impots-fonciers, http://www.dgi.gouv.ci/images/PDF/depliant_impot_foncier.pdf)
+  - DGI, Le système fiscal ivoirien (2024), impôts fonciers, IRF p. 39 du PDF - https://dgi.gouv.ci/assets/documents/LE%20SYSTEME%20FISCAL%20IVOIRIEN.pdf
+  - DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, impôts fonciers, p. 23-29 du PDF - https://dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf
 unit: /1
 values:
   2008-01-01: 0.03

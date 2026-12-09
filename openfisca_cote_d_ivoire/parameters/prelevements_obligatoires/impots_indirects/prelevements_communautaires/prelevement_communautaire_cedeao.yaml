@@ -1,0 +1,16 @@
+description: Prélèvement communautaire de la CEDEAO (PCC), en proportion de la valeur en douane
+documentation: |
+  Prélèvement perçu à l'importation en sus des droits de douane du TEC.
+  Datation :
+  - 2015-01-01 : entrée en vigueur du TEC de la CEDEAO (circulaire n° 1687 du 29/12/2014, date de
+    référence) : 0,5 % ; taux confirmé par les circulaires n° 1883 (2017) et n° 2258 (2023).
+  Aucune variable du modèle n'utilise encore ce paramètre.
+metadata:
+  unit: /1
+  reference:
+  - Circulaire n° 1687/MPMB/DGD du 29 décembre 2014 des Douanes ivoiriennes (entrée en vigueur du TEC CEDEAO au 1er janvier 2015), p. 1-2 (RST 1 %, PCC 0,5 %, PCS 1 % transitoire) - https://www.douanes.ci/sites/default/files/tec/circulaires/2488.pdf
+  - Circulaire n° 1883 du 12 décembre 2017 des Douanes ivoiriennes (TEC CEDEAO base SH 2017 ; RS 1 %, PCC 0,5 %, PCS 0,8 %, PUA 0,2 %), p. 1-2 - https://www.douanes.ci/sites/default/files/base_documentaire/3786.pdf
+  - Circulaire n° 2258/MBPE/DGD du 31 juillet 2023 des Douanes ivoiriennes (TEC CEDEAO base SH 2022 au 8 août 2023 ; mêmes taux), p. 2 - https://www.douanes.ci/sites/default/files/base_documentaire/c_2258.pdf
+values:
+  2015-01-01:
+    value: 0.005

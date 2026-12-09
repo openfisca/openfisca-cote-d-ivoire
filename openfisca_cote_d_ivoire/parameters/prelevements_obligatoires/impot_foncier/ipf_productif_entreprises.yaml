@@ -1,0 +1,36 @@
+description: Impôt sur le patrimoine foncier bâti, immeubles productifs des entreprises et personnes morales
+documentation: |
+  Impôt sur le patrimoine foncier bâti, immeubles productifs des entreprises et personnes morales — valeur locative.
+  Datation :
+  - 2014-01-01 : étape « 2014-2023 »
+  - 2025-01-01 : étape « 2025 »
+  - 2026-01-01 : étape « à partir de 2026 »
+metadata:
+  reference:
+  - DGI, Le système fiscal ivoirien (2024) — impôts fonciers, p. 36-43 du PDF (IRF p. 39 ; IPF bâti p.
+    39-40 ; non bâti p. 41 ; TVHA p. 43) - https://dgi.gouv.ci/assets/documents/LE%20SYSTEME%20FISCAL%20IVOIRIEN.pdf
+  - Annexe fiscale à la loi n° 2019-1080 du 18 décembre 2019 (budget 2020), art. 8 (SCI de copropriété
+    ; taux de 15 % des entreprises), p. 36-37 du PDF (pages imprimées 16-17) - https://budget.gouv.ci/doc/loi/ANNEXE%20FISCALE%202020.pdf
+  - Annexe fiscale à la loi de finances n° 2021-899 du 21 décembre 2021 (budget 2022), art. 16 (constructions
+    inachevées 15 % → 10 % ; art. 158, 161 bis, 165, 177, 179 bis), p. 51-53 du PDF (pages imprimées 32-34)
+    - https://budget.gouv.ci/doc/loi/An2022.pdf
+  - Code général des impôts (version HTML DGI 2026), art. 156, 158, 165 — versions antérieures et notes
+    d'historique (loi n° 2013-908, an. fiscale, art. 9-11 ; loi n° 2015-840, art. 10) - https://dgi.cgici.com/V2026/page-41.html
+  - Annexe fiscale à la loi de finances n° 2024-1109 du 18 décembre 2024 (budget 2025), art. 29 du PDF
+    (art. 28 selon le CGI) — aménagement des dispositions du CGI en matière d'impôt foncier, p. 118-123
+    du PDF (pages imprimées 74-79) - https://www.dgbf.ci/wp-content/uploads/2025/01/Annexe1-Annexe-Fiscale.pdf
+  - DGI, Impôts et taxes en Côte d'Ivoire, édition 2025 — impôts fonciers, p. 23-29 du PDF - https://dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf
+  - Annexe fiscale à la loi de finances n° 2025-987 du 19 décembre 2025 (budget 2026), art. 34 (art. 158,
+    164, 165, 166 CGI), p. 119-123 du PDF (pages imprimées 77-81) ; note de présentation p. 13-14 - https://www.dgbf.ci/wp-content/uploads/2025/12/Annexe-1-Annexe-Fiscale-2026.pdf
+  - 'Annexe fiscale pour 2026, art. 18 (correction technique : rétablissement du taux de 11 %, art. 153
+    et 158) et art. 16 (TVHA due par les possesseurs), p. 75 et 78-79 du PDF (pages imprimées 33 et 36-37)
+    - https://www.dgbf.ci/wp-content/uploads/2025/12/Annexe-1-Annexe-Fiscale-2026.pdf'
+  - Code général des impôts (version HTML DGI 2026), art. 158, 164, 165, 166 - https://dgi.cgici.com/V2026/page-41.html
+  unit: /1
+values:
+  2014-01-01:
+    value: 0.11
+  2025-01-01:
+    value: 0.09
+  2026-01-01:
+    value: 0.11

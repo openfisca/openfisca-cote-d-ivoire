@@ -1,0 +1,77 @@
+description: Taxe spéciale sur les boissons
+documentation: |
+  Taxe spéciale sur les boissons — Boisson.
+  Datation :
+  - 2018-01-01 : étape « Boissons — 1er janvier 2018 »
+  - 2018-02-15 : étape « Boissons — depuis l'ordonnance n° 2018-145 (février 2018) » ; même date que le taux des tabacs issu de la même ordonnance n° 2018-145 (annonce du Premier ministre du 15/02/2018) ; le 14/02/2018 est la date de signature de l'ordonnance (date de référence) ; date d'effet exacte non établie, texte non vu
+metadata:
+  reference:
+  - Annexe fiscale à la loi n° 2017-870 du 27 décembre 2017 (budget 2018), art. 8, p. 42 du PDF (page
+    imprimée 17), vérifiée sur l'image - https://www.dgbf.ci/wp-content/uploads/2022/03/11-ANNEXE-FISCALE-2018.pdf
+  - Code général des impôts (HTML DGI 2026), art. 418-I et II, notes d'historique (ord. n° 2018-145, art.
+    2-2) - https://dgi.cgici.com/V2026/page-124.html
+  - DGI, Impôts et taxes en Côte d'Ivoire, édition 2025 (taxe spéciale sur les boissons), p. 53-54 du
+    PDF - https://dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf
+champagne:
+  description: Champagne
+  metadata:
+    unit: /1
+  values:
+    2018-01-01:
+      value: 0.4
+    2018-02-15:
+      value: 0.4
+vins_ordinaires:
+  description: Vins ordinaires
+  metadata:
+    unit: /1
+  values:
+    2018-01-01:
+      value: 0.35
+    2018-02-15:
+      value: 0.35
+vins_mousseux:
+  description: Vins mousseux et vins d'appellation contrôlée
+  metadata:
+    unit: /1
+  values:
+    2018-01-01:
+      value: 0.4
+    2018-02-15:
+      value: 0.4
+bieres:
+  description: Bières et cidres (et mélanges alcool-boisson sucrée titrant au plus 9°)
+  metadata:
+    unit: /1
+  values:
+    2018-01-01:
+      value: 0.25
+    2018-02-15:
+      value: 0.17
+alcools_moins_35:
+  description: Autres boissons alcoolisées de moins de 35°
+  metadata:
+    unit: /1
+  values:
+    2018-01-01:
+      value: 0.4
+    2018-02-15:
+      value: 0.4
+alcools_35_et_plus:
+  description: Autres boissons alcoolisées de 35° et plus
+  metadata:
+    unit: /1
+  values:
+    2018-01-01:
+      value: 0.45
+    2018-02-15:
+      value: 0.45
+non_alcoolisees:
+  description: Boissons énergétiques et autres boissons non alcoolisées (hors eau)
+  metadata:
+    unit: /1
+  values:
+    2018-01-01:
+      value: 0.2
+    2018-02-15:
+      value: 0.14

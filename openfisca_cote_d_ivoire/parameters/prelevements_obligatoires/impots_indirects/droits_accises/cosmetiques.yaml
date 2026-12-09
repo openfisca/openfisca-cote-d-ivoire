@@ -1,0 +1,15 @@
+description: Droits d'accises sur les produits de parfumerie et cosmétiques
+documentation: |
+  Droits d'accises sur les produits de parfumerie et cosmétiques — produits de beauté, cosmétiques, parfums, extensions de cheveux et mèches.
+  Datation :
+  - 2021-01-01 : étape « Produits de parfumerie et cosmétiques — 2021 »
+metadata:
+  reference:
+  - Code général des impôts (HTML DGI 2026), art. 418-VII, version antérieure (« porté à 50 % », loi n°
+    2020-972, an. fiscale, art. 26-1) - https://dgi.cgici.com/V2026/page-124.html
+  - Annexe fiscale à la loi n° 2021-899 du 21 décembre 2021 (budget 2022), art. 5, exposé des motifs (rappel
+    de l'art. 26 de l'annexe 2021), p. 5 du PDF - https://budget.gouv.ci/doc/loi/An2022.pdf
+  unit: /1
+values:
+  2021-01-01:
+    value: 0.1

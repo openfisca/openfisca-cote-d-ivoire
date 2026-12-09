@@ -1,0 +1,6 @@
+- name: Impôt sur le revenu foncier, 3 % de la valeur locative (DGI 2024 et 2025)
+  period: 2024
+  input:
+    revenu_foncier_brut: 1200000
+  output:
+    impot_revenu_foncier: 36000

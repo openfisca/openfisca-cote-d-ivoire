@@ -1,0 +1,14 @@
+description: Cession de droits sociaux
+documentation: |
+  Cession de droits sociaux — prix de cession (art. 764 bis du CGI).
+  Datation :
+  - 2016-01-01 : étape « 2016 (cessions de droits sociaux) »
+metadata:
+  reference:
+  - Annexe fiscale pour 2017, art. 6 — exposé des motifs citant l'annexe fiscale à la loi n° 2015-840
+    du 28 décembre 2015 (budget 2016), art. 12, p. 34 du PDF (page imprimée 13) - https://www.dgbf.ci/wp-content/uploads/2022/03/4-ANNEXE-FISCALE-2017.pdf
+  - Code général des impôts (version HTML DGI 2026), art. 764 bis - https://dgi.cgici.com/V2026/page-177.html
+  unit: /1
+values:
+  2016-01-01:
+    value: 0.01

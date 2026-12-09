@@ -1,0 +1,17 @@
+description: Impôt sur le patrimoine foncier, emphytéote
+documentation: |
+  Impôt sur le patrimoine foncier, emphytéote — valeur marchande.
+  Datation :
+  - 2026-01-01 : étape « à partir de 2026 »
+metadata:
+  reference:
+  - Annexe fiscale à la loi de finances n° 2025-987 du 19 décembre 2025 (budget 2026), art. 34 (art. 158,
+    164, 165, 166 CGI), p. 119-123 du PDF (pages imprimées 77-81) ; note de présentation p. 13-14 - https://www.dgbf.ci/wp-content/uploads/2025/12/Annexe-1-Annexe-Fiscale-2026.pdf
+  - 'Annexe fiscale pour 2026, art. 18 (correction technique : rétablissement du taux de 11 %, art. 153
+    et 158) et art. 16 (TVHA due par les possesseurs), p. 75 et 78-79 du PDF (pages imprimées 33 et 36-37)
+    - https://www.dgbf.ci/wp-content/uploads/2025/12/Annexe-1-Annexe-Fiscale-2026.pdf'
+  - Code général des impôts (version HTML DGI 2026), art. 158, 164, 165, 166 - https://dgi.cgici.com/V2026/page-41.html
+  unit: /1
+values:
+  2026-01-01:
+    value: 0.002

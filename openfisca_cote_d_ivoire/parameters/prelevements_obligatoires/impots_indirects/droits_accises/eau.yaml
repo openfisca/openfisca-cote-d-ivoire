@@ -1,0 +1,46 @@
+description: Taxe spéciale sur la consommation d'eau
+documentation: |
+  Taxe spéciale sur la consommation d'eau — Tranche de consommation.
+  Datation :
+  - 1950-01-01 (convention, clé attestee_le) : valeur attestée en vigueur au 2024-01-01 (étape « Eau, cartouches — situation 2024-2025 »), date d'effet non établie, appliquée par défaut avant
+metadata:
+  attestee_le: '2024-01-01'
+  reference:
+  - DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, p. 53 (eau) et p. 55 (cartouches) du PDF - https://dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf
+  - DGI, Le système fiscal ivoirien (2024), p. 54 du PDF (eau) - https://dgi.gouv.ci/assets/documents/LE%20SYSTEME%20FISCAL%20IVOIRIEN.pdf
+  - Code général des impôts (HTML DGI 2026), art. 418-IV - https://dgi.cgici.com/V2026/page-124.html
+sociale:
+  description: Tranche sociale
+  metadata:
+    unit: currency
+  values:
+    1950-01-01:
+      value: 0
+domestique:
+  description: Tranche domestique
+  metadata:
+    unit: currency
+  values:
+    1950-01-01:
+      value: 27
+normale:
+  description: Tranche normale
+  metadata:
+    unit: currency
+  values:
+    1950-01-01:
+      value: 165
+industrielle:
+  description: Tranche industrielle
+  metadata:
+    unit: currency
+  values:
+    1950-01-01:
+      value: 221
+administration:
+  description: Administration
+  metadata:
+    unit: currency
+  values:
+    1950-01-01:
+      value: 108
