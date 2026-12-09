@@ -1,0 +1,19 @@
+description: Vente d'immeubles situés à l'étranger
+documentation: |
+  Vente d'immeubles situés à l'étranger — prix de cession (art. 764 du CGI).
+  Datation :
+  - 2024-01-01 : étape « à partir de 2024 »
+metadata:
+  reference:
+  - Annexe fiscale à la loi de finances n° 2023-1000 du 18 décembre 2023 (budget 2024), art. 2 (droit
+    fixe 25 000 F ; cessions de terrains hors notaire, art. 760), p. 25-27 du PDF (pages imprimées 3-5)
+    - https://www.dgbf.ci/wp-content/uploads/2024/03/ANNEXE-1-ANNEXE-FISCALE.pdf
+  - Annexe fiscale pour 2024, note de présentation (taxe de publicité foncière 1,2 % → 0,6 %, art. 12),
+    p. 10 du PDF (page imprimée 66) - https://www.dgbf.ci/wp-content/uploads/2024/03/ANNEXE-1-ANNEXE-FISCALE.pdf
+  - DGI, Impôts et taxes en Côte d'Ivoire, édition 2025 (Titre III, droits d'enregistrement), p. 66 (actes
+    des notaires, sociétés) et p. 70-78 (mutations, baux, successions, partage) du PDF - https://dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf
+  - Code général des impôts (version HTML DGI 2026), art. 760, 762, 765 - https://dgi.cgici.com/V2026/page-177.html
+  unit: /1
+values:
+  2024-01-01:
+    value: 0.015

@@ -1,0 +1,25 @@
+description: Abattement sur les successions, par part
+documentation: |
+  Abattement sur les successions, par part — enfant, ascendant, conjoint survivant, frère ou sœur (art. 737 du CGI).
+  Datation :
+  - 1950-01-01 (convention, clé attestee_le) : valeur attestée en vigueur au 2011-12-31 (étape « avant 2012 »), date d'effet non établie, appliquée par défaut avant
+  - 2017-01-01 : étape « successions et donations à partir de 2017 »
+metadata:
+  attestee_le: '2011-12-31'
+  reference:
+  - Annexe fiscale à l'ordonnance n° 2011-480 du 28 décembre 2011 (budget 2012), art. 21 — exposé des
+    motifs (mutation 10 %, bail 2,5 %), p. 75 du PDF (page imprimée 42) - https://www.dgbf.ci/wp-content/uploads/2022/03/ANNEXE-FISCALE-2012.pdf
+  - Annexe fiscale à la loi n° 2018-984 du 28 décembre 2018 (budget 2019), art. 4 — exposé des motifs
+    (échanges 6 % et 5 %), p. 30 du PDF (page imprimée 6) - https://tresor.gouv.ci/tres/wp-content/uploads/2019/01/Annexe_fiscale_2019-1.pdf
+  - Annexe fiscale pour 2017, art. 3 — exposé des motifs (taux de succession pouvant atteindre 45 %, abattement
+    de 20 000 000 F), p. 26 du PDF (page imprimée 5) - https://www.dgbf.ci/wp-content/uploads/2022/03/4-ANNEXE-FISCALE-2017.pdf
+  - Code général des impôts (version HTML DGI 2026), art. 713, 715, 721 et notes d'historique - https://dgi.cgici.com/V2026/page-177.html
+  - Annexe fiscale à la loi n° 2016-1116 du 8 décembre 2016 (budget 2017), art. 3, p. 26-27 (exposé des
+    motifs) et p. 28-29 (texte) du PDF ; pages imprimées 5-8 - https://www.dgbf.ci/wp-content/uploads/2022/03/4-ANNEXE-FISCALE-2017.pdf
+  - Code général des impôts (version HTML DGI 2026), art. 735 et 737 - https://dgi.cgici.com/V2026/page-177.html
+  unit: currency
+values:
+  1950-01-01:
+    value: 20000000
+  2017-01-01:
+    value: 100000000

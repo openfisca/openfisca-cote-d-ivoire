@@ -1,0 +1,14 @@
+description: Successions et donations, parents jusqu'au 4e degré
+documentation: |
+  Successions et donations, parents jusqu'au 4e degré — part nette de chaque ayant droit (art. 735 du CGI).
+  Datation :
+  - 2017-01-01 : étape « successions et donations à partir de 2017 »
+metadata:
+  reference:
+  - Annexe fiscale à la loi n° 2016-1116 du 8 décembre 2016 (budget 2017), art. 3, p. 26-27 (exposé des
+    motifs) et p. 28-29 (texte) du PDF ; pages imprimées 5-8 - https://www.dgbf.ci/wp-content/uploads/2022/03/4-ANNEXE-FISCALE-2017.pdf
+  - Code général des impôts (version HTML DGI 2026), art. 735 et 737 - https://dgi.cgici.com/V2026/page-177.html
+  unit: /1
+values:
+  2017-01-01:
+    value: 0.1

@@ -1,13 +1,14 @@
 description: Taux réduit de TVA (hors taxe)
 documentation: |
   9 % : attesté en vigueur fin 2011 (l'annexe fiscale pour 2012 en étend le champ) et en 2022.
-  Datation prudente au 1er janvier 2012 : la date d'instauration du taux de 9 % n'est pas connue.
+  Datation : 2003-01-01, date conventionnelle de l'étape « régime codifié au CGI » des repères
+  (réforme de la TVA de 2003) ; texte de rétablissement du taux réduit non retrouvé, date d'effet
+  réelle inconnue. Le 28/12/2011 (ordonnance n° 2011-480 portant budget 2012, dont l'annexe constate
+  le taux en vigueur) est une date de référence : clé attestee_le, et non date de la valeur.
   Historique connu mais non saisi faute de dates sûres : taux réduit égal à la moitié du taux
   normal TTC dès 1962 (Banque mondiale DRD-227, p. 12), soit 10 % TTC en 1982-1993 ; 11 % au
   31/12/1997 (FMI SCR 98/46) ; taux unique de 20 % HT posé par la loi de finances 2001 (art. 6).
-  Valeur par défaut avant 2012 : le taux de 9 % est appliqué depuis 1950 (comme avant la datation
-  des sources ; clé attestee_le), bien qu'il diffère de l'historique connu ci-dessus ; à corriger
-  si l'on simule avant 2012.
+  Avant 2003 : non défini (historique ci-dessus non saisi faute de dates sûres).
 metadata:
   attestee_le: '2011-12-28'
   reference:
@@ -17,4 +18,4 @@ metadata:
   - Banque mondiale, DRD-227, février 1987, p. 12 (p. 19 du PDF) - https://documents1.worldbank.org/curated/en/632961468770351612/pdf/multi-page.pdf
 unit: /1
 values:
-  1950-01-01: 0.09
+  2003-01-01: 0.09
