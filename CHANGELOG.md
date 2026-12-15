@@ -1,5 +1,33 @@
 # Changelog
 
+### 2.0.0
+
+* Évolution technique (incompatible).
+* Détails :
+  - Nouveau module `openfisca_cote_d_ivoire.data` : préparation des données de l'ENV 2015 en Python, réplique des
+    do-files TaxIneq (AFD, 2020) `01-prepare-data-civ` (`1a` ménages et individus, `1b` revenus, `1c` consommation,
+    `1d` fichiers CEQ), à partir des fichiers bruts (sous licence, jamais dans le dépôt : chemins donnés à la
+    commande). Commande : `python -m openfisca_cote_d_ivoire.data produire --wb <WB> --afd <AFD> --sortie <dossier à
+    créer>` ; écrit `TaxeIneq_prdt_CIV.dta`, `TaxeIneq_inc_harm_CIV.dta` et une fiche (empreintes, version,
+    effectifs).
+  - Comparaison aux fichiers Stata du run (tests sautés sans les données), égalité stricte : fichiers intermédiaires
+    `hhdata2015` (15 colonnes), `indata2015` (24), `indinc2015` (toutes sauf l'autoconsommation),
+    `all_consowide_hhdata` (toutes les dépenses non alimentaires) ; `TaxeIneq_inc_harm_CIV` (47 553 individus,
+    12 884 ménages), 32 colonnes sur 38, celles qui ne dépendent pas de l'alimentation ; `TaxeIneq_prdt_CIV`,
+    228 300 lignes non alimentaires sur 528 374.
+  - Alimentation : `aliment_apureT.dta` (INS ; `Section M.dta` en est tiré) manquait lors du portage. Le code qui le
+    lit (autoconsommation de `1b`, dépenses alimentaires de `1c`) est porté du do-file SANS comparaison ; la commande
+    s'arrête tant que le fichier manque. CONDITIONNELLEMENT aux dépenses alimentaires du fichier intermédiaire livré
+    et à l'autoconsommation du fichier final livré, les totaux de consommation et les deux fichiers CEQ complets
+    (38 colonnes, 528 374 lignes) sont strictement égaux.
+  - Écarts au do-file du dossier, reproduits d'après les fichiers livrés : correction des valeurs aberrantes de la
+    consommation à 3 écarts-types (le do-file du 15/06/2020 en dit 4 ; le fichier livré du 07/05/2020 a été produit
+    à 3). Particularités du do-file conservées : `1/4` dans `inlist` (division), `sd_ln >= 3` vrai quand il manque
+    et médiane du logarithme (revenus agricoles), total du total des droits d'inscription, poids individuel.
+  - Retrait de `input_data_builder`, `survey_scenarios`, des tests qui les utilisaient (`test_add_ceq_framework`,
+    `test_aggregates`, `test_aggregates_bis`, `test_analyse_preliminaire`, `test_survey_scenario_from_stata_data`)
+    et de `aggregates.csv` (sortie de `test_aggregates_bis`) ; extra `survey` remplacé par `data` (pandas seul).
+
 ### 1.8.0
 
 * Évolution du système socio-fiscal et amélioration technique.
