@@ -59,7 +59,8 @@ def test_correction_des_aberrants():
 
 
 def test_depenses_alimentaires_sur_un_fichier_factice(tmp_path):
-    """Alimentation (non vérifiée sur données) : forme de la table et calcul d'une ligne."""
+    """Alimentation (non vérifiée sur données) : forme de la table et calcul d'une ligne (table relue d'un .dta)."""
+    from openfisca_cote_d_ivoire.data._stata import lire
     from openfisca_cote_d_ivoire.data.consommation import DAYINY, WEEKINM, depenses_alimentaires
 
     t = pd.DataFrame({"hh1": [1.0, 1.0], "hh2": [2.0, 2.0], "mid": [1.0, 3.0], "m4": [700.0, np.nan],
@@ -67,7 +68,7 @@ def test_depenses_alimentaires_sur_un_fichier_factice(tmp_path):
                       "m13": [100.0, np.nan], "m15": [np.nan, 2.0], "m16": [np.nan, 3.0], "m18": [np.nan, 50.0]})
     chemin = tmp_path / "Section M.dta"
     t.to_stata(chemin, write_index=False)
-    sortie = depenses_alimentaires(chemin)
+    sortie = depenses_alimentaires(lire(chemin))
     assert list(sortie.columns) == ["hhid", "exp_food_M1", "exp_food_gift_M1", "exp_autoconso_M1", "exp_food_M3",
                                     "exp_food_gift_M3", "exp_autoconso_M3"]
     achat = (f32(3000 * 12 / DAYINY) + f32(700 * WEEKINM * 12 / DAYINY)) / 2
