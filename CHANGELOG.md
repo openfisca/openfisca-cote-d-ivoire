@@ -1,5 +1,12 @@
 # Changelog
 
+### 1.7.1
+
+Extra `survey` : OpenFisca-Survey-Manager remplacé par OpenFisca-Data-Manager et OpenFisca-Policy (>= 7, scission de
+Survey-Manager). `survey_scenarios.py` importe `ReformScenario` de `openfisca_policy.scenarios.reform_scenario`,
+`input_data_builder.py` le répertoire de configuration de `openfisca_data_manager.config.paths` (toujours
+`~/.config/openfisca-survey-manager`). Aucun changement du modèle.
+
 ### 1.7.0
 
 * Convention de date du 10/12/2026 (date de la valeur = date d'entrée en vigueur). Zones impactées :

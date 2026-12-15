@@ -1078,7 +1078,7 @@ wheels = [
 
 [[package]]
 name = "openfisca-cote-d-ivoire"
-version = "1.7.0"
+version = "1.7.1"
 source = { editable = "." }
 dependencies = [
     { name = "openfisca-core" },
@@ -1095,7 +1095,8 @@ dev = [
     { name = "yamllint" },
 ]
 survey = [
-    { name = "openfisca-survey-manager" },
+    { name = "openfisca-data-manager" },
+    { name = "openfisca-policy" },
     { name = "pandas" },
     { name = "python-slugify" },
     { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
@@ -1106,7 +1107,8 @@ survey = [
 requires-dist = [
     { name = "openfisca-ceq", marker = "extra == 'ceq'", specifier = ">=1.0.1" },
     { name = "openfisca-core", specifier = ">=43" },
-    { name = "openfisca-survey-manager", marker = "extra == 'survey'", specifier = ">=5.0.1" },
+    { name = "openfisca-data-manager", marker = "extra == 'survey'", specifier = ">=7.0.0,<8" },
+    { name = "openfisca-policy", marker = "extra == 'survey'", specifier = ">=7.0.0,<8" },
     { name = "pandas", marker = "extra == 'survey'" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.3.3" },
     { name = "python-slugify", marker = "extra == 'survey'", specifier = ">=3.0.2" },
@@ -1116,6 +1118,46 @@ requires-dist = [
     { name = "yamllint", marker = "extra == 'dev'", specifier = ">=1.11.1" },
 ]
 provides-extras = ["survey", "ceq", "dev"]
+
+[[package]]
+name = "openfisca-data-manager"
+version = "7.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "chardet" },
+    { name = "configparser" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "pandas" },
+    { name = "pyarrow" },
+    { name = "pyxdg" },
+    { name = "pyyaml" },
+    { name = "tables" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/41/db/5f34de29c9f1d0a21c2af9e2c844bafa68e418e5ef5c7c405c908d6e0fc3/openfisca_data_manager-7.0.0.tar.gz", hash = "sha256:b27b72742b592f3405daea169231f9202e0bd532247829a8e865146a52b6b2ff", size = 183416, upload-time = "2026-12-14T17:48:40.94Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/67/59/0cca1598a40fe2dbf7b5dc8362bf6fb5cb9e2314402fd4c0e56e39b6fcd2/openfisca_data_manager-7.0.0-py3-none-any.whl", hash = "sha256:849640f714606151f218a7348e00936aeb30dcb9a64bcc4bc15d46c0aeda309c", size = 45186, upload-time = "2026-12-14T17:48:40.048Z" },
+]
+
+[[package]]
+name = "openfisca-policy"
+version = "7.0.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "humanize" },
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "openfisca-core" },
+    { name = "openfisca-data-manager" },
+    { name = "pandas" },
+    { name = "scipy", version = "1.17.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
+    { name = "weightedcalcs" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d8/b6/1d5ce524b4ac5341b6e04254a2994730ef70905fd822f9d854a74cb521e0/openfisca_policy-7.0.0.tar.gz", hash = "sha256:206227f8d6aa0416eab64ef3a9af87c7774c8a2879bb0928dae4971e22221278", size = 296429, upload-time = "2026-12-14T17:50:25.648Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0c/d0/e2af9de1ab84824b372842affb540f9a09869f6ce79dae2197647f5e9db1/openfisca_policy-7.0.0-py3-none-any.whl", hash = "sha256:22277256d162b28d1d45962a317538ec2a4bbed0a19ed0932de32257d61c24a8", size = 117975, upload-time = "2026-12-14T17:50:24.514Z" },
+]
 
 [[package]]
 name = "openfisca-survey-manager"

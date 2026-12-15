@@ -1,7 +1,7 @@
 import pandas as pd
 
 from openfisca_core import periods
-from openfisca_survey_manager.scenarios.reform_scenario import ReformScenario
+from openfisca_policy.scenarios.reform_scenario import ReformScenario
 
 from openfisca_cote_d_ivoire import CountryTaxBenefitSystem as CoteDIvoireTaxBenefitSystem
 
