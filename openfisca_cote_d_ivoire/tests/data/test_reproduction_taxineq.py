@@ -156,6 +156,12 @@ def test_fichiers_ceq_conditionnels(etapes, consommation_conditionnelle):
     inc_harm, prdt = construire(indinc, individus, consommation_conditionnelle)
     assert ecarts(oracle, inc_harm, ["pers_id"], [c for c in oracle.columns if c != "pers_id"]) == {}
     assert ecarts(resultat("TaxeIneq_prdt_CIV.dta"), prdt, ["hh_id", "prod_id"], ["depense", "bien_durable"]) == {}
+    # même comparaison, pilotée par le statut déclaré de chaque colonne
+    from openfisca_cote_d_ivoire.data.lignage_env_2015 import CONSOMMATION, LIGNAGE, REVENUS
+
+    assert LIGNAGE.orphelines(REVENUS, oracle.columns) == []
+    assert LIGNAGE.comparer(REVENUS, oracle, inc_harm, ["pers_id"]) == {}
+    assert LIGNAGE.comparer(CONSOMMATION, resultat("TaxeIneq_prdt_CIV.dta"), prdt, ["hh_id", "prod_id"]) == {}
 
 
 def test_production_arretee_sans_alimentation(tmp_path):

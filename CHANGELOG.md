@@ -27,6 +27,14 @@
   - Retrait de `input_data_builder`, `survey_scenarios`, des tests qui les utilisaient (`test_add_ceq_framework`,
     `test_aggregates`, `test_aggregates_bis`, `test_analyse_preliminaire`, `test_survey_scenario_from_stata_data`)
     et de `aggregates.csv` (sortie de `test_aggregates_bis`) ; extra `survey` remplacé par `data` (pandas seul).
+  - Lignage : chaque variable des quatre étapes (1a à 1d) est une fonction marquée `@variable` dont les paramètres
+    nomment les variables lues ; le graphe en est dérivé (`_lignage.py`, copie de `socle-socio-fiscal`). Sorties
+    identiques au bit à la version précédente (3 voies : sans alimentation, conditionnelle, complète sur un fichier
+    d'alimentation synthétique). Lignage déclaré des 43 colonnes des deux fichiers CEQ (`lignage_env_2015.py`,
+    `LIGNAGE.md` : étape, entrées dérivées du graphe, ligne du do-file, cibles d'openfisca-ceq-afrique-ouest,
+    statut : 36 vérifiées, 7 conditionnelles à l'alimentation du run) ; `lignage.json` écrit avec la production.
+    Commandes `lignage`, `graphe [--etape 1a|1b|1c|1d]`, `fiche VARIABLE`. Particularités des do-files relevées dans
+    `data/BIZARRERIES.md`.
 
 ### 1.8.0
 

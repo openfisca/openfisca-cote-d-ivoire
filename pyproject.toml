@@ -44,6 +44,8 @@ packages = ["openfisca_cote_d_ivoire"]
 [tool.ruff]
 line-length = 120
 target-version = "py311"
+force-exclude = true  # vaut aussi pour les fichiers passés par pre-commit
+exclude = ["openfisca_cote_d_ivoire/data/_lignage.py"]  # copie verbatim du socle (test_copie_conforme_du_socle)
 
 [tool.ruff.lint]
 select = ["E", "F", "W"]
