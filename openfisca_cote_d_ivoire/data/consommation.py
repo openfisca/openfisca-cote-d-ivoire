@@ -4,13 +4,23 @@ Les dépenses alimentaires (:func:`depenses_alimentaires`, ``Section M.dta`` ou 
 (:func:`totaliser`) sont portés du do-file sans avoir pu être comparés au fichier livré pour l'alimentation (fichier
 absent lors du portage). :func:`totaliser` est vérifiée en lui donnant les dépenses alimentaires du fichier
 intermédiaire du run (test de reproduction).
+
+Chaque étape est une fonction marquée ``@variable`` dont les paramètres nomment ce qu'elle lit ; le graphe
+(``GRAPHE``) en est dérivé. Grain : une table par section de l'enquête (logement, scolarité, santé, habillement,
+transferts versés, communication, transport, hygiène et loisirs, petits articles, équipement, alimentation), puis
+les dépenses brutes (fusion), annualisées, corrigées des aberrants, et la consommation (totaux). Les dépenses par
+produit restent des colonnes de ces tables (151 colonnes ``exp_*`` sans l'alimentation, 532 avec).
+Entrées : les sections de l'ENV (``section_o``, ``section_la``…, ``section_ko``, ``table_alimentation``) et les
+tables ``menages`` et ``individus`` de l'étape 1a. Bizarreries du do-file : ``BIZARRERIES.md``.
 """
 
+import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from openfisca_cote_d_ivoire.data._lignage import Graphe, variable
 from openfisca_cote_d_ivoire.data._stata import (
     f32,
     lire,
@@ -40,8 +50,11 @@ def total_menage(t, colonne):
     return total_par(t, "hhid", colonne)
 
 
-def logement(wb, hh):
-    o = lire(Path(wb) / "Section O.dta").astype("float64")
+@variable
+def logement_menage(section_o):
+    """Section O : statut d'occupation, type de logement, eau, éclairage, combustible, déchets (dépenses
+    quotidiennes par source, réparties selon la source déclarée)."""
+    o = section_o.astype("float64")
     o["hhid"] = hhid(o)
     r = pd.DataFrame({"hhid": o["hhid"]})
     r["hosownship"] = recode(o["o2"], [([1], 1), ([2], 2), ([3, 4], 3), ([6, 7], 4), ([5, 8], 5)])
@@ -87,7 +100,14 @@ def logement(wb, hh):
     r["exp_comb_autre"] = exp_comb.where(~o17a.isin([1, 2, 4, 5, 6]), 0)
     r["combwood"] = recode(o17a, [([1, 2, 3], 1), ("nonmiss", 0)])
 
-    m = hh.merge(r, on="hhid", how="outer", validate="1:1")
+    return r
+
+
+@variable
+def logement(logement_menage, menages):
+    """Ménages (1a) et logement, loyer imputé aux propriétaires sans loyer déclaré par un modèle hédonique (moindres
+    carrés sur le logarithme du loyer des locataires)."""
+    m = menages.merge(logement_menage, on="hhid", how="outer", validate="1:1")
     # Loyer hédonique : reg lrent nbrooms electricbox watertap waterclos combwood housetyp_flat urban ib1.nregion
     lrent = log_positif(m["exp_rent"])
     x = m[["nbrooms", "electricbox", "watertap", "waterclos", "combwood", "housetyp_flat", "urban"]].copy()
@@ -104,13 +124,15 @@ def logement(wb, hh):
     return m
 
 
-def scolarite(wb, m, ind):
-    la = lire(Path(wb) / "Section La.dta").astype("float64")
+@variable
+def scolarite(section_la, individus):
+    """Section La : dépenses d'éducation, par individu puis totalisées par ménage."""
+    la = section_la.astype("float64")
     la["hhid"] = hhid(la)
     la["pid"] = la["laid"]
     for v in [f"la{k}" for k in range(1, 12)]:
         la.loc[la[v].isin(MANQUANTS), v] = np.nan
-    t = ind[["hhid", "pid"]].merge(la, on=["hhid", "pid"], how="outer", validate="1:1")
+    t = individus[["hhid", "pid"]].merge(la, on=["hhid", "pid"], how="outer", validate="1:1")
     t["exp_droit_inscription"] = f32(t["la1"].fillna(0) + t["la2"].fillna(0))
     noms = {"la3": "fournitures", "la4": "uniformes", "la5": "transports", "la6": "nourritures",
             "la7": "soutients", "la8": "activite_peri", "la9": "contributions", "la10": "administrations",
@@ -120,11 +142,13 @@ def scolarite(wb, m, ind):
     for v in [f"exp_{n}_scolaires" for n in noms.values()] + ["exp_droit_inscription", "exp_droit_inscription"]:
         t[v] = total_menage(t, v)  # exp_droit_inscription deux fois dans la boucle : total du total (sic)
     s = t.groupby("hhid").first()[[f"exp_{n}_scolaires" for n in noms.values()] + ["exp_droit_inscription"]]
-    return m.merge(s.reset_index(), on="hhid", how="left", validate="1:1")
+    return s.reset_index()
 
 
-def section_menage(wb, fichier, renommer, nettoyer, calcul=None):
-    t = lire(Path(wb) / fichier).astype("float64")
+def section_menage(table, renommer, nettoyer, calcul=None):
+    """Codes manquants mis à manquant (``nettoyer``), calculs préalables (``calcul``), renommage, total par ménage
+    de chaque dépense renommée ; une ligne par ménage."""
+    t = table.astype("float64")
     t["hhid"] = hhid(t)
     for v in nettoyer:
         t.loc[t[v].isin(MANQUANTS), v] = np.nan
@@ -137,8 +161,10 @@ def section_menage(wb, fichier, renommer, nettoyer, calcul=None):
     return sortie.groupby("hhid").first().reset_index()
 
 
-def equipement(wb):
-    k = lire(Path(wb) / "Section K&O.dta", ["hh1", "hh2", "kid", "k1", "k3", "k4"]).astype("float64")
+@variable
+def equipement(section_ko):
+    """Section K : achats de biens durables des 12 derniers mois (k4 si k3 == 1), un poste par bien (``kid``)."""
+    k = section_ko.astype("float64")
     k["hhid"] = hhid(k)
     k = k[k["k1"] != 2].copy()
     k["exp_equipement"] = f32((k["k4"] * 1).where(k["k3"] == 1)).fillna(0)
@@ -148,57 +174,82 @@ def equipement(wb):
     return w.reset_index()
 
 
-TRIMESTRIELS = ["exp_health_produits_pharma", "exp_health_consult", "exp_health_hopital", "exp_health_accompagnant",
-                "exp_health_trad_practicien", "exp_health_autre", "exp_health_assurance_mal",
-                "exp_health_medic_trad", "exp_courriers", "exp_communication_autre", "exp_voyage", "exp_maid",
-                "exp_ampoule", "exp_piles", "exp_rasoire"]
-MENSUELS = ["exp_rent", "exp_comm_cabine", "exp_comm_carte_abonnements_tel", "exp_comm_internet",
-            "exp_comm_tel_autre", "exp_comm_chaines_tele", "exp_journaux", "exp_bus_taxi", "exp_carburant",
-            "exp_entretient_reparation", "exp_hygn", "exp_loisirs", "exp_tabac"]
-QUOTIDIENS = ["exp_light_autre", "exp_water_publique", "exp_water_autre", "exp_comb_charbon", "exp_comb_bois",
-              "exp_comb_gaz", "exp_comb_electricite", "exp_comb_petrole", "exp_comb_autre",
-              "exp_light_electricite", "exp_light_petrole", "exp_waste", "exp_light_huile"]
+@variable
+def sante(section_lb):
+    """Section Lb : santé (trimestrielle). Nettoie lb12 mais lit lb13 (sic, voir BIZARRERIES.md)."""
+    noms = [(3, "produits_pharma"), (4, "medic_trad"), (5, "consult"), (6, "hopital"), (7, "accompagnant"),
+            (8, "trad_practicien"), (9, "autre"), (13, "assurance_mal")]
+    return section_menage(section_lb, {f"lb{k}": f"exp_health_{n}" for k, n in noms},
+                          ["lb3", "lb4", "lb5", "lb6", "lb7", "lb8", "lb9", "lb12"])
 
 
+@variable
+def habillement(section_lc):
+    """Section Lc : habillement (annuel)."""
+    noms = ["enfants", "femmes", "hommes", "coutures", "chaussures", "montre", "coiffure", "autre"]
+    return section_menage(section_lc, {f"lc{k}": f"exp_cloth_{n}" for k, n in zip(range(2, 10), noms)},
+                          [f"lc{k}" for k in range(2, 10)])
 
-SECTIONS = [
-    ("Section Lb.dta", {f"lb{k}": n for k, n in [(3, "exp_health_produits_pharma"), (4, "exp_health_medic_trad"),
-                                                 (5, "exp_health_consult"), (6, "exp_health_hopital"),
-                                                 (7, "exp_health_accompagnant"),
-                                                 (8, "exp_health_trad_practicien"), (9, "exp_health_autre"),
-                                                 (13, "exp_health_assurance_mal")]},
-     ["lb3", "lb4", "lb5", "lb6", "lb7", "lb8", "lb9", "lb12"], None),
-    ("Section Lc.dta", {f"lc{k}": f"exp_cloth_{n}" for k, n in
-                        zip(range(2, 10), ["enfants", "femmes", "hommes", "coutures", "chaussures", "montre",
-                                           "coiffure", "autre"])},
-     [f"lc{k}" for k in range(2, 10)], None),
-    ("Section Ld.dta", {"ld1": "exp_transf_parents", "ld2": "exp_transf_epouses", "ld3": "exp_transf_alim_parents",
-                        "ld4": "exp_transf_parents_sante", "ld4b": "exp_transf_parents_education",
-                        "ld4c": "exp_transf_parents_autre", "ld5": "exp_transf_autre_aide",
-                        "ld6": "exp_transf_marriage", "ld7": "exp_transf_funerails",
-                        "ld8": "exp_transf_association"},
-     ["ld1", "ld2", "ld3", "ld4", "ld4b", "ld4c", "ld5", "ld6", "ld7", "ld8"], None),
-    ("Section Le.dta", {"le1": "exp_comm_cabine", "_le23": "exp_comm_carte_abonnements_tel",
-                        "le4": "exp_comm_internet", "le5": "exp_comm_tel_autre", "le6": "exp_comm_chaines_tele",
-                        "le7": "exp_journaux", "le8": "exp_courriers", "le9": "exp_communication_autre"},
-     [f"le{k}" for k in range(1, 10)],
-     lambda t: t.__setitem__("_le23", f32(t["le2"].fillna(0) + t["le3"].fillna(0)))),
-    ("Section Lf.dta", {"lf1": "exp_bus_taxi", "lf2": "exp_carburant", "lf3": "exp_entretient_reparation",
-                        "lf4": "exp_voyage", "lf5": "exp_transport_exceptionnel", "lf6": "exp_assurance_vignette"},
-     [f"lf{k}" for k in range(1, 7)], None),
-    ("Section Lg.dta", {"_hygn": "exp_hygn", "_loisirs": "exp_loisirs", "_tabac": "exp_tabac", "_maid": "exp_maid"},
-     ["lg1", "lg2a", "lg2b", "lg3"],
-     lambda t: t.assign(**{}).pipe(lambda _: [t.__setitem__("_hygn", f32(t["lg1"])),
-                                              t.__setitem__("_loisirs", f32(t["lg2a"])),
-                                              t.__setitem__("_tabac", f32(t["lg2b"] * (30 / 7))),
-                                              t.__setitem__("_maid", f32(t["lg3"]))])),
-    ("Section Lg.dta", {f"_{n}": f"exp_{n}" for n in ["ampoule", "piles", "torche", "machette", "allumette",
-                                                      "parapluie", "rasoire"]},
-     [f"lg{k}" for k in range(4, 11)],
-     lambda t: [t.__setitem__(f"_{n}", f32(t[f"lg{k}"])) for k, n in
-                zip(range(4, 11), ["ampoule", "piles", "torche", "machette", "allumette", "parapluie",
-                                   "rasoire"])]),
-]
+
+@variable
+def transferts_verses(section_ld):
+    """Section Ld : transferts versés à d'autres ménages (annuel)."""
+    renommer = {"ld1": "exp_transf_parents", "ld2": "exp_transf_epouses", "ld3": "exp_transf_alim_parents",
+                "ld4": "exp_transf_parents_sante", "ld4b": "exp_transf_parents_education",
+                "ld4c": "exp_transf_parents_autre", "ld5": "exp_transf_autre_aide", "ld6": "exp_transf_marriage",
+                "ld7": "exp_transf_funerails", "ld8": "exp_transf_association"}
+    return section_menage(section_ld, renommer, ["ld1", "ld2", "ld3", "ld4", "ld4b", "ld4c", "ld5", "ld6", "ld7",
+                                                 "ld8"])
+
+
+@variable
+def communication(section_le):
+    """Section Le : communication (mensuelle ; courrier et autre, trimestriels) ; cartes et abonnements = le2 + le3."""
+
+    def calcul(t):
+        t["_le23"] = f32(t["le2"].fillna(0) + t["le3"].fillna(0))
+
+    renommer = {"le1": "exp_comm_cabine", "_le23": "exp_comm_carte_abonnements_tel", "le4": "exp_comm_internet",
+                "le5": "exp_comm_tel_autre", "le6": "exp_comm_chaines_tele", "le7": "exp_journaux",
+                "le8": "exp_courriers", "le9": "exp_communication_autre"}
+    return section_menage(section_le, renommer, [f"le{k}" for k in range(1, 10)], calcul)
+
+
+@variable
+def transport(section_lf):
+    """Section Lf : transport (mensuel ; voyages trimestriels ; exceptionnel et assurance annuels)."""
+    renommer = {"lf1": "exp_bus_taxi", "lf2": "exp_carburant", "lf3": "exp_entretient_reparation",
+                "lf4": "exp_voyage", "lf5": "exp_transport_exceptionnel", "lf6": "exp_assurance_vignette"}
+    return section_menage(section_lf, renommer, [f"lf{k}" for k in range(1, 7)])
+
+
+@variable
+def hygiene_loisirs(section_lg):
+    """Section Lg (1) : hygiène, loisirs, tabac (hebdomadaire × 30/7), domestique."""
+
+    def calcul(t):
+        t["_hygn"] = f32(t["lg1"])
+        t["_loisirs"] = f32(t["lg2a"])
+        t["_tabac"] = f32(t["lg2b"] * (30 / 7))
+        t["_maid"] = f32(t["lg3"])
+
+    renommer = {"_hygn": "exp_hygn", "_loisirs": "exp_loisirs", "_tabac": "exp_tabac", "_maid": "exp_maid"}
+    return section_menage(section_lg, renommer, ["lg1", "lg2a", "lg2b", "lg3"], calcul)
+
+
+@variable
+def petits_articles(section_lg):
+    """Section Lg (2) : ampoules, piles, torches, machettes, allumettes, parapluies, rasoirs."""
+    noms = ["ampoule", "piles", "torche", "machette", "allumette", "parapluie", "rasoire"]
+
+    def calcul(t):
+        for k, n in zip(range(4, 11), noms):
+            t[f"_{n}"] = f32(t[f"lg{k}"])
+
+    return section_menage(section_lg, {f"_{n}": f"exp_{n}" for n in noms}, [f"lg{k}" for k in range(4, 11)],
+                          calcul)
+
+
 TRIMESTRIELS = ["exp_health_produits_pharma", "exp_health_consult", "exp_health_hopital", "exp_health_accompagnant",
                 "exp_health_trad_practicien", "exp_health_autre", "exp_health_assurance_mal",
                 "exp_health_medic_trad", "exp_courriers", "exp_communication_autre", "exp_voyage", "exp_maid",
@@ -255,15 +306,17 @@ def corriger(v, poids, seuil=SEUIL):
     return v.fillna(0)
 
 
-def depenses_alimentaires(chemin):
+@variable
+def depenses_alimentaires(table_alimentation):
     """Dépenses alimentaires quotidiennes par produit (achats, dons reçus, autoconsommation), NON VÉRIFIÉES.
 
     Une ligne par ménage, colonnes ``exp_food_M<j>``, ``exp_food_gift_M<j>``, ``exp_autoconso_M<j>`` dans l'ordre
     de ``reshape wide`` (produit par produit). Achats : moyenne des estimations annuelles tirées du dernier mois (m5)
     et de la dernière semaine (m4) ; autoconsommation et dons : jours par mois × mois par an × valeur par jour / 365.
     """
-    t = lire(chemin, ["hh1", "hh2", "mid", "m4", "m5", "m6", "m10", "m11", "m13", "m15", "m16",
-                                          "m18"]).astype("float64")
+    if table_alimentation is None:  # préparation sans alimentation (tests)
+        return None
+    t = table_alimentation.astype("float64")
     t["hhid"] = hhid(t)
     t = t[t["mid"].notna()].copy()
     t["fooditem"] = t["mid"]
@@ -298,16 +351,24 @@ def depenses_alimentaires(chemin):
     return large.reset_index()
 
 
-def depenses(wb, menages, individus, alimentaires=None):
-    """Dépenses annuelles du ménage avant correction des aberrants, dans l'ordre des colonnes du run (logement,
-    scolarité, sections L, alimentation, équipement)."""
-    m = logement(wb, menages)
-    m = scolarite(wb, m, individus[["hhid", "pid"]])
-    for fichier, renommer, nettoyer, calcul in SECTIONS:
-        m = m.merge(section_menage(wb, fichier, renommer, nettoyer, calcul), on="hhid", how="outer", validate="1:1")
-    if alimentaires is not None:
-        m = m.merge(alimentaires, on="hhid", how="outer", validate="1:1")
-    m = m.merge(equipement(wb), on="hhid", how="outer", validate="1:1")
+@variable
+def depenses_brutes(logement, scolarite, sante, habillement, transferts_verses, communication, transport,
+                    hygiene_loisirs, petits_articles, depenses_alimentaires, equipement):
+    """Fusion des sections, dans l'ordre du do-file (logement, scolarité, sections L, alimentation, équipement) ;
+    montants par la période de chaque question."""
+    m = logement.merge(scolarite, on="hhid", how="left", validate="1:1")
+    for section in (sante, habillement, transferts_verses, communication, transport, hygiene_loisirs,
+                    petits_articles):
+        m = m.merge(section, on="hhid", how="outer", validate="1:1")
+    if depenses_alimentaires is not None:
+        m = m.merge(depenses_alimentaires, on="hhid", how="outer", validate="1:1")
+    return m.merge(equipement, on="hhid", how="outer", validate="1:1")
+
+
+@variable
+def depenses_annuelles(depenses_brutes):
+    """Dépenses annuelles (× 4, 12 ou 365 selon la période), manquants à 0, rangées dans l'ordre du run."""
+    m = depenses_brutes.copy()
     for v in TRIMESTRIELS:
         m[v] = f32(m[v] * 4)
     for v in MENSUELS:
@@ -356,12 +417,57 @@ def totaliser(m, seuil=SEUIL):
     return m
 
 
-def construire(wb, afd, menages, individus, alimentation=True):
-    """Rend la table large des dépenses par ménage (``all_consowide_hhdata`` du run Stata). Sans ``alimentation``
-    (réservé aux tests), ni dépenses alimentaires ni totaux."""
-    alimentaires = depenses_alimentaires(fichier_alimentation(wb, afd)) if alimentation else None
-    m = depenses(wb, menages, individus, alimentaires)
+@variable
+def depenses_corrigees(depenses_annuelles):
+    """Chaque dépense corrigée des aberrants (:func:`corriger`, pondéré par ``weight``)."""
+    m = depenses_annuelles.copy()
     poids = m["weight"].astype(float)
     for v in [c for c in m.columns if c.startswith("exp_")]:
         m[v] = corriger(m[v], poids)
-    return totaliser(m) if alimentation else m
+    return m
+
+
+@variable
+def consommation(depenses_corrigees):
+    """Dépenses corrigées et les deux totaux (``all_consowide_hhdata`` du run) ; exige l'alimentation."""
+    return totaliser(depenses_corrigees)
+
+
+GRAPHE = Graphe(sys.modules[__name__])
+
+
+def entrees(wb, afd, menages, individus, alimentation=True):
+    """Entrées du graphe : sections de l'ENV (WB), alimentation (``None`` sans ``alimentation``), tables
+    ``menages`` et ``individus`` de l'étape 1a."""
+    wb = Path(wb)
+    donnees = {
+        "section_o": lire(wb / "Section O.dta"),
+        "section_la": lire(wb / "Section La.dta"),
+        "section_lb": lire(wb / "Section Lb.dta"),
+        "section_lc": lire(wb / "Section Lc.dta"),
+        "section_ld": lire(wb / "Section Ld.dta"),
+        "section_le": lire(wb / "Section Le.dta"),
+        "section_lf": lire(wb / "Section Lf.dta"),
+        "section_lg": lire(wb / "Section Lg.dta"),
+        "section_ko": lire(wb / "Section K&O.dta", ["hh1", "hh2", "kid", "k1", "k3", "k4"]),
+        "table_alimentation": None,
+        "menages": menages,
+        "individus": individus,
+    }
+    if alimentation:
+        colonnes = ["hh1", "hh2", "mid", "m4", "m5", "m6", "m10", "m11", "m13", "m15", "m16", "m18"]
+        donnees["table_alimentation"] = lire(fichier_alimentation(wb, afd), colonnes)
+    return donnees
+
+
+def calculer(wb, afd, menages, individus, alimentation=True, cibles=None, cache=None):
+    """Toutes les variables nécessaires aux ``cibles`` (``{nom: valeur}``, intermédiaires comprises)."""
+    cibles = cibles or ["consommation" if alimentation else "depenses_corrigees"]
+    return GRAPHE.calculer(cibles, entrees(wb, afd, menages, individus, alimentation), cache)
+
+
+def construire(wb, afd, menages, individus, alimentation=True):
+    """Rend la table large des dépenses par ménage (``all_consowide_hhdata`` du run Stata). Sans ``alimentation``
+    (réservé aux tests), ni dépenses alimentaires ni totaux (``depenses_corrigees``)."""
+    cible = "consommation" if alimentation else "depenses_corrigees"
+    return calculer(wb, afd, menages, individus, alimentation, [cible])[cible]
