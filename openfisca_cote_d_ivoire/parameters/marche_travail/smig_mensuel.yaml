@@ -1,0 +1,24 @@
+description: Salaire minimum interprofessionnel garanti (SMIG) mensuel
+documentation: |
+  Datation :
+  - 1994-01-01 : 36 607 F CFA, montant « bloqué depuis 1994 » selon la presse (Guide du fonctionnaire,
+    adolebatisseur.org) ; texte non lu, date conventionnelle (1er janvier 1994).
+  - 2013-11-20 : 60 000 F CFA, décret n° 2013-791 du 20 novembre 2013, art. 1er (texte lu sur le PDF du
+    SGG ; le nom du fichier porte à tort « 2013-711 du 18 octobre 2013 »). Le décret n'a pas de clause
+    d'effet et sa date de publication au J.O. n'est pas établie : date de signature retenue (la convention
+    du dépôt, entrée en vigueur trois jours francs après le J.O., n'est pas applicable faute de date de J.O.).
+  - 2023-01-01 : 75 000 F CFA, décret n° 2022-986 du 21 décembre 2022 (texte non lu ; montant et date
+    d'effet de WageTable et de la presse).
+metadata:
+  unit: currency
+  reference:
+  - Décret n° 2013-791 du 20 novembre 2013 portant revalorisation du salaire minimum interprofessionnel
+    garanti, en abrégé SMIG, art. 1er - https://www.sgg.gouv.ci/photo_doc/1399281753Decret_N_2013_711_du_18_octobre_2013.pdf
+  - Décret n° 2022-986 du 21 décembre 2022 portant revalorisation du SMIG (non lu) - https://wagetable.com/minimum-wage/c-te-divoire/2026/
+values:
+  1994-01-01:
+    value: 36607
+  2013-11-20:
+    value: 60000
+  2023-01-01:
+    value: 75000
