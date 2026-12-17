@@ -1,5 +1,20 @@
 # Changelog
 
+### 1.8.0
+
+* Évolution du système socio-fiscal et amélioration technique.
+* Zones impactées :
+  - `parameters/marche_travail/smig_mensuel.yaml`
+  - `cas_types/`
+* Détails :
+  - Ajoute le SMIG mensuel : 36 607 F CFA (1994, date conventionnelle), 60 000 F CFA (décret
+    n° 2013-791 du 20 novembre 2013) et 75 000 F CFA au 1er janvier 2023 (décret n° 2022-986).
+  - Ajoute le module `openfisca_cote_d_ivoire.cas_types` : cas types canoniques (`canoniques.yaml`,
+    5 ménages définis en multiples du SMIG), `definitions`, `valider`, `smig_mensuel` et
+    `situation(nom, annee, tax_benefit_system, **modifications)`, au schéma d'openfisca-senegal et
+    d'openfisca-mali (lu par openfisca-ceq-afrique-ouest) ; statuts `celibataire` (ou divorcé) et
+    `veuf`.
+
 ### 1.7.0
 
 * Convention de date du 10/12/2026 (date de la valeur = date d'entrée en vigueur). Zones impactées :
