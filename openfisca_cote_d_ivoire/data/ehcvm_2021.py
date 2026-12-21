@@ -1,0 +1,564 @@
+"""Production (premier lot) du fichier ``TaxeIneq_inc_harm_CIV`` depuis l'EHCVM 2021 Côte d'Ivoire.
+
+Tâche A2 du plan ``~/projets/openfisca-ceq-afrique-ouest/docs/notes/plan-ehcvm-taxineq.md``, suite à la
+cartographie ``cartographie-taxineq-ehcvm-civ-2021.md/.csv`` (même dossier, y compris son « Correctif » du
+21/12/2026 : s13 = transferts, s16-s19 = agriculture/élevage/pêche, s11 = logement).
+
+Entrée : la collection ``openfisca-data-manager`` ``ehcvm_cote_d_ivoire``, enquête ``ehcvm_cote_d_ivoire_2021``
+(parquets). Aucun chemin absolu d'utilisateur n'est écrit en dur : le dossier des parquets est retrouvé soit via la
+variable d'environnement ``OPENFISCA_COTE_D_IVOIRE_EHCVM_2021`` (surcharge explicite, comme
+``OPENFISCA_COTE_D_IVOIRE_ENV_2015``), soit via la configuration standard ``openfisca-survey-manager``
+(``~/.config/openfisca-survey-manager/config.ini``, section ``[collections]``, clé ``ehcvm_cote_d_ivoire``, qui
+pointe vers le JSON de métadonnées de la collection contenant ``parquet_file_path``).
+
+Unité d'analyse (voir cartographie, bloc « Conséquence pour A2 ») : l'EHCVM 2021 CIV est un panel à deux vagues
+dont ``ehcvm_welfare`` est déjà la base « cross-section » dédupliquée (12 965 ménages). ``hhid`` (``grappe*100 +
+menage``, vérifié colonne par colonne sur la collection) est unique par ménage dans ``ehcvm_welfare`` ET dans
+``ehcvm_individu``/``ehcvm_menage`` restreints à ce ``hhid`` : chaque ménage n'apparaît qu'une fois, sous une seule
+vague, dans ces trois tables (panel tournant, pas un doublon vague 1 + vague 2 du même ménage). On retient donc
+``ehcvm_welfare`` comme périmètre de référence (ménages) et on restreint ``ehcvm_individu`` à ces ``hhid`` (inner
+join). ``ehcvm_menage`` porte 13 863 lignes, 898 de plus que ``ehcvm_welfare`` : ce sont des ménages enquêtés mais
+non retenus dans la base de bien-être (non expliqué plus avant dans ce lot ; à vérifier, hypothèse : ménages hors
+panel de rotation ou avec un module consommation incomplet).
+
+Clé individuelle : ``(grappe, menage, vague, numind)`` dans ``ehcvm_individu`` ; les tables modules (``s04b``,
+``s05``, ``s13_1``...) utilisent la même clé avec ``membres__id`` au lieu de ``numind``. ``hh_id``/``pers_id``
+suivent la convention de :mod:`.ceq` (chaîne : ``hh_id`` = ``hhid`` en texte, ``pers_id`` = ``hh_id`` + ``numind``
+sur 2 chiffres).
+
+Poids (``pond_i``) : ``ehcvm_individu:hhweight`` (poids du ménage, identique pour tous ses membres). Choix par
+défaut parmi les 5 variantes recensées dans ``ehcvm_ponderations`` (lisse/brute/calibré RGPH2014/2021) : c'est la
+seule présente directement dans ``ehcvm_individu`` et ``ehcvm_welfare`` (où elle coïncide), donc la plus simple à
+apparier sans table supplémentaire ; **non tranché** contre l'oracle (aucun ``pond_i`` d'EHCVM 2021 à comparer).
+
+Consommation (``cov_m_conso``, ``cov_i_conso``) : ``ehcvm_welfare:dtot`` est la dépense totale annuelle du ménage
+(alimentaire ``dali`` + non alimentaire ``dnal``, écart constaté ≤ 1 FCFA, bruit d'arrondi). Convention retenue :
+``cov_m_conso`` = ``dtot`` tel quel, **nominal, annuel, non déflaté** (les colonnes de déflateurs ``def_spa``/
+``def_temp*`` de la table ne servent qu'au calcul du bien-être par tête ``pcexp`` utilisé pour la pauvreté, pas à
+``dtot`` lui-même ; vérifié : ``pcexp`` ≈ ``dtot / (hhsize * def_spa)``, à l'arrondi près, alors que ``dtot/hhsize``
+seul s'en écarte de plusieurs centaines de milliers). C'est la même convention que l'ENV2015 (cov_m_conso = agrégat
+nominal de dépenses, pas un indicateur de pauvreté). ``cov_i_conso`` = ``dtot / hhsize`` (répartition uniforme par
+tête, sans échelle d'équivalence, comme dans l'ENV2015). ``cov_m_conso_incl_equipement`` (consommation + biens
+durables, sections ``s09a-f``) est **reportée** : non traitée dans ce lot (biens durables non ouverts), colonne à
+NaN.
+
+Revenus salariés (s04) : montant de l'emploi principal (``s04q43`` + unité ``s04q43_unite``), primes (``s04q45`` +
+unité) et avantages en nature valorisés (``s04q47`` + unité) sont annualisés (semaine×52, mois×12, trimestre×4,
+an×1, comme les règles d'annualisation des do-files TaxIneq) puis sommés en un salaire annuel total par individu.
+**Hypothèse explicite** (comme documenté dans le journal du 21/12/2026) : ``s04q43`` n'est assorti d'aucune
+distinction brut/net dans le questionnaire EHCVM 2021 ; on le traite comme le montant **NET** effectivement perçu
+par le salarié (hypothèse, non vérifiable contre l'enquête faute de variable brute). Split formel/informel (proxy,
+``cov_i_secteur_formel_informel``) : formel si le secteur institutionnel (``sectins``) est l'État, une entreprise
+publique/parapublique ou un organisme international, OU si l'individu cotise à la CNPS/FNRB (``s04q38`` = Oui) ;
+informel sinon (y compris « ménage employeur de personnel domestique »). Catégories non exclusives au sens de la
+colonne (comme l'ENV2015, D-2) : chaque salarié a un montant dans une seule des deux colonnes, l'autre à 0.
+
+Pensions et revenus du capital (s05, un module par individu) : les 4 paires oui/non + montant (``s05q01/02``
+retraite, ``s05q03/04`` veuvage, ``s05q05/06`` invalidité, ``s05q07/08`` pension alimentaire) sont **sommées** en
+``rev_i_pensions`` — hypothèse non vérifiée contre un do-file EHCVM (aucun do-file EHCVM-CIV disponible ici), à
+confirmer. ``rev_i_locatifs`` = ``s05q10`` (revenus locatifs). ``rev_i_autres_revenus_capital`` = ``s05q12``
+(revenus mobiliers/financiers). ``rev_i_autres`` = ``s05q14`` (autres revenus déclarés). Montants manquants (non
+bénéficiaire) mis à 0, pas NaN (comme pour les colonnes de revenu de l'ENV2015).
+
+Transferts privés reçus (s13_1/s13_2) : **corrigé** (lecture des libellés du .dta, 22/12/2026 — le constat du
+premier lot, qui attribuait s13_2 aux transferts envoyés, était erroné). ``s13_1_me_civ2021`` (une ligne par
+ménage) ne porte que des indicatrices « a reçu un transfert de cette source dans les 12 derniers mois : oui/non »
+(9 sources) et un code de source principale (``s13q00``), aucune variable de montant : filtre seulement.
+``s13_2_me_civ2021`` (une ligne par versement reçu, ``grappe``/``menage``/``vague`` + ``s13q10`` rang) porte les
+montants des transferts **reçus** : ``s13q11`` = bénéficiaire sélectionné dans le ménage (numéro de ligne de
+``s01``, vérifié = ``numind`` d'``ehcvm_individu`` : 5 705/5 758 lignes à montant renseigné s'apparient, 53
+bénéficiaires orphelins, voir plus bas) ; ``s13q12``-``s13q19`` = caractéristiques de l'**expéditeur** (lien,
+sexe, âge, lieu) ; ``s13q22a`` = montant envoyé par l'expéditeur à chaque versement, ``s13q22b`` = fréquence des
+versements ; ``s13q23`` = qui contrôle ce revenu dans le ménage. ``rev_i_autres_transferts`` = pour chaque
+bénéficiaire, somme sur ses lignes s13_2 de ``montant × nombre de versements annuel`` déduit de ``s13q22b``, puis
+attribuée à l'individu (0 si aucune ligne). Table de conversion fréquence → nombre de versements par an (modalités
+lues dans le parquet, ordre de catégorie Stata ``Mois < Trimestre < Semestre < Année < Irrégulier``) :
+``Mois``→12, ``Trimestre``→4, ``Semestre``→2, ``Année``→1, ``Irrégulier``→**1** (convention, documentée ci-dessous,
+non demandée explicitement par le questionnaire). ``Irrégulier`` concerne 3 318 lignes sur 15 058 (22 %) ; une
+variable ``s13q18`` (nombre de fois dans les 12 derniers mois) existe et pourrait affiner ce cas, mais elle est
+manquante sur 65 % des lignes « Irrégulier » et n'a pas été utilisée dans ce lot (le périmètre demandé est
+``s13q22b`` seul) — **limite à signaler** : le total pour les versements irréguliers est probablement sous-estimé.
+``s13q11`` manquant (ligne de ménage sans transfert reçu) est écarté avant l'agrégation ; les lignes à bénéficiaire
+renseigné mais non apparié à un ``numind`` d'``ehcvm_individu`` (53, périmètre restreint à l'inner join du lot 1)
+sont comptées et EXCLUES du total par individu (donc absentes de la masse agrégée, limite documentée dans le test).
+
+Lot 2 (22/12/2026, collection reconstruite) : ``cov_i_chomage``/``cov_i_inactif`` (depuis ``activ7j``, déjà
+calculée par l'EHCVM, voir :func:`demographie`), ``cov_m_proprietaire``/``rev_i_loyers_imputes`` (s11 + loyer
+imputé d'``ehcvm_conso``, voir :func:`logement`), ``rev_i_autoconsommation`` (autoconsommation alimentaire
+d'``ehcvm_conso``, voir :func:`autoconsommation`), ``rev_i_independants_taxe``/``rev_i_independants_Ntaxe`` (s10,
+voir :func:`independants`), ``rev_i_agricoles`` (s16, cultures seulement, voir :func:`agricoles`),
+``cov_m_conso_incl_equipement`` (= ``cov_m_conso``, voir :func:`consommation`).
+
+Colonnes volontairement laissées à NaN (périmètre d'un lot ultérieur ou bloqué) :
+
+- ``rev_i_transferts_publics`` : programmes sociaux ``s15`` sans variable de montant (barème externe requis,
+  confirmé par la cartographie ; aucune section de remplacement trouvée).
+- ``rev_i_agricoles`` n'inclut PAS l'élevage (``s17``) ni la pêche (``s18``) : reportés, voir :func:`agricoles`.
+- ``cov_i_categorie_CGU`` : catégorie chef d'entreprise (section ``s10b``, forme juridique), non ouverte dans ce
+  lot (seule l'attribution ventes/charges par propriétaire a été traitée).
+- ``cov_i_secteur_calage``, ``cov_i_secteur_activite`` : nomenclature de branches EHCVM à faire correspondre à la
+  nomenclature ``occup98``/``secteur_formel_1a`` de l'ENV2015, non faite dans ce lot.
+
+Pour toutes les colonnes catégorielles renseignées dans ce lot (``cov_m_region``, ``cov_i_sexe``,
+``cov_i_lien_cm``, ``cov_i_statut_matrimonial``, ``cov_i_cadre``, ``cov_i_type_ecole``, ``cov_i_classe_frequente``,
+``cov_i_secteur_publique_prive``, ``cov_i_secteur_formel_informel``) : les codes numériques utilisés sont ceux de
+la nomenclature **EHCVM 2021** (rang des catégories observées dans la collection, 0-indexé puis +1), **différents**
+de la nomenclature ENV2015 de l'oracle — aucune table de passage n'a été construite dans ce lot (signalé dès
+la cartographie pour ``cov_m_region``).
+"""
+
+import configparser
+import json
+import os
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+NOM_COLLECTION = "ehcvm_cote_d_ivoire"
+NOM_ENQUETE = "ehcvm_cote_d_ivoire_2021"
+VARIABLE_ENVIRONNEMENT = "OPENFISCA_COTE_D_IVOIRE_EHCVM_2021"
+
+UNITES_PAR_AN = {"semaine": 52, "mois": 12, "trimestre": 4, "an": 1}
+
+# s13q22b (fréquence des versements reçus, s13_2) -> nombre de versements par an. "Irrégulier" : convention à 1
+# versement par an (documentée dans la docstring du module ; s13q18 pourrait affiner mais n'est pas utilisée ici).
+FREQUENCE_PAR_AN = {"Mois": 12, "Trimestre": 4, "Semestre": 2, "Année": 1, "Irrégulier": 1}
+
+# Les 39 colonnes de TaxeIneq_inc_harm_CIV.dta (ordre indifférent ; voir docstring pour celles à NaN).
+COLONNES_INC = [
+    "hh_id", "pers_id", "pond_i",
+    "cov_m_taille", "cov_m_region", "cov_m_urbain_rural", "cov_m_proprietaire",
+    "cov_m_conso", "cov_m_conso_incl_equipement", "cov_i_conso",
+    "cov_i_age", "cov_i_sexe", "cov_i_lien_cm", "cov_i_statut_matrimonial",
+    "cov_i_chomage", "cov_i_inactif", "cov_i_no_mere", "cov_i_no_pere",
+    "cov_i_classe_frequente", "cov_i_type_ecole", "cov_i_cadre", "cov_i_categorie_CGU",
+    "cov_i_secteur_formel_informel", "cov_i_secteur_publique_prive", "cov_i_secteur_calage",
+    "cov_i_secteur_activite",
+    "rev_i_salaires_formels", "rev_i_salaires_informels",
+    "rev_i_independants_taxe", "rev_i_independants_Ntaxe",
+    "rev_i_agricoles", "rev_i_autres", "rev_i_pensions", "rev_i_locatifs",
+    "rev_i_autres_revenus_capital", "rev_i_transferts_publics", "rev_i_autres_transferts",
+    "rev_i_autoconsommation", "rev_i_loyers_imputes",
+]
+
+
+class CollectionAbsente(FileNotFoundError):
+    pass
+
+
+def repertoire_collection():
+    """Dossier des parquets de l'enquête, ou ``None`` si introuvable.
+
+    Cherche d'abord ``OPENFISCA_COTE_D_IVOIRE_EHCVM_2021`` (surcharge explicite), puis la configuration standard
+    ``openfisca-survey-manager`` (jamais de chemin absolu en dur dans ce module).
+    """
+    env = os.environ.get(VARIABLE_ENVIRONNEMENT)
+    if env:
+        dossier = Path(env)
+        return dossier if dossier.is_dir() else None
+    config_path = Path.home() / ".config" / "openfisca-survey-manager" / "config.ini"
+    if not config_path.is_file():
+        return None
+    config = configparser.ConfigParser()
+    config.read(config_path)
+    chemin_json = config.get("collections", NOM_COLLECTION, fallback=None)
+    if not chemin_json or not Path(chemin_json).is_file():
+        return None
+    meta = json.loads(Path(chemin_json).read_text())
+    enquete = meta.get("surveys", {}).get(NOM_ENQUETE)
+    if not enquete or not enquete.get("parquet_file_path"):
+        return None
+    dossier = Path(enquete["parquet_file_path"])
+    return dossier if dossier.is_dir() else None
+
+
+def verifier():
+    """Arrête avec un message explicite si la collection est introuvable."""
+    dossier = repertoire_collection()
+    if dossier is None:
+        raise CollectionAbsente(
+            "Collection EHCVM Côte d'Ivoire 2021 introuvable : définissez "
+            f"{VARIABLE_ENVIRONNEMENT} (dossier des parquets) ou configurez "
+            "~/.config/openfisca-survey-manager/config.ini ([collections] ehcvm_cote_d_ivoire = ...)."
+        )
+    return dossier
+
+
+def table(dossier, nom, colonnes=None):
+    """Lit une table parquet de la collection par colonnes (sobre en mémoire)."""
+    return pd.read_parquet(Path(dossier) / f"{nom}.parquet", columns=colonnes)
+
+
+def _code_categorie(serie):
+    """Code numérique 1-indexé d'une colonne catégorielle (rang d'apparition dans la collection), NaN conservé."""
+    codes = serie.cat.codes.astype("float64")
+    return codes.where(codes >= 0) + 1
+
+
+def _annualiser(montant, unite):
+    facteur = unite.astype("string").map(UNITES_PAR_AN)
+    return (montant.astype("float64") * facteur).fillna(0.0)
+
+
+def demographie(dossier):
+    """Identifiants, poids, démographie et ménage (colonnes directes de la cartographie), restreints au périmètre
+    ``ehcvm_welfare`` (12 965 ménages, cross-section)."""
+    ind = table(dossier, "ehcvm_individu_civ2021",
+                ["hhid", "grappe", "menage", "vague", "numind", "hhweight", "age", "sexe", "lien", "mstat",
+                 "region", "milieu", "csp", "sectins", "activ7j"])
+    wel = table(dossier, "ehcvm_welfare_civ2021", ["hhid", "hhsize", "dtot"])
+    base = ind.merge(wel, on="hhid", how="inner", validate="m:1")
+
+    s01 = table(dossier, "s01_me_civ2021", ["grappe", "menage", "vague", "membres__id", "s01q22", "s01q23",
+                                             "s01q29", "s01q30"])
+    s02 = table(dossier, "s02_me_civ2021", ["grappe", "menage", "vague", "membres__id", "s02q09", "s02q16"])
+    s04b = table(dossier, "s04b_me_civ2021",
+                 ["grappe", "menage", "vague", "membres__id", "s04q38", "s04q43", "s04q43_unite", "s04q45",
+                  "s04q45_unite", "s04q47", "s04q47_unite"])
+    modules = s01.merge(s02, on=["grappe", "menage", "vague", "membres__id"], how="outer", validate="1:1")
+    modules = modules.merge(s04b, on=["grappe", "menage", "vague", "membres__id"], how="outer", validate="1:1")
+    base = base.merge(
+        modules, left_on=["grappe", "menage", "vague", "numind"],
+        right_on=["grappe", "menage", "vague", "membres__id"], how="left", validate="1:1",
+    )
+
+    out = pd.DataFrame(index=base.index)
+    out["hhid"] = base["hhid"]
+    out["grappe"] = base["grappe"]
+    out["menage"] = base["menage"]
+    out["vague"] = base["vague"]
+    out["numind"] = base["numind"]
+    out["hh_id"] = base["hhid"].astype("int64").astype(str)
+    out["pers_id"] = out["hh_id"] + base["numind"].astype("int64").astype(str).str.zfill(2)
+    out["pond_i"] = base["hhweight"].astype("float64")
+    out["cov_m_taille"] = base["hhsize"].astype("float64")
+    out["cov_m_region"] = _code_categorie(base["region"])
+    out["cov_m_urbain_rural"] = _code_categorie(base["milieu"])
+    out["cov_i_age"] = base["age"].astype("float64")
+    out["cov_i_sexe"] = _code_categorie(base["sexe"])
+    out["cov_i_lien_cm"] = _code_categorie(base["lien"])
+    out["cov_i_statut_matrimonial"] = _code_categorie(base["mstat"])
+    out["cov_i_cadre"] = _code_categorie(base["csp"])
+
+    pere_present = base["s01q22"] == "Oui"
+    mere_present = base["s01q29"] == "Oui"
+    out["cov_i_no_pere"] = base["s01q23"].where(pere_present)
+    out["cov_i_no_mere"] = base["s01q30"].where(mere_present)
+    out["cov_i_classe_frequente"] = _code_categorie(base["s02q16"])
+    out["cov_i_type_ecole"] = np.where(
+        base["s02q09"].isna(), np.nan, np.where(base["s02q09"] == "Gouvernement", 1.0, 0.0)
+    )
+
+    public = base["sectins"].isin(
+        ["Etat/Collectivités locales", "Entreprise publique/ parapublique", "Organisme international /Ambassade"]
+    )
+    out["cov_i_secteur_publique_prive"] = np.where(base["sectins"].isna(), np.nan, np.where(public, 1.0, 0.0))
+    cotise = base["s04q38"] == "Oui"
+    formel = public | cotise.fillna(False)
+    a_un_emploi = base["sectins"].notna()
+    out["cov_i_secteur_formel_informel"] = np.where(a_un_emploi, np.where(formel, 1.0, 0.0), np.nan)
+
+    # BIT simplifié depuis activ7j (voir docstring) : Moins de 5 ans -> NaN (hors champ), Occupe -> 0/0,
+    # Chomeur/TF cherchant emploi -> chômage, Inactif/TF cherchant pas -> inactif.
+    activ7j = base["activ7j"]
+    hors_champ = activ7j.isna() | (activ7j == "Moins de 5 ans")
+    out["cov_i_chomage"] = np.where(hors_champ, np.nan,
+                                     np.where(activ7j.isin(["Chomeur", "TF cherchant emploi"]), 1.0, 0.0))
+    out["cov_i_inactif"] = np.where(hors_champ, np.nan,
+                                     np.where(activ7j.isin(["Inactif", "TF cherchant pas"]), 1.0, 0.0))
+
+    # Colonnes du périmètre non traité dans ce lot (voir docstring) : présentes, à NaN.
+    for colonne in ["cov_i_categorie_CGU", "cov_i_secteur_calage", "cov_i_secteur_activite"]:
+        out[colonne] = np.nan
+
+    out["_salaire_total"] = _annualiser(base["s04q43"], base["s04q43_unite"]) \
+        + _annualiser(base["s04q45"], base["s04q45_unite"]) \
+        + _annualiser(base["s04q47"], base["s04q47_unite"])
+    out["_salaire_formel"] = formel
+    out["_a_un_salaire"] = base["s04q43"].notna()
+    return out
+
+
+def consommation(dossier, demo):
+    """``cov_m_conso``/``cov_i_conso`` depuis ``ehcvm_welfare:dtot`` (nominal, annuel ; voir docstring).
+
+    ``cov_m_conso_incl_equipement`` : ``ehcvm_conso`` valorise déjà l'usage des biens durables (``modep`` =
+    ``"Valeur usage BD"``, coicop ``furnishings/equipment``/``info/comm``/``transport``/``recreation``) et les
+    inclut dans l'agrégat officiel (``inclus`` = 1 pour les 71 773 lignes concernées, vérifié sur la collection) :
+    ``dtot`` les porte déjà. Contrairement à l'ENV2015 (où l'équipement s'ajoutait à une consommation de base qui
+    l'excluait), la distinction « avec »/« sans » équipement ne se retrouve pas dans l'agrégat EHCVM : les deux
+    colonnes sont donc égales ici (``cov_m_conso_incl_equipement`` = ``cov_m_conso``).
+    """
+    wel = table(dossier, "ehcvm_welfare_civ2021", ["hhid", "hhsize", "dtot"])
+    m = demo[["hhid"]].merge(wel, on="hhid", how="left", validate="m:1")
+    cov_m_conso = m["dtot"].astype("float64")
+    cov_i_conso = cov_m_conso / m["hhsize"].astype("float64")
+    return cov_m_conso, cov_i_conso
+
+
+def _agreger_conso_par_menage(dossier, modep, coicop=None):
+    """Somme (``depan``) par ménage des lignes ``ehcvm_conso`` d'un mode d'acquisition donné (``"Autoconso"``,
+    ``"Loyer imputee"``...), restreinte à un poste ``coicop`` si fourni."""
+    c = table(dossier, "ehcvm_conso_civ2021", ["hhid", "coicop", "modep", "depan"])
+    c = c[c["modep"].astype("string") == modep]
+    if coicop is not None:
+        c = c[c["coicop"].astype("string") == coicop]
+    return c.groupby("hhid")["depan"].sum()
+
+
+def logement(dossier, demo):
+    """``cov_m_proprietaire`` et ``rev_i_loyers_imputes`` depuis s11 (statut d'occupation) et ``ehcvm_conso``.
+
+    ``s11q04`` (« Quel est actuellement votre statut d'occupation ? », libellé vérifié) distingue propriétaire
+    avec/sans titre, copropriétaire avec/sans titre, locataire, logé gratuitement, logé par l'employeur, autre,
+    colocataire. ``cov_m_proprietaire`` = 1 si propriétaire/copropriétaire (avec ou sans titre), 0 sinon.
+
+    ``rev_i_loyers_imputes`` : ``ehcvm_conso`` porte déjà un loyer imputé monétisé par la Banque mondiale
+    (``modep`` = ``"Loyer imputee"``, ``codpr`` = « Loyer maison », ``depan`` annuel, ``inclus`` = 1 : déjà compté
+    dans ``dtot``/``cov_m_conso``), présent pour 10 258/12 965 ménages (tous les non-locataires : propriétaires,
+    logés gratuitement, logés par l'employeur, « autre » — périmètre un peu plus large que le seul
+    ``cov_m_proprietaire``, assumé tel quel plutôt que recalculé). On reprend ce montant (0 pour les locataires et
+    colocataires, sans valeur imposée) plutôt que ``s11q05`` (valeur déclarée brute, échelle implausible : médiane
+    700 000 FCFA/mois, bien au-dessus de la médiane du loyer réellement payé ``s11q06`` – 15 000 FCFA/mois — non
+    retenue). Répartition individuelle : par tête (``/hhsize``), même convention que ``cov_i_conso``.
+    """
+    s11 = table(dossier, "s11_me_civ2021", ["grappe", "menage", "vague", "s11q04"])
+    s11["hhid"] = s11["grappe"].astype("int64") * 100 + s11["menage"].astype("int64")
+    proprietaire = s11["s11q04"].astype("string").isin(
+        ["Propriétaire avec titre ou acte de propriété", "Propriétaire sans titre ou acte de propriété",
+         "Copropriétaire avec titre ou acte", "Copropriétaire sans titre ni acte"]
+    )
+    occupation = s11[["hhid"]].copy()
+    occupation["cov_m_proprietaire"] = np.where(s11["s11q04"].isna(), np.nan, np.where(proprietaire, 1.0, 0.0))
+
+    loyer_impute_menage = _agreger_conso_par_menage(dossier, "Loyer imputee")
+
+    m = demo[["hhid"]].merge(occupation, on="hhid", how="left", validate="m:1")
+    cov_m_proprietaire = m["cov_m_proprietaire"].to_numpy()
+
+    wel = table(dossier, "ehcvm_welfare_civ2021", ["hhid", "hhsize"])
+    mw = demo[["hhid"]].merge(wel, on="hhid", how="left", validate="m:1")
+    loyer_total = mw["hhid"].map(loyer_impute_menage).fillna(0.0)
+    rev_i_loyers_imputes = (loyer_total / mw["hhsize"].astype("float64")).to_numpy()
+    return cov_m_proprietaire, rev_i_loyers_imputes
+
+
+def autoconsommation(dossier, demo):
+    """``rev_i_autoconsommation`` depuis ``ehcvm_conso`` (alimentaire, ``modep`` = ``"Autoconso"``).
+
+    ``s07b`` ne porte que des quantités d'autoconsommation (``s07bq04``), sans valorisation monétaire directe (pas
+    de prix unitaire dans cette table). ``ehcvm_conso`` porte déjà la valeur monétisée par la Banque mondiale
+    (``depan`` annuel, poste ``food/bev``, ``inclus`` = 1, déjà dans ``dtot``), pour 7 791/12 965 ménages ; 0 pour
+    les autres (aucune autoconsommation alimentaire déclarée). Répartition par tête (``/hhsize``), comme le loyer
+    imputé et ``cov_i_conso``.
+    """
+    auto_menage = _agreger_conso_par_menage(dossier, "Autoconso", coicop="food/bev")
+    wel = table(dossier, "ehcvm_welfare_civ2021", ["hhid", "hhsize"])
+    mw = demo[["hhid"]].merge(wel, on="hhid", how="left", validate="m:1")
+    total = mw["hhid"].map(auto_menage).fillna(0.0)
+    return (total / mw["hhsize"].astype("float64")).to_numpy()
+
+
+def independants(dossier, demo):
+    """``rev_i_independants_taxe``/``rev_i_independants_Ntaxe`` depuis s10 (entreprises non agricoles).
+
+    Par entreprise (``s10b``, une ligne par entreprise, 14 506 lignes pour 12 965 ménages — 1 541 ménages en ont
+    plus d'une) : chiffre d'affaires du dernier mois d'activité (``s10q46`` + ``s10q48`` + ``s10q50`` — vente en
+    l'état, produits transformés, services) moins charges du même mois (``s10q47`` + ``s10q49`` + ``s10q51`` +
+    ``s10q52`` + ``s10q53`` + ``s10q54``), annualisé par le nombre de mois d'activité dans les 12 derniers mois
+    (``s10q59``, 12 si manquant et entreprise active ``s10q58`` = « Oui », sinon 0), puis net de la patente
+    (``s10q55``) et des autres impôts/taxes (``s10q56``) payés dans les 12 derniers mois (ces deux variables sont
+    déjà annuelles, lues telles quelles, pas de x12). Règle taxe/non taxe (proxy, comme pour l'ENV2015, faute de
+    distinction directe dans le questionnaire) : taxe si l'entreprise a un NIF (``s10q30`` = « Oui ») OU est
+    enregistrée au Registre de Commerce (``s10q31`` = « Oui ») OU a payé une patente positive (``s10q55`` > 0) ;
+    non taxe sinon. Attribution à l'individu : propriétaire 1 de l'entreprise (``s10q15__0``, numéro de membre du
+    ménage) ; le propriétaire 2 éventuel (``s10q15__1``) n'est pas crédité (limite documentée). Entreprises sans
+    propriétaire identifié : exclues (comptabilisées comme non appariées dans le test).
+    """
+    b = table(dossier, "s10b_me_civ2021",
+              ["grappe", "menage", "vague", "s10q15__0", "s10q46", "s10q47", "s10q48", "s10q49", "s10q50",
+               "s10q51", "s10q52", "s10q53", "s10q54", "s10q55", "s10q56", "s10q58", "s10q59", "s10q30", "s10q31"])
+
+    def z(colonne):
+        return b[colonne].astype("float64").fillna(0.0)
+
+    revenu_mensuel = z("s10q46") + z("s10q48") + z("s10q50") \
+        - z("s10q47") - z("s10q49") - z("s10q51") - z("s10q52") - z("s10q53") - z("s10q54")
+    actif = b["s10q58"] == "Oui"
+    nb_mois = b["s10q59"].astype("float64")
+    nb_mois = nb_mois.where(nb_mois.notna(), np.where(actif, 12.0, 0.0))
+    net_annuel = revenu_mensuel * nb_mois - z("s10q55") - z("s10q56")
+
+    taxe = (b["s10q30"] == "Oui") | (b["s10q31"] == "Oui") | (z("s10q55") > 0)
+
+    b = b.copy()
+    b["numind"] = b["s10q15__0"]
+    b["net_taxe"] = np.where(taxe, net_annuel, 0.0)
+    b["net_ntaxe"] = np.where(taxe, 0.0, net_annuel)
+    avec_proprietaire = b.dropna(subset=["numind"]).copy()
+    avec_proprietaire["numind"] = avec_proprietaire["numind"].astype("int64")
+    non_apparies = int(b["numind"].isna().sum())
+
+    cles = demo[["grappe", "menage", "vague", "numind"]].drop_duplicates()
+    jointes = avec_proprietaire.merge(cles.assign(_ok=1), on=["grappe", "menage", "vague", "numind"], how="left")
+    non_apparies += int(jointes["_ok"].isna().sum())
+
+    agg = (
+        jointes[jointes["_ok"] == 1]
+        .groupby(["grappe", "menage", "vague", "numind"])[["net_taxe", "net_ntaxe"]]
+        .sum()
+        .reset_index()
+    )
+    jointure = demo[["grappe", "menage", "vague", "numind"]].merge(
+        agg, on=["grappe", "menage", "vague", "numind"], how="left", validate="1:1"
+    )
+    rev_i_independants_taxe = jointure["net_taxe"].fillna(0.0).to_numpy()
+    rev_i_independants_Ntaxe = jointure["net_ntaxe"].fillna(0.0).to_numpy()
+    return rev_i_independants_taxe, rev_i_independants_Ntaxe, len(b), non_apparies
+
+
+def agricoles(dossier, demo):
+    """``rev_i_agricoles`` : ventes moins charges des cultures (s16), **sans élevage (s17) ni pêche (s18)**.
+
+    Ventes (``s16d``, une ligne par culture récoltée) : ``s16dq06`` (montant tiré de la vente du produit) +
+    ``s16dq10`` (revenu de la vente des résidus de la culture), déjà monétaires (pas de conversion d'unité).
+    Charges (``s16b``, une ligne par type d'intrant) : ``s16bq09c`` (valeur totale de l'intrant acheté), déjà
+    monétaire. Agrégation au niveau ménage (``s16b`` n'identifie pas l'individu qui supporte la charge) :
+    ``marge_menage`` = ventes_ménage − charges_ménage (non plafonnée à zéro). Attribution individuelle :
+    ``s16dq07`` (« qui contrôle le revenu de cette vente ? ») donne, par ligne de vente, le numéro de membre du
+    ménage ; la marge est répartie entre les individus au prorata de leur part dans les ventes du ménage
+    (``marge_menage × ventes_i / ventes_menage``). Pour les 1 099 ménages à charges positives mais sans vente
+    identifiée (culture encore sur pied/en stock), la marge (négative) est répartie à parts égales entre les
+    membres du ménage (même convention que ``cov_i_conso``) faute de porteur individuel. **Hors périmètre** :
+    élevage (s17) et pêche (s18), reportés à un lot ultérieur (non demandés explicitement, charge de travail trop
+    lourde pour le budget de ce lot : conversions d'unités locales, pas de champ monétaire direct comme s16b/s16d).
+    """
+    d = table(dossier, "s16d_me_civ2021", ["grappe", "menage", "vague", "s16dq06", "s16dq07", "s16dq10"])
+    b = table(dossier, "s16b_me_civ2021", ["grappe", "menage", "vague", "s16bq09c"])
+
+    d = d.copy()
+    d["vente"] = d["s16dq06"].astype("float64").fillna(0.0) + d["s16dq10"].astype("float64").fillna(0.0)
+    ventes_menage = d.groupby(["grappe", "menage", "vague"])["vente"].sum().rename("ventes_menage")
+    charges_menage = (
+        b["s16bq09c"].astype("float64").fillna(0.0).groupby([b["grappe"], b["menage"], b["vague"]]).sum()
+        .rename("charges_menage")
+    )
+    menages = pd.concat([ventes_menage, charges_menage], axis=1).fillna(0.0)
+    menages["marge_menage"] = menages["ventes_menage"] - menages["charges_menage"]
+    menages = menages.reset_index()
+
+    d = d.merge(menages, on=["grappe", "menage", "vague"], how="left")
+    d["numind"] = d["s16dq07"]
+    d_avec_vente = d.dropna(subset=["numind"]).copy()
+    d_avec_vente["numind"] = d_avec_vente["numind"].astype("int64")
+    d_avec_vente["part"] = np.where(
+        d_avec_vente["ventes_menage"] > 0, d_avec_vente["vente"] / d_avec_vente["ventes_menage"], 0.0
+    )
+    d_avec_vente["marge_individu"] = d_avec_vente["part"] * d_avec_vente["marge_menage"]
+    par_individu = (
+        d_avec_vente.groupby(["grappe", "menage", "vague", "numind"])["marge_individu"].sum().reset_index()
+    )
+
+    cles = demo[["grappe", "menage", "vague", "numind"]].drop_duplicates()
+    jointure = cles.merge(par_individu, on=["grappe", "menage", "vague", "numind"], how="left")
+    hhsize = demo.drop_duplicates("hhid")[["grappe", "menage", "vague"]].copy()
+    hhsize["taille"] = demo.drop_duplicates("hhid").groupby(["grappe", "menage", "vague"]).size().to_numpy()
+
+    # Ménages à charges positives mais sans vente (donc sans numind) : marge répartie à parts égales.
+    sans_vente = menages[(menages["ventes_menage"] == 0) & (menages["charges_menage"] > 0)]
+    sans_vente = sans_vente.merge(hhsize, on=["grappe", "menage", "vague"], how="left")
+    sans_vente["marge_par_tete"] = sans_vente["marge_menage"] / sans_vente["taille"]
+    jointure = jointure.merge(
+        sans_vente[["grappe", "menage", "vague", "marge_par_tete"]], on=["grappe", "menage", "vague"], how="left"
+    )
+    rev_i_agricoles = jointure["marge_individu"].fillna(jointure["marge_par_tete"]).fillna(0.0).to_numpy()
+    return rev_i_agricoles, len(menages[menages["ventes_menage"] > 0]), len(sans_vente)
+
+
+def transferts_prives_recus(dossier, demo):
+    """``rev_i_autres_transferts`` depuis s13_2 (versements reçus, voir docstring du module).
+
+    Rend ``(montants alignés sur demo, lignes à bénéficiaire renseigné, lignes non appariées à un individu du
+    périmètre)``.
+    """
+    s13 = table(dossier, "s13_2_me_civ2021", ["grappe", "menage", "vague", "s13q11", "s13q22a", "s13q22b"])
+    s13 = s13.dropna(subset=["s13q11"]).copy()
+    s13["numind"] = s13["s13q11"].astype("int64")
+    facteur = s13["s13q22b"].astype("string").map(FREQUENCE_PAR_AN)
+    s13["montant_annuel"] = s13["s13q22a"].astype("float64").fillna(0.0) * facteur.fillna(1.0)
+
+    cles = demo[["grappe", "menage", "vague", "numind"]].drop_duplicates()
+    apparies = s13.merge(cles.assign(_ok=1), on=["grappe", "menage", "vague", "numind"], how="left")
+    non_apparies = int(apparies["_ok"].isna().sum())
+
+    agg = (
+        apparies[apparies["_ok"] == 1]
+        .groupby(["grappe", "menage", "vague", "numind"])["montant_annuel"]
+        .sum()
+        .reset_index()
+    )
+    jointure = demo[["grappe", "menage", "vague", "numind"]].merge(
+        agg, on=["grappe", "menage", "vague", "numind"], how="left", validate="1:1"
+    )
+    rev_i_autres_transferts = jointure["montant_annuel"].fillna(0.0).to_numpy()
+    return rev_i_autres_transferts, len(s13), non_apparies
+
+
+def construire():
+    """Construit le tableau individuel (premier lot : identifiants/démographie, consommation, salariés/pensions,
+    transferts privés reçus)."""
+    dossier = verifier()
+    demo = demographie(dossier)
+    cov_m_conso, cov_i_conso = consommation(dossier, demo)
+
+    s05 = table(dossier, "s05_me_civ2021",
+                ["grappe", "menage", "vague", "membres__id", "s05q01", "s05q02", "s05q03", "s05q04", "s05q05",
+                 "s05q06", "s05q07", "s05q08", "s05q09", "s05q10", "s05q11", "s05q12", "s05q13", "s05q14"])
+    s05 = s05.rename(columns={"membres__id": "numind"})
+    cle = demo[["grappe", "menage", "vague", "numind"]].merge(
+        s05, on=["grappe", "menage", "vague", "numind"], how="left", validate="1:1"
+    )
+
+    def montant(oui_col, montant_col):
+        return np.where(cle[oui_col] == "Oui", cle[montant_col].astype("float64").fillna(0.0), 0.0)
+
+    rev_i_pensions = montant("s05q01", "s05q02") + montant("s05q03", "s05q04") \
+        + montant("s05q05", "s05q06") + montant("s05q07", "s05q08")
+    rev_i_locatifs = montant("s05q09", "s05q10")
+    rev_i_autres_revenus_capital = montant("s05q11", "s05q12")
+    rev_i_autres = montant("s05q13", "s05q14")
+
+    salaire_total = demo["_salaire_total"]
+    formel = demo["_salaire_formel"]
+    a_un_salaire = demo["_a_un_salaire"]
+    rev_i_salaires_formels = np.where(a_un_salaire, np.where(formel, salaire_total, 0.0), 0.0)
+    rev_i_salaires_informels = np.where(a_un_salaire, np.where(~formel, salaire_total, 0.0), 0.0)
+
+    rev_i_autres_transferts, _, _ = transferts_prives_recus(dossier, demo)
+    cov_m_proprietaire, rev_i_loyers_imputes = logement(dossier, demo)
+    rev_i_autoconsommation = autoconsommation(dossier, demo)
+    rev_i_independants_taxe, rev_i_independants_Ntaxe, _, _ = independants(dossier, demo)
+    rev_i_agricoles, _, _ = agricoles(dossier, demo)
+
+    out = demo.drop(
+        columns=["hhid", "grappe", "menage", "vague", "numind", "_salaire_total", "_salaire_formel", "_a_un_salaire"]
+    ).copy()
+    out["cov_m_conso"] = cov_m_conso.to_numpy()
+    out["cov_i_conso"] = cov_i_conso.to_numpy()
+    out["cov_m_conso_incl_equipement"] = cov_m_conso.to_numpy()
+    out["cov_m_proprietaire"] = cov_m_proprietaire
+    out["rev_i_salaires_formels"] = rev_i_salaires_formels
+    out["rev_i_salaires_informels"] = rev_i_salaires_informels
+    out["rev_i_pensions"] = rev_i_pensions
+    out["rev_i_locatifs"] = rev_i_locatifs
+    out["rev_i_autres_revenus_capital"] = rev_i_autres_revenus_capital
+    out["rev_i_autres"] = rev_i_autres
+    out["rev_i_autres_transferts"] = rev_i_autres_transferts
+    out["rev_i_loyers_imputes"] = rev_i_loyers_imputes
+    out["rev_i_autoconsommation"] = rev_i_autoconsommation
+    out["rev_i_independants_taxe"] = rev_i_independants_taxe
+    out["rev_i_independants_Ntaxe"] = rev_i_independants_Ntaxe
+    out["rev_i_agricoles"] = rev_i_agricoles
+    out["rev_i_transferts_publics"] = np.nan
+    return out[COLONNES_INC]

@@ -23,6 +23,7 @@ dependencies = [
 [project.optional-dependencies]
 data = [
     "pandas >= 2.1",
+    "pyarrow>=25.0.1",
 ]
 ceq = [
     "openfisca-ceq >= 1.0.1",

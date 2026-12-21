@@ -1090,6 +1090,7 @@ ceq = [
 ]
 data = [
     { name = "pandas" },
+    { name = "pyarrow" },
 ]
 dev = [
     { name = "pytest" },
@@ -1103,6 +1104,7 @@ requires-dist = [
     { name = "openfisca-ceq", marker = "extra == 'ceq'", specifier = ">=1.0.1" },
     { name = "openfisca-core", specifier = ">=43" },
     { name = "pandas", marker = "extra == 'data'", specifier = ">=2.1" },
+    { name = "pyarrow", marker = "extra == 'data'", specifier = ">=25.0.1" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.3.3" },
     { name = "ruff", marker = "extra == 'dev'" },
     { name = "twine", marker = "extra == 'dev'", specifier = ">=6.0.0" },
