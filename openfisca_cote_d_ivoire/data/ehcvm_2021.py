@@ -373,12 +373,41 @@ def independants(dossier, demo):
     distinction directe dans le questionnaire) : taxe si l'entreprise a un NIF (``s10q30`` = « Oui ») OU est
     enregistrée au Registre de Commerce (``s10q31`` = « Oui ») OU a payé une patente positive (``s10q55`` > 0) ;
     non taxe sinon. Attribution à l'individu : propriétaire 1 de l'entreprise (``s10q15__0``, numéro de membre du
-    ménage) ; le propriétaire 2 éventuel (``s10q15__1``) n'est pas crédité (limite documentée). Entreprises sans
-    propriétaire identifié : exclues (comptabilisées comme non appariées dans le test).
+    ménage) ; le propriétaire 2 éventuel (``s10q15__1``) n'est pas crédité (limite documentée, ``s10q15__1``
+    n'est d'ailleurs jamais renseigné quand ``s10q15__0`` manque). Entreprises sans propriétaire identifié :
+    exclues (comptabilisées comme non appariées dans le test) ; 7 700/7 749 de ces lignes sont des créneaux de
+    roster vides (``s10q58`` NaN, montants nuls, aucune perte réelle, 1 seule exception à 6 037 FCFA négligeable) ;
+    les 49 restantes ont un ``s10q15__0`` renseigné mais absent d'``ehcvm_individu`` du même ménage (7 hors plage
+    du nombre de membres, 42 probablement mal codées ou individus sortis du ménage) : perte réelle, non
+    rattachable faute d'un code fiable, −93,2 Md FCFA pondérés (22/12/2026, diagnostic non corrigé faute de règle
+    fiable).
+
+    Correction des marges aberrantes (22/12/2026, diagnostic sur les composantes de chaque entreprise extrême) :
+    1 665/14 506 entreprises ont une marge annuelle négative (899 944 personnes pondérées), dont 122 (poids
+    253 905 personnes-entreprises, contribution −1 625 Md sur un total négatif de −2 401 Md, soit 68 %) ont
+    ``|net_annuel| > 2 × dtot`` (consommation annuelle du ménage propriétaire) : un déficit d'exploitation ne peut
+    dépasser durablement les moyens du ménage qui l'encaisse, ce seuil sépare donc un déficit plausible (charges un
+    peu supérieures au CA d'un mois, souvent petite activité) d'une incohérence (ex. grappe 45/ménage 3 : charges
+    mensuelles 28,3 M FCFA, 7× le CA du même mois, annualisées en −295 M, 74× la consommation du ménage). Les
+    libellés Stata de ``s10q46``-``s10q54`` confirment tous « pendant le dernier mois où l'entreprise a fonctionné »
+    (le ×nb_mois du code est donc correct, pas une confusion d'unité dans la formule) : l'anomalie est dans la
+    DÉCLARATION (une charge très supérieure au CA du mois, mois atypique ou erreur de saisie côté charges), pas
+    dans le calcul. Les do-files TaxIneq n'offrent pas de règle transposable telle quelle : ``corriger_revenu``
+    (``revenus.py`` de wt-civ-data, ENV2015) ne s'applique qu'à des revenus DÉCLARÉS directement (``i1a``…``i12a``)
+    et remplace l'aberrant par la MÉDIANE DU LOGARITHME (donc toujours positive) — inadapté ici, cela effacerait le
+    signe d'un vrai déficit. La seule règle du do-file pour une marge CALCULÉE (``inc_marge_agri_hh`` = ventes −
+    charges agricoles) est de SUPPRIMER purement les négatives (``drop if inc_marge_agri_hh<0``,
+    ``1b-gen-inc-data.do`` l. ~200-215) : inapplicable ici (l'utilisateur demande explicitement de garder les
+    déficits plausibles, pas de les supprimer par principe). Règle retenue (nouvelle, documentée, à discuter) :
+    plafond (floor) symétrique ``net_annuel = max(net_annuel, -2 × dtot_ménage)`` — ne touche que les 122 cas
+    extrêmes (41 côté taxé, 81 côté non taxé), laisse inchangés les 1 543 autres déficits. Effet : total pondéré
+    ``rev_i_independants_taxe`` passe de −351,7 Md à +461,7 Md FCFA ; ``rev_i_independants_Ntaxe`` de 1 484,5 Md à
+    1 912,5 Md.
     """
     b = table(dossier, "s10b_me_civ2021",
               ["grappe", "menage", "vague", "s10q15__0", "s10q46", "s10q47", "s10q48", "s10q49", "s10q50",
                "s10q51", "s10q52", "s10q53", "s10q54", "s10q55", "s10q56", "s10q58", "s10q59", "s10q30", "s10q31"])
+    wel = table(dossier, "ehcvm_welfare_civ2021", ["grappe", "menage", "vague", "dtot"])
 
     def z(colonne):
         return b[colonne].astype("float64").fillna(0.0)
@@ -389,6 +418,11 @@ def independants(dossier, demo):
     nb_mois = b["s10q59"].astype("float64")
     nb_mois = nb_mois.where(nb_mois.notna(), np.where(actif, 12.0, 0.0))
     net_annuel = revenu_mensuel * nb_mois - z("s10q55") - z("s10q56")
+
+    dtot = b[["grappe", "menage", "vague"]].merge(wel, on=["grappe", "menage", "vague"], how="left")["dtot"]
+    dtot = dtot.astype("float64").fillna(0.0).to_numpy()
+    plafond = -2.0 * dtot
+    net_annuel = np.maximum(net_annuel.to_numpy(), plafond)
 
     taxe = (b["s10q30"] == "Oui") | (b["s10q31"] == "Oui") | (z("s10q55") > 0)
 

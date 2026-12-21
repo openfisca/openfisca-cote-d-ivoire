@@ -115,6 +115,20 @@ def test_independants(df):
     assert (df.loc[(df["rev_i_independants_taxe"] == 0) & (df["rev_i_independants_Ntaxe"] == 0)].shape[0] > 0)
 
 
+def test_independants_plafond_deficit(df):
+    """Marges négatives (s10b) : gardées telles quelles sauf au-delà de 2x la consommation annuelle du ménage
+    propriétaire (règle documentée dans :func:`ehcvm_2021.independants`, faute de règle transposable des do-files
+    TaxIneq pour une marge CALCULÉE). Total pondéré taxe positif après plafond (constaté : −351,7 Md avant,
+    +461,7 Md après, 22/12/2026) ; des déficits plausibles subsistent (aucune suppression des négatives par
+    principe)."""
+    dossier = DOSSIER
+    demo = ehcvm_2021.demographie(dossier)
+    taxe, ntaxe, _, _ = ehcvm_2021.independants(dossier, demo)
+    total_taxe = (taxe * df["pond_i"].to_numpy()).sum()
+    assert total_taxe == pytest.approx(461.7e9, rel=0.02)
+    assert (taxe < 0).any() or (ntaxe < 0).any()  # des déficits plausibles restent, non supprimés
+
+
 def test_agricoles(df):
     """rev_i_agricoles (s16, cultures) : total pondéré non nul, nul pour les individus sans activité agricole,
     ménages à charges sans vente identifiée comptabilisés (répartition par tête documentée)."""
