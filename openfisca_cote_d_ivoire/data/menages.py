@@ -9,7 +9,7 @@ d'``actgenrevenu``) font deux bases, une par grain (:func:`base_menages` : une l
 :func:`base_individus` : une ligne par membre de Section A) ; puis chaque colonne produite est une fonction marquée
 ``@variable`` sur les colonnes de sa base (``GRAPHE``, calculé une fois par grain). Les colonnes brutes gardent leur
 nom de l'enquête, sauf ``strate`` de Section 0, qui entre sous le nom ``strate_enquete`` (1a appelle ``strate`` une
-autre variable). Bizarreries du do-file (A-1 à A-13) : ``BIZARRERIES.md``.
+autre variable).
 """
 
 import sys

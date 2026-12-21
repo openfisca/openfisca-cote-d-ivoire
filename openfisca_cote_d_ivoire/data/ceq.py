@@ -6,7 +6,7 @@ correspondance des 501 produits dans ``parametres/produits_env_2015.csv``, relev
 Deux temps : :func:`base` fait les opérations sur les LIGNES (fusions ``inner`` des revenus 1b, des individus 1a et de
 la consommation 1c ; suppression des ménages sans chef) ; puis chaque colonne produite est une fonction marquée
 ``@variable`` sur les colonnes de cette base (``GRAPHE``). Les colonnes de 1a que 1d réécrit entrent sous un nom
-suffixé ``_1a`` (``secteur_formel_1a``…). Bizarreries du do-file (D-1 à D-10) : ``BIZARRERIES.md``.
+suffixé ``_1a`` (``secteur_formel_1a``…).
 """
 
 import sys

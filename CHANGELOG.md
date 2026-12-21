@@ -33,8 +33,7 @@
     d'alimentation synthétique). Lignage déclaré des 43 colonnes des deux fichiers CEQ (`lignage_env_2015.py`,
     `LIGNAGE.md` : étape, entrées dérivées du graphe, ligne du do-file, cibles d'openfisca-ceq-afrique-ouest,
     statut : 36 vérifiées, 7 conditionnelles à l'alimentation du run) ; `lignage.json` écrit avec la production.
-    Commandes `lignage`, `graphe [--etape 1a|1b|1c|1d]`, `fiche VARIABLE`. Particularités des do-files relevées dans
-    `data/BIZARRERIES.md`.
+    Commandes `lignage`, `graphe [--etape 1a|1b|1c|1d]`, `fiche VARIABLE`.
 
 ### 1.8.0
 

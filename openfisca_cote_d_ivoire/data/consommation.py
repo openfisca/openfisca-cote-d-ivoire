@@ -11,7 +11,7 @@ transferts versés, communication, transport, hygiène et loisirs, petits articl
 les dépenses brutes (fusion), annualisées, corrigées des aberrants, et la consommation (totaux). Les dépenses par
 produit restent des colonnes de ces tables (151 colonnes ``exp_*`` sans l'alimentation, 532 avec).
 Entrées : les sections de l'ENV (``section_o``, ``section_la``…, ``section_ko``, ``table_alimentation``) et les
-tables ``menages`` et ``individus`` de l'étape 1a. Bizarreries du do-file : ``BIZARRERIES.md``.
+tables ``menages`` et ``individus`` de l'étape 1a.
 """
 
 import sys
@@ -176,7 +176,7 @@ def equipement(section_ko):
 
 @variable
 def sante(section_lb):
-    """Section Lb : santé (trimestrielle). Nettoie lb12 mais lit lb13 (sic, voir BIZARRERIES.md)."""
+    """Section Lb : santé (trimestrielle). Nettoie lb12 mais lit lb13 (sic, comme le do-file)."""
     noms = [(3, "produits_pharma"), (4, "medic_trad"), (5, "consult"), (6, "hopital"), (7, "accompagnant"),
             (8, "trad_practicien"), (9, "autre"), (13, "assurance_mal")]
     return section_menage(section_lb, {f"lb{k}": f"exp_health_{n}" for k, n in noms},
