@@ -1,0 +1,53 @@
+description: Taxe spécifique unique sur les produits pétroliers, par litre à 15 °C
+documentation: |
+  Taxe spécifique unique (TSU) sur les produits pétroliers, par litre à 15 °C (CGI art. 407-408). Tarifs légaux de
+  l'art. 408 (ordonnance n° 2014-50 du 4 février 2014, art. 1) : somme de la part du Budget de l'État et de
+  la part du Fonds d'entretien routier (art. 411). La part du Budget est modifiable par arrêté
+  interministériel et, selon les rapports sur les dépenses fiscales, fixée par arrêté mensuel : le tarif
+  effectivement perçu s'écarte de ces valeurs (ex. arrêté de mars 2021, effet au 1er avril 2021 : super
+  86,40 F, gas-oil 124,53 F le litre). Part du secteur de l'électricité ajoutée au 1er juillet 2025
+  (ordonnance n° 2025-406, art. 411) : non saisie, son articulation avec l'art. 408 n'étant pas établie.
+  Datation :
+  - 2014-02-04 : date de signature de l'ordonnance n° 2014-50 (JO non retrouvé) ; date d'effet à établir,
+    borne inférieure.
+metadata:
+  reference:
+  - Code général des impôts (HTML DGI 2026), art. 407-408 - https://dgi.cgici.com/V2026/page-116.html
+  - Code général des impôts (HTML DGI 2026), art. 411 - https://dgi.cgici.com/V2026/page-118.html
+  - DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, p. 52-53 du PDF - https://dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf
+  - Arrêté interministériel de mars 2021 portant modification du tarif de la TSU (copie DGH) - https://apisite.dgh.ci/Files/Prix_maxima_%C3%A0_la_pompe,_Base_Taxable_et_TSU/Taxe_Sp%C3%A9cifique_Unique/6065248e9244a.pdf
+super:
+  description: Super carburant et essences spéciales
+  metadata:
+    unit: currency
+  values:
+    2014-02-04:
+      value: 85
+essence_auto:
+  description: Essence auto
+  metadata:
+    unit: currency
+  values:
+    2014-02-04:
+      value: 75
+gasoil:
+  description: Gas-oil
+  metadata:
+    unit: currency
+  values:
+    2014-02-04:
+      value: 25
+huiles_minerales:
+  description: Huiles minérales
+  metadata:
+    unit: currency
+  values:
+    2014-02-04:
+      value: 25
+exoneres:
+  description: Carburéacteur, pétrole lampant, essence pour aérodynes (exonérés)
+  metadata:
+    unit: currency
+  values:
+    2014-02-04:
+      value: 0
