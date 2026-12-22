@@ -1,5 +1,24 @@
 # Changelog
 
+### 2.2.0
+
+* Évolution du système socio-fiscal (ajout de paramètres).
+* Zones impactées :
+  - `parameters/prelevements_obligatoires/prelevements_sociaux/cmu_cotisation_mensuelle.yaml` (nouveau)
+  - `parameters/prestations/filets_sociaux_productifs/transfert_trimestriel.yaml` (nouveau)
+  - `parameters/prestations/filets_sociaux_productifs/forfait_sortie.yaml` (nouveau)
+  - `parameters/prestations/soutien_covid_19/transfert_menage.yaml` (nouveau)
+  - `parameters/prestations/travaux_himo/remuneration_journaliere.yaml` (nouveau)
+* Détails :
+  - Cotisation CMU totale : 1 000 F par personne et par mois au 22 février 2017 (communiqué du Conseil des
+    ministres, décret n° 2017-123 non lu) ; complète `cmu_obligatoire` (part de 500 F de chaque côté).
+  - Programme des filets sociaux productifs : transfert trimestriel de 36 000 F par ménage (décembre 2016) et
+    forfait de sortie de 72 000 F (borne conventionnelle 2020) d'après les documents de la Banque mondiale.
+  - Fonds spécial de solidarité COVID-19 : 75 000 F par ménage vulnérable (mai 2020).
+  - THIMO (PEJEDEC) : 2 500 F par jour de travail (2012).
+  - Paramètres repris du guide « repères socio-fiscaux » de Côte d'Ivoire ; aucune variable ne les lit encore
+    (imputation des transferts à faire, voir la PR suivante).
+
 ### 2.1.1
 
 * Amélioration de la documentation des paramètres.

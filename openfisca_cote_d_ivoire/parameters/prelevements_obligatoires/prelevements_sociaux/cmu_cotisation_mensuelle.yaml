@@ -1,0 +1,14 @@
+description: Cotisation CMU au régime général de base, montant total par personne assurée et par mois
+metadata:
+  unit: currency
+  reference:
+  - Communiqué du Conseil des ministres du 22 février 2017 (décret n° 2017-123 fixant le montant et les modalités de recouvrement des cotisations ; cotisation de 1 000 F CFA par personne et par mois) - https://blog.ivoire-juriste.com/2017/02/les-differents-projets-de-decrets-adoptes-en-conseil-des-ministres-cote-divoire.html
+  documentation: >
+    Cotisation forfaitaire de 1 000 F par personne et par mois (prise en charge par l'État au régime d'assistance
+    médicale). Pour le salarié du privé, elle est partagée à parts égales avec l'employeur : voir
+    `cmu_obligatoire` (500 F chacun). Date du 22 février 2017 = adoption du décret n° 2017-123 en Conseil des
+    ministres (décret non lu ; date de signature et d'entrée en vigueur non vérifiées).
+    Aucune variable du modèle n'utilise encore ce paramètre.
+values:
+  2017-02-22:
+    value: 1000
