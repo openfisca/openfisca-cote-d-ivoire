@@ -1,5 +1,17 @@
 # Changelog
 
+### 2.3.0
+
+* Évolution du système socio-fiscal (ajout de variables).
+* Zones impactées :
+  - `variables/prestations/prestations_en_espece.py`
+  - `tests/formulas/transferts_monetaires.yaml` (nouveau)
+* Détails :
+  - Barèmes des transferts appliqués à des bénéficiaires donnés en entrée (le modèle ne les cible pas) :
+    `pfsp_transferts_trimestriels` (nombre de trimestres reçus × 36 000 F, 4 au plus), `pfsp_forfait_sortie`,
+    `soutien_covid_transfert`, `thimo_remuneration` (jours travaillés × 2 500 F, par personne).
+  - Agrégat ménage `transferts_monetaires_publics` (PFSP et FSS COVID-19 ; THIMO exclus, classement à trancher).
+
 ### 2.2.0
 
 * Évolution du système socio-fiscal (ajout de paramètres).
