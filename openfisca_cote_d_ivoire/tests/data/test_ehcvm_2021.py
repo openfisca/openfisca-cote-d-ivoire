@@ -320,3 +320,18 @@ def test_produits_schema_du_dta_oracle(prdt):
         lecteur = pd.read_stata(ORACLE_PRDT, iterator=True)
         colonnes = list(lecteur.variable_labels())
     assert set(prdt.columns) == set(colonnes)
+
+
+@pytest.mark.parametrize("achats_durables", ["s12", "conso"])
+def test_produits_aucun_retrait_silencieux(demo_dossier, achats_durables):
+    """Montant gardé + montants retraits (par motif) = montant des deux sources (ehcvm_conso:depan et
+    s12:s12q08, toutes lignes) ; chaque motif est connu."""
+    dossier, demo = demo_dossier
+    prdt, retraits = ehcvm_2021._produits_et_retraits(dossier, demo, achats_durables)
+    source = (ehcvm_2021.table(dossier, "ehcvm_conso_civ2021", ["depan"])["depan"].sum()
+              + ehcvm_2021.table(dossier, "s12_me_civ2021", ["s12q08"])["s12q08"].fillna(0).sum())
+    assert prdt["depense"].sum() + retraits["montant"].sum() == pytest.approx(source, rel=1e-9)
+    assert set(retraits["motif"]) <= {"sans_equivalent", "durables_autre_source", "hors_perimetre",
+                                      "s12_non_possede", "s12_possede_un_an_ou_plus", "s12_age_manquant",
+                                      "s12_valeur_manquante", "depense_nulle"}
+    assert (retraits["lignes"] > 0).all()

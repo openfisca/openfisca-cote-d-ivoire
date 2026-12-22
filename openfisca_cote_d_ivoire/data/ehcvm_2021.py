@@ -112,8 +112,12 @@ import json
 import os
 from pathlib import Path
 
+import logging
+
 import numpy as np
 import pandas as pd
+
+LOG = logging.getLogger(__name__)
 
 NOM_COLLECTION = "ehcvm_cote_d_ivoire"
 NOM_ENQUETE = "ehcvm_cote_d_ivoire_2021"
@@ -748,39 +752,109 @@ def produits(dossier, demo, achats_durables="s12"):
     - ``"conso"`` : achats des 12 derniers mois de ``ehcvm_conso`` (``inclus`` = 0, postes plus agrégés, montants
       plus élevés : voiture 92,0 contre 79,5 Md, moto 108,8 contre 39,3, téléphone 66,5 contre 35,5, pondérés) ; s12
       écartée.
+
+    Rien n'est retiré en silence : chaque ligne source écartée est comptée dans :func:`retraits_produits` (même
+    calcul), et le total retiré est journalisé.
     """
+    prdt, retraits = _produits_et_retraits(dossier, demo, achats_durables)
+    LOG.info("TaxeIneq_prdt_CIV (EHCVM 2021, achats_durables=%s) : %d lignes gardées ; retraits : %s", achats_durables,
+             len(prdt), ", ".join(f"{r.motif} {r.lignes} lignes / {r.montant:,.0f} FCFA"
+                                  for r in retraits.groupby("motif", as_index=False)[["lignes", "montant"]].sum()
+                                  .itertuples()))
+    return prdt
+
+
+def retraits_produits(dossier, demo, achats_durables="s12"):
+    """Lignes sources écartées du fichier produits, par motif et par produit source : ``source``, ``codpr``,
+    ``modep``, ``motif``, ``lignes``, ``montant`` (FCFA, non pondéré), ``montant_pondere`` (FCFA × ``hhweight``).
+
+    Motifs : ``sans_equivalent`` (pas de prod_id ENV, voir la justification de la correspondance) ;
+    ``durables_autre_source`` (achats de durables pris dans l'autre source, pour ne pas compter deux fois) ;
+    ``hors_perimetre`` (ménage absent de ``ehcvm_welfare``) ; pour s12 : ``s12_non_possede`` (``s12q02`` ≠ oui), ``s12_possede_un_an_ou_plus`` (pas un achat de l'année ; le montant est la valeur d'acquisition,
+    pour information), ``s12_age_manquant`` (``s12q07`` manquant), ``s12_valeur_manquante`` (moins d'un an, ``s12q08``
+    manquant) ; ``depense_nulle`` (somme nulle par ménage × prod_id, comme l'ENV).
+    """
+    return _produits_et_retraits(dossier, demo, achats_durables)[1]
+
+
+def _compter(df, motif, montant, source, poids="hhweight"):
+    if df.empty:
+        return None
+    t = df.assign(_m=df[montant].astype("float64").fillna(0.0))
+    t["_mp"] = t["_m"] * t[poids].astype("float64")
+    cles = ["codpr"] + (["modep"] if "modep" in t.columns else [])
+    g = t.groupby(cles, dropna=False, observed=True).agg(lignes=("_m", "size"), montant=("_m", "sum"),
+                                                         montant_pondere=("_mp", "sum")).reset_index()
+    if "modep" not in g.columns:
+        g["modep"] = pd.Series(pd.NA, index=g.index, dtype="string")
+    return g.astype({"codpr": "string", "modep": "string"}).assign(source=source, motif=motif)
+
+
+def _produits_et_retraits(dossier, demo, achats_durables):
     if achats_durables not in SOURCES_ACHATS_DURABLES:
         raise ValueError(f"achats_durables doit valoir {SOURCES_ACHATS_DURABLES}, pas {achats_durables!r}")
     corr = correspondance()
-    durable = corr["prod_id"].between(*DURABLES)
     menages = demo[["hhid", "hh_id"]].drop_duplicates("hhid")
+    retraits = []
 
-    conso = table(dossier, "ehcvm_conso_civ2021", ["hhid", "codpr", "modep", "inclus", "depan"])
-    conso = conso[conso["hhid"].isin(menages["hhid"])]
+    conso = table(dossier, "ehcvm_conso_civ2021", ["hhid", "codpr", "modep", "depan", "hhweight"])
     conso = conso.assign(codpr=conso["codpr"].astype("string"), modep=conso["modep"].astype("string"))
-    cc = corr[corr["source"] == "ehcvm_conso"]
+    dedans = conso["hhid"].isin(menages["hhid"])
+    retraits.append(_compter(conso[~dedans], "hors_perimetre", "depan", "ehcvm_conso"))
+    conso = conso[dedans].merge(corr.loc[corr["source"] == "ehcvm_conso", ["codpr", "modep", "prod_id"]],
+                                on=["codpr", "modep"], how="left", validate="m:1", indicator=True)
+    if (conso["_merge"] != "both").any():
+        raise ValueError("couples (codpr, modep) absents de la correspondance : "
+                         f"{conso.loc[conso['_merge'] != 'both', ['codpr', 'modep']].drop_duplicates().head()}")
+    sans = conso["prod_id"].isna()
+    retraits.append(_compter(conso[sans], "sans_equivalent", "depan", "ehcvm_conso"))
+    conso = conso[~sans]
+    durable = conso["prod_id"].between(*DURABLES)
     if achats_durables == "s12":
-        cc = cc[~durable.loc[cc.index]]
-    lignes = [conso.merge(cc[["codpr", "modep", "prod_id"]], on=["codpr", "modep"], how="inner", validate="m:1")
-              [["hhid", "prod_id", "depan"]].rename(columns={"depan": "depense"})]
+        retraits.append(_compter(conso[durable], "durables_autre_source", "depan", "ehcvm_conso"))
+        conso = conso[~durable]
+    lignes = [conso[["hhid", "prod_id", "depan", "hhweight"]].rename(columns={"depan": "depense"})]
 
+    s12 = table(dossier, "s12_me_civ2021", ["grappe", "menage", "vague", "s12q01", "s12q02", "s12q07", "s12q08"])
+    s12 = s12.assign(codpr=s12["s12q01"].astype("string"))
+    wel = table(dossier, "ehcvm_welfare_civ2021", ["hhid", "grappe", "menage", "vague", "hhweight"])
+    s12 = s12.merge(wel, on=["grappe", "menage", "vague"], how="left", validate="m:1")
+    hors = s12["hhid"].isna() | ~s12["hhid"].isin(menages["hhid"])
+    retraits.append(_compter(s12[hors].assign(hhweight=s12.loc[hors, "hhweight"].fillna(0.0)), "hors_perimetre",
+                             "s12q08", "s12"))
+    s12 = s12[~hors]
+    possede = s12["s12q02"].astype("string") == "oui"
+    retraits.append(_compter(s12[~possede], "s12_non_possede", "s12q08", "s12"))
+    s12 = s12[possede]
+    for motif, masque in [("s12_age_manquant", s12["s12q07"].isna()),
+                          ("s12_possede_un_an_ou_plus", s12["s12q07"] >= 1),
+                          ("s12_valeur_manquante", (s12["s12q07"] == 0) & s12["s12q08"].isna())]:
+        retraits.append(_compter(s12[masque], motif, "s12q08", "s12"))
+    s12 = s12[(s12["s12q07"] == 0) & s12["s12q08"].notna()]
+    s12 = s12.merge(corr.loc[corr["source"] == "s12", ["codpr", "prod_id"]], on="codpr", how="left", validate="m:1")
+    sans = s12["prod_id"].isna()
+    retraits.append(_compter(s12[sans], "sans_equivalent", "s12q08", "s12"))
+    s12 = s12[~sans]
     if achats_durables == "s12":
-        s12 = table(dossier, "s12_me_civ2021", ["grappe", "menage", "vague", "s12q01", "s12q02", "s12q07", "s12q08"])
-        wel = table(dossier, "ehcvm_welfare_civ2021", ["hhid", "grappe", "menage", "vague"])
-        s12 = s12.merge(wel, on=["grappe", "menage", "vague"], how="inner", validate="m:1")
-        s12 = s12[(s12["s12q02"].astype("string") == "oui") & (s12["s12q07"] == 0)]
-        s12 = s12.assign(codpr=s12["s12q01"].astype("string"))
-        cs = corr[corr["source"] == "s12"]
-        lignes.append(s12.merge(cs[["codpr", "prod_id"]], on="codpr", how="inner", validate="m:1")
-                      [["hhid", "prod_id", "s12q08"]].rename(columns={"s12q08": "depense"}))
+        lignes.append(s12[["hhid", "prod_id", "s12q08", "hhweight"]].rename(columns={"s12q08": "depense"}))
+    else:
+        retraits.append(_compter(s12, "durables_autre_source", "s12q08", "s12"))
 
-    p = pd.concat(lignes, ignore_index=True).dropna(subset=["prod_id"])
-    p = p.groupby(["hhid", "prod_id"], as_index=False)["depense"].sum()
-    p = p[p["depense"] != 0]
-    p = p.merge(menages, on="hhid", how="inner", validate="m:1")
+    p = pd.concat(lignes, ignore_index=True)
+    p = p.groupby(["hhid", "prod_id"], as_index=False).agg(depense=("depense", "sum"), hhweight=("hhweight", "first"))
+    nulle = p["depense"] == 0
+    if nulle.any():
+        retraits.append(pd.DataFrame({"source": ["agrege"], "codpr": pd.array([pd.NA], dtype="string"),
+                                      "modep": pd.array([pd.NA], dtype="string"),
+                                      "motif": ["depense_nulle"], "lignes": [int(nulle.sum())], "montant": [0.0],
+                                      "montant_pondere": [0.0]}))
+    p = p[~nulle].merge(menages, on="hhid", how="inner", validate="m:1")
     p["prod_id"] = p["prod_id"].astype("int64")
     p["bien_durable"] = p["prod_id"].between(*DURABLES).astype(float)
-    return p.sort_values(["hh_id", "prod_id"])[["hh_id", "prod_id", "depense", "bien_durable"]].reset_index(drop=True)
+    prdt = p.sort_values(["hh_id", "prod_id"])[["hh_id", "prod_id", "depense", "bien_durable"]].reset_index(drop=True)
+    colonnes = ["source", "codpr", "modep", "motif", "lignes", "montant", "montant_pondere"]
+    retraits = pd.concat([r[colonnes] for r in retraits if r is not None], ignore_index=True)
+    return prdt, retraits
 
 
 def construire_produits(achats_durables="s12"):
