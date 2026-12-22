@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "OpenFisca-COTE-D-IVOIRE"
-version = "1.8.0"
+version = "2.0.0"
 description = "OpenFisca tax and benefit system for Côte d'Ivoire"
 readme = "README.md"
 license = { text = "AGPL-3.0" }
@@ -21,12 +21,6 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-survey = [
-    "OpenFisca-Survey-Manager >= 5.0.1",
-    "pandas",
-    "scipy",
-    "python-slugify >= 3.0.2",
-]
 ceq = [
     "openfisca-ceq >= 1.0.1",
 ]
