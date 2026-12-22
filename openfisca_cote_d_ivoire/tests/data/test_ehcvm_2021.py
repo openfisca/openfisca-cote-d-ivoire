@@ -142,6 +142,34 @@ def test_agricoles(df):
     assert (df["rev_i_agricoles"] == 0).sum() > 0
 
 
+def test_agricoles_decomposition_cultures_elevage_peche(df):
+    """rev_i_agricoles = cultures (s16) + élevage (s17) + pêche (s18), même règle d'attribution
+    (:func:`ehcvm_2021._marge_attribuee`). Couvre le bug corrigé le 22/12/2026 (fallback par tête qui ne
+    divisait pas, hérité du lot 3) : total cultures passé de 1 056,8 Md (buggé) à 1 310,3 Md (corrigé).
+    Élevage et pêche sont des secteurs marginaux (32,3 Md et 10,0 Md) comparés aux cultures (1 310,3 Md).
+    Pas d'agrégat EHCVM 2021 de revenu agricole trouvé dans ``ehcvm_menage``/``ehcvm_welfare`` pour comparaison
+    externe (seules des dépenses de consommation y figurent) — limite reportée.
+    """
+    dossier = DOSSIER
+    demo = ehcvm_2021.demographie(dossier)
+    w = df["pond_i"].to_numpy()
+    m_cultures, n_avec_cultures, _ = ehcvm_2021.cultures(dossier, demo)
+    m_elevage, n_avec_elevage, _ = ehcvm_2021.elevage(dossier, demo)
+    m_peche, n_avec_peche, _ = ehcvm_2021.peche(dossier, demo)
+    total_cultures = (m_cultures * w).sum()
+    total_elevage = (m_elevage * w).sum()
+    total_peche = (m_peche * w).sum()
+    assert total_cultures == pytest.approx(1310.3e9, rel=0.02)
+    assert total_elevage == pytest.approx(32.3e9, rel=0.05)
+    assert total_peche == pytest.approx(10.0e9, rel=0.05)
+    assert n_avec_elevage == 1188
+    assert n_avec_peche == 88
+    m_total, _, _ = ehcvm_2021.agricoles(dossier, demo)
+    assert m_total == pytest.approx(m_cultures + m_elevage + m_peche)
+    assert (m_total * w).sum() == pytest.approx(total_cultures + total_elevage + total_peche)
+
+
+
 def test_conso_incl_equipement_egale_conso(df):
     """ehcvm_conso inclut déjà l'usage des biens durables dans dtot : les deux colonnes sont égales (voir
     docstring de :func:`openfisca_cote_d_ivoire.data.ehcvm_2021.consommation`)."""

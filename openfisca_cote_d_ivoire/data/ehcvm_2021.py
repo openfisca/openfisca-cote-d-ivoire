@@ -452,62 +452,172 @@ def independants(dossier, demo):
     return rev_i_independants_taxe, rev_i_independants_Ntaxe, len(b), non_apparies
 
 
-def agricoles(dossier, demo):
-    """``rev_i_agricoles`` : ventes moins charges des cultures (s16), **sans élevage (s17) ni pêche (s18)**.
+def _marge_attribuee(ids, ventes_items, charges_menage, demo):
+    """Règle commune cultures/élevage/pêche : ``marge_menage`` = somme des ventes monétaires (``ventes_items``,
+    liste de ``(vente, numind_proprietaire)`` alignés sur leur table source) moins ``charges_menage`` (série
+    indexée par ``ids``, agrégée au niveau ménage faute d'identification individuelle des charges dans tous les
+    modules EHCVM). Attribution au prorata de la part de chaque individu dans les ventes du ménage ; à parts
+    égales entre les membres (``/hhsize``, comme ``cov_i_conso``) pour les ménages à charges positives mais sans
+    vente identifiée. Rend ``(montants alignés sur demo, n_menages_avec_vente, n_menages_sans_vente)``.
+    """
+    # Total des ventes du ménage : TOUTES les lignes de vente (numérateur de l'attribution exclu si le
+    # propriétaire manque, mais le dénominateur/la marge du ménage portent sur la vente entière, comme pour s16).
+    frames_total = []
+    frames_attribuable = []
+    for vente, numind in ventes_items:
+        t = vente.to_frame("vente").reset_index()
+        t.columns = ids + ["vente"]
+        frames_total.append(t.groupby(ids)["vente"].sum())
+        t2 = t.copy()
+        t2["numind"] = numind
+        t2 = t2[t2["vente"] != 0].dropna(subset=["numind"]).copy()
+        t2["numind"] = t2["numind"].astype("int64")
+        frames_attribuable.append(t2.groupby(ids + ["numind"])["vente"].sum().reset_index())
+    ventes_menage_total = pd.concat(frames_total, axis=1).sum(axis=1).rename("ventes_menage").reset_index() \
+        if frames_total else pd.DataFrame(columns=ids + ["ventes_menage"])
+    ventes_i = pd.concat(frames_attribuable).groupby(ids + ["numind"])["vente"].sum().reset_index() \
+        if frames_attribuable else pd.DataFrame(columns=ids + ["numind", "vente"])
+
+    menages = charges_menage.rename("charges_menage").reset_index().merge(
+        ventes_menage_total, on=ids, how="outer"
+    ).fillna(0.0)
+    menages["marge_menage"] = menages["ventes_menage"] - menages["charges_menage"]
+
+    jointe = ventes_i.merge(menages[ids + ["marge_menage", "ventes_menage"]], on=ids, how="left")
+    jointe["part"] = np.where(jointe["ventes_menage"] > 0, jointe["vente"] / jointe["ventes_menage"], 0.0)
+    jointe["marge_individu"] = jointe["part"] * jointe["marge_menage"]
+    par_individu = jointe.groupby(ids + ["numind"])["marge_individu"].sum().reset_index()
+
+    cles = demo[ids + ["numind"]].drop_duplicates()
+    jointure = cles.merge(par_individu, on=ids + ["numind"], how="left")
+    # BUG CORRIGÉ (22/12/2026, hérité du lot 3) : ``demo`` porte une ligne par INDIVIDU ; dropna_duplicates("hhid")
+    # AVANT le comptage réduisait chaque ménage à une seule ligne et donnait toujours taille=1, donc la marge par
+    # tête n'était jamais divisée (chaque membre recevait la marge ENTIÈRE du ménage). Comptage correct :
+    # ``groupby`` directement sur ``demo`` (sans dédoublonner), qui compte bien les individus par ménage.
+    hhsize = demo.groupby(ids).size().rename("taille").reset_index()
+
+    sans_vente = menages[(menages["ventes_menage"] == 0) & (menages["charges_menage"] > 0)]
+    sans_vente = sans_vente.merge(hhsize, on=ids, how="left")
+    sans_vente["marge_par_tete"] = sans_vente["marge_menage"] / sans_vente["taille"]
+    jointure = jointure.merge(sans_vente[ids + ["marge_par_tete"]], on=ids, how="left")
+    montants = jointure["marge_individu"].fillna(jointure["marge_par_tete"]).fillna(0.0).to_numpy()
+    return montants, int((menages["ventes_menage"] > 0).sum()), len(sans_vente)
+
+
+def cultures(dossier, demo):
+    """``rev_i_agricoles`` (volet cultures, s16) : ventes moins charges, voir :func:`_marge_attribuee`.
 
     Ventes (``s16d``, une ligne par culture récoltée) : ``s16dq06`` (montant tiré de la vente du produit) +
-    ``s16dq10`` (revenu de la vente des résidus de la culture), déjà monétaires (pas de conversion d'unité).
-    Charges (``s16b``, une ligne par type d'intrant) : ``s16bq09c`` (valeur totale de l'intrant acheté), déjà
-    monétaire. Agrégation au niveau ménage (``s16b`` n'identifie pas l'individu qui supporte la charge) :
-    ``marge_menage`` = ventes_ménage − charges_ménage (non plafonnée à zéro). Attribution individuelle :
-    ``s16dq07`` (« qui contrôle le revenu de cette vente ? ») donne, par ligne de vente, le numéro de membre du
-    ménage ; la marge est répartie entre les individus au prorata de leur part dans les ventes du ménage
-    (``marge_menage × ventes_i / ventes_menage``). Pour les 1 099 ménages à charges positives mais sans vente
-    identifiée (culture encore sur pied/en stock), la marge (négative) est répartie à parts égales entre les
-    membres du ménage (même convention que ``cov_i_conso``) faute de porteur individuel. **Hors périmètre** :
-    élevage (s17) et pêche (s18), reportés à un lot ultérieur (non demandés explicitement, charge de travail trop
-    lourde pour le budget de ce lot : conversions d'unités locales, pas de champ monétaire direct comme s16b/s16d).
+    ``s16dq10`` (revenu de la vente des résidus de la culture), déjà monétaires. Charges (``s16b``, une ligne par
+    type d'intrant) : ``s16bq09c`` (valeur totale de l'intrant acheté), déjà monétaire, agrégée au ménage (``s16b``
+    n'identifie pas l'individu qui supporte la charge). Attribution : ``s16dq07`` (« qui contrôle le revenu de
+    cette vente ? »).
     """
-    d = table(dossier, "s16d_me_civ2021", ["grappe", "menage", "vague", "s16dq06", "s16dq07", "s16dq10"])
-    b = table(dossier, "s16b_me_civ2021", ["grappe", "menage", "vague", "s16bq09c"])
-
-    d = d.copy()
-    d["vente"] = d["s16dq06"].astype("float64").fillna(0.0) + d["s16dq10"].astype("float64").fillna(0.0)
-    ventes_menage = d.groupby(["grappe", "menage", "vague"])["vente"].sum().rename("ventes_menage")
+    ids = ["grappe", "menage", "vague"]
+    d = table(dossier, "s16d_me_civ2021", ids + ["s16dq06", "s16dq07", "s16dq10"])
+    b = table(dossier, "s16b_me_civ2021", ids + ["s16bq09c"])
+    vente = (d["s16dq06"].astype("float64").fillna(0.0) + d["s16dq10"].astype("float64").fillna(0.0))
+    vente.index = pd.MultiIndex.from_frame(d[ids])
+    numind = d["s16dq07"].to_numpy()
     charges_menage = (
         b["s16bq09c"].astype("float64").fillna(0.0).groupby([b["grappe"], b["menage"], b["vague"]]).sum()
-        .rename("charges_menage")
     )
-    menages = pd.concat([ventes_menage, charges_menage], axis=1).fillna(0.0)
-    menages["marge_menage"] = menages["ventes_menage"] - menages["charges_menage"]
-    menages = menages.reset_index()
+    return _marge_attribuee(ids, [(vente, numind)], charges_menage, demo)
 
-    d = d.merge(menages, on=["grappe", "menage", "vague"], how="left")
-    d["numind"] = d["s16dq07"]
-    d_avec_vente = d.dropna(subset=["numind"]).copy()
-    d_avec_vente["numind"] = d_avec_vente["numind"].astype("int64")
-    d_avec_vente["part"] = np.where(
-        d_avec_vente["ventes_menage"] > 0, d_avec_vente["vente"] / d_avec_vente["ventes_menage"], 0.0
-    )
-    d_avec_vente["marge_individu"] = d_avec_vente["part"] * d_avec_vente["marge_menage"]
-    par_individu = (
-        d_avec_vente.groupby(["grappe", "menage", "vague", "numind"])["marge_individu"].sum().reset_index()
-    )
 
-    cles = demo[["grappe", "menage", "vague", "numind"]].drop_duplicates()
-    jointure = cles.merge(par_individu, on=["grappe", "menage", "vague", "numind"], how="left")
-    hhsize = demo.drop_duplicates("hhid")[["grappe", "menage", "vague"]].copy()
-    hhsize["taille"] = demo.drop_duplicates("hhid").groupby(["grappe", "menage", "vague"]).size().to_numpy()
+def elevage(dossier, demo):
+    """``rev_i_agricoles`` (volet élevage, s17) : ventes monétaires moins charges monétaires, même règle
+    d'attribution que les cultures (voir :func:`_marge_attribuee`). Une ligne de ``s17`` par espèce/ménage.
 
-    # Ménages à charges positives mais sans vente (donc sans numind) : marge répartie à parts égales.
-    sans_vente = menages[(menages["ventes_menage"] == 0) & (menages["charges_menage"] > 0)]
-    sans_vente = sans_vente.merge(hhsize, on=["grappe", "menage", "vague"], how="left")
-    sans_vente["marge_par_tete"] = sans_vente["marge_menage"] / sans_vente["taille"]
-    jointure = jointure.merge(
-        sans_vente[["grappe", "menage", "vague", "marge_par_tete"]], on=["grappe", "menage", "vague"], how="left"
+    Ventes monétaires retenues (libellés Stata vérifiés), chacune avec son propre propriétaire déclaré :
+    animaux sur pied (``s17q13`` brut moins ``s17q14`` frais de transport/commission/taxes de cette vente,
+    propriétaire ``s17q15__0``) ; viande après abattage (``s17q21``, ``s17q22__0``) ; peaux (``s17q26``,
+    ``s17q27__0``) ; lait (``s17q35`` montant moyen par jour × ``s17q30`` nombre de mois de production × 30 jours
+    — convention, aucune variable ne donne le nombre de jours de vente lui-même, ``s17q36__0``) ; œufs (``s17q46``
+    montant moyen par mois × ``s17q43`` nombre de mois, ``s17q47__0``). Charges monétaires (aucun propriétaire
+    dans le questionnaire, agrégées au ménage comme ``s16b``) : achat d'animaux (``s17q09``), charges espèces de
+    production de viande (``s17q24a``), aliments achetés (``s17q51`` × ``s17q50`` mois), eau (``s17q55`` ×
+    ``s17q54`` mois), vaccination (``s17q57``), déparasitage (``s17q59``), soins (``s17q61``).
+
+    **Charges en nature exclues** (``s17q24b`` production de viande, ``s17q52`` aliments produits par le ménage
+    lui-même) : ce ne sont pas des sorties de caisse, ce choix évite de doublement compter l'autoconsommation
+    d'intrants déjà saisie par ailleurs (``rev_i_autoconsommation``) ; non soustraites de la marge monétaire,
+    reportées pour information seulement (34,3 M FCFA non pondérés, 1 639 lignes).
+    """
+    ids = ["grappe", "menage", "vague"]
+    cols = ["s17q13", "s17q14", "s17q15__0", "s17q21", "s17q22__0", "s17q24a", "s17q26", "s17q27__0",
+            "s17q30", "s17q35", "s17q36__0", "s17q43", "s17q46", "s17q47__0", "s17q09",
+            "s17q50", "s17q51", "s17q54", "s17q55", "s17q57", "s17q59", "s17q61"]
+    s17 = table(dossier, "s17_me_civ2021", ids + cols)
+    idx = pd.MultiIndex.from_frame(s17[ids])
+
+    def z(colonne):
+        return s17[colonne].astype("float64").fillna(0.0)
+
+    ventes_items = []
+    for vente, owner in [
+        (z("s17q13") - z("s17q14"), s17["s17q15__0"]),
+        (z("s17q21"), s17["s17q22__0"]),
+        (z("s17q26"), s17["s17q27__0"]),
+        (z("s17q35") * z("s17q30") * 30.0, s17["s17q36__0"]),
+        (z("s17q46") * z("s17q43"), s17["s17q47__0"]),
+    ]:
+        vente = vente.copy()
+        vente.index = idx
+        ventes_items.append((vente, owner.to_numpy()))
+
+    charges_menage = (
+        (z("s17q09") + z("s17q24a") + z("s17q51") * z("s17q50") + z("s17q55") * z("s17q54")
+         + z("s17q57") + z("s17q59") + z("s17q61"))
+        .groupby([s17["grappe"], s17["menage"], s17["vague"]]).sum()
     )
-    rev_i_agricoles = jointure["marge_individu"].fillna(jointure["marge_par_tete"]).fillna(0.0).to_numpy()
-    return rev_i_agricoles, len(menages[menages["ventes_menage"] > 0]), len(sans_vente)
+    return _marge_attribuee(ids, ventes_items, charges_menage, demo)
+
+
+def peche(dossier, demo):
+    """``rev_i_agricoles`` (volet pêche, s18_1 à s18_5) : ventes monétaires moins charges monétaires, même
+    règle d'attribution (voir :func:`_marge_attribuee`). Structure (libellés Stata vérifiés) : ``s18_1``
+    identifie qui pêche dans le ménage et les mois de saison (non utilisé ici) ; ``s18_2`` (licences, 7 lignes
+    par ménage) et ``s18_3`` (une ligne par ménage : ouvriers ``s18q10``, glace ``s18q11``, carburant
+    ``s18q12``, entretien de pirogue ``s18q13``) portent les charges monétaires, SANS propriétaire — agrégées au
+    ménage, comme l'élevage et les cultures. ``s18_4`` (saison haute, ``s18q19`` montant reçu de la vente de la
+    saison, propriétaire ``s18q19a__0``) et ``s18_5`` (saison basse, ``s18q25``/``s18q25a__0``) portent les
+    ventes, une ligne par espèce fréquente (7 par ménage), montant déjà total pour la saison (pas de variable de
+    fréquence à appliquer). Secteur marginal : 88 ménages vendeurs, charges monétaires 8,8 M FCFA non pondérés.
+    """
+    ids = ["grappe", "menage", "vague"]
+    s18_2 = table(dossier, "s18_2_me_civ2021", ids + ["s18q08"])
+    s18_3 = table(dossier, "s18_3_me_civ2021", ids + ["s18q10", "s18q11", "s18q12", "s18q13"])
+    s18_4 = table(dossier, "s18_4_me_civ2021", ids + ["s18q19", "s18q19a__0"])
+    s18_5 = table(dossier, "s18_5_me_civ2021", ids + ["s18q25", "s18q25a__0"])
+
+    def z(t, colonne):
+        return t[colonne].astype("float64").fillna(0.0)
+
+    licences = z(s18_2, "s18q08").groupby([s18_2["grappe"], s18_2["menage"], s18_2["vague"]]).sum()
+    charges3 = (z(s18_3, "s18q10") + z(s18_3, "s18q11") + z(s18_3, "s18q12") + z(s18_3, "s18q13"))
+    charges3.index = pd.MultiIndex.from_frame(s18_3[ids])
+    charges_menage = licences.add(charges3, fill_value=0.0)
+
+    vente_haute = z(s18_4, "s18q19")
+    vente_haute.index = pd.MultiIndex.from_frame(s18_4[ids])
+    vente_basse = z(s18_5, "s18q25")
+    vente_basse.index = pd.MultiIndex.from_frame(s18_5[ids])
+    ventes_items = [(vente_haute, s18_4["s18q19a__0"].to_numpy()), (vente_basse, s18_5["s18q25a__0"].to_numpy())]
+    return _marge_attribuee(ids, ventes_items, charges_menage, demo)
+
+
+def agricoles(dossier, demo):
+    """``rev_i_agricoles`` : somme des trois volets — cultures (s16, voir :func:`cultures`), élevage (s17, voir
+    :func:`elevage`) et pêche (s18, voir :func:`peche`) — chacun construit par la même règle d'attribution
+    (:func:`_marge_attribuee`). Rend ``(montants, n_menages_avec_vente_cultures, n_menages_sans_vente_cultures)``
+    pour compatibilité avec le test existant ; utiliser :func:`cultures`/:func:`elevage`/:func:`peche`
+    directement pour le détail par composante.
+    """
+    m_cultures, n_avec, n_sans = cultures(dossier, demo)
+    m_elevage, _, _ = elevage(dossier, demo)
+    m_peche, _, _ = peche(dossier, demo)
+    return m_cultures + m_elevage + m_peche, n_avec, n_sans
 
 
 def transferts_prives_recus(dossier, demo):
