@@ -133,3 +133,15 @@ def test_schema_colonnes(df):
     from openfisca_cote_d_ivoire.data.ehcvm_2021 import COLONNES_INC
     assert list(df.columns) == COLONNES_INC
     assert len(COLONNES_INC) == 39
+
+
+def test_plafonds_par_conso(df):
+    """Règle du 22/12/2026 (k = 10 écrit avant calcul, commune à 2021) : lignes bornées à [−2, 10] × dtot, comptées.
+    Sans plafond : transferts 2 633,1 Md (une ligne de 250 M FCFA/mois = 2 028 Md), indépendants taxés 4 957,7 Md."""
+    from openfisca_cote_d_ivoire.data import ehcvm_2021
+
+    assert ehcvm_2021.JOURNAL_PLAFONDS["transferts_prives_2018"]["plafonnees"] == 2
+    assert ehcvm_2021.JOURNAL_PLAFONDS["independants_2018"]["plafonnees"] == 9
+    assert ehcvm_2021.JOURNAL_PLAFONDS["independants_2018"]["planchees"] == 147
+    assert 634e9 < (df["rev_i_autres_transferts"] * df["pond_i"]).sum() < 635e9
+    assert 429e9 < (df["rev_i_independants_taxe"] * df["pond_i"]).sum() < 430e9

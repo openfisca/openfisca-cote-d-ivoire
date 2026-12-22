@@ -108,6 +108,7 @@ from .ehcvm_2021 import (
     _annualiser,
     _code_categorie,
     _repertoire_collection,
+    borner_par_conso,
     table,
 )
 
@@ -271,6 +272,10 @@ def transferts_prives_recus(dossier, demo):
     s13["numind"] = s13["s13aq06"].astype("int64")
     facteur = s13["s13aq17b"].astype("string").map(FREQUENCE_PAR_AN)
     s13["montant_annuel"] = s13["s13aq17a"].astype("float64").fillna(0.0) * facteur.fillna(1.0)
+    wel = table(dossier, "ehcvm_welfare_civ2018", ["grappe", "menage", "vague", "dtot"])
+    dtot = s13[["grappe", "menage", "vague"]].merge(wel, on=["grappe", "menage", "vague"], how="left")["dtot"]
+    s13["montant_annuel"] = borner_par_conso(s13["montant_annuel"].to_numpy(), dtot.astype("float64").to_numpy(),
+                                             "transferts_prives_2018", plancher=False)
 
     cles = demo[["grappe", "menage", "vague", "numind"]].drop_duplicates()
     apparies = s13.merge(cles.assign(_ok=1), on=["grappe", "menage", "vague", "numind"], how="left")
@@ -291,7 +296,7 @@ def transferts_prives_recus(dossier, demo):
 
 def independants(dossier, demo):
     """``rev_i_independants_taxe``/``rev_i_independants_Ntaxe`` depuis ``s10_2`` (voir docstring du module, mêmes
-    numéros de question et même règle de plafond des déficits que :func:`ehcvm_2021.independants`)."""
+    numéros de question et mêmes bornes [−2, 10] × dtot que :func:`ehcvm_2021.independants`, :func:`ehcvm_2021.borner_par_conso`)."""
     b = table(dossier, "s10_2_me_civ2018",
               ["grappe", "menage", "vague", "s10q15__0", "s10q46", "s10q47", "s10q48", "s10q49", "s10q50",
                "s10q51", "s10q52", "s10q53", "s10q54", "s10q55", "s10q56", "s10q58", "s10q59", "s10q30", "s10q31"])
@@ -308,9 +313,7 @@ def independants(dossier, demo):
     net_annuel = revenu_mensuel * nb_mois - z("s10q55") - z("s10q56")
 
     dtot = b[["grappe", "menage", "vague"]].merge(wel, on=["grappe", "menage", "vague"], how="left")["dtot"]
-    dtot = dtot.astype("float64").fillna(0.0).to_numpy()
-    plafond = -2.0 * dtot
-    net_annuel = np.maximum(net_annuel.to_numpy(), plafond)
+    net_annuel = borner_par_conso(net_annuel.to_numpy(), dtot.astype("float64").to_numpy(), "independants_2018")
 
     taxe = (b["s10q30"] == "Oui") | (b["s10q31"] == "Oui") | (z("s10q55") > 0)
 
