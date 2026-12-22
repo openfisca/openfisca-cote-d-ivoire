@@ -1,5 +1,17 @@
 # Changelog
 
+### 2.0.1
+
+* Amélioration de la documentation des paramètres.
+* Zones impactées :
+  - `parameters/prelevements_obligatoires/impots_indirects/droits_accises/cartouches.yaml`
+  - `parameters/prelevements_obligatoires/impots_indirects/droits_accises/eau.yaml`
+* Détails :
+  - Cartouches : 12 F datés du 26 avril 1970 (loi de finances n° 70-209, art. 19 ; date d'application de la
+    circulaire des douanes n° 66 du 30 avril 1970) au lieu du 1er janvier 1950 conventionnel.
+  - Eau : tarifs par tranche datés du 9 janvier 1995 (décret n° 94-657, JO du 5 janvier 1995) au lieu du
+    1er janvier 1950 conventionnel. Clé `attestee_le` retirée des deux paramètres.
+
 ### 2.0.0
 
 * Évolution technique (incompatible).

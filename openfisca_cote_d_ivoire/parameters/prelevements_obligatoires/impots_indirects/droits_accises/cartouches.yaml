@@ -2,14 +2,18 @@ description: Taxe spéciale sur les cartouches
 documentation: |
   Taxe spéciale sur les cartouches — cartouche chargée, douille amorcée ou amorce (art. 418-IV du CGI).
   Datation :
-  - 1950-01-01 (convention, clé attestee_le) : valeur attestée en vigueur au 2024-01-01 (étape « Eau, cartouches — situation 2024-2025 »), date d'effet non établie, appliquée par défaut avant
+  - 1970-04-26 : tarif porté de 10 F à 12 F par la loi de finances pour 1970 (n° 70-209 du 20 mars 1970, art. 19 ;
+    JO spécial n° 20 du 15 avril 1970) ; date d'application retenue par la Direction des douanes en vertu du
+    décret n° 61-175 (circulaire n° 66 du 30 avril 1970). Tarif antérieur de 10 F non daté, non saisi.
 metadata:
-  attestee_le: '2024-01-01'
+  official_journal_date:
+    1970-04-26: "1970-04-15"
   reference:
+  - Direction des douanes, circulaire n° 66 du 30 avril 1970 (loi de finances pour 1970, n° 70-209, art. 19), « Date d'application » - https://www.douanes.ci/sites/default/files/base_documentaire/2708.pdf
   - DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, p. 53 (eau) et p. 55 (cartouches) du PDF - https://dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf
   - DGI, Le système fiscal ivoirien (2024), p. 54 du PDF (eau) - https://dgi.gouv.ci/assets/documents/LE%20SYSTEME%20FISCAL%20IVOIRIEN.pdf
   - Code général des impôts (HTML DGI 2026), art. 418-IV - https://dgi.cgici.com/V2026/page-124.html
   unit: currency
 values:
-  1950-01-01:
+  1970-04-26:
     value: 12
