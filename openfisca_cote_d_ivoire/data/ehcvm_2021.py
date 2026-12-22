@@ -89,10 +89,11 @@ d'``ehcvm_conso``, voir :func:`autoconsommation`), ``rev_i_independants_taxe``/`
 voir :func:`independants`), ``rev_i_agricoles`` (s16, cultures seulement, voir :func:`agricoles`),
 ``cov_m_conso_incl_equipement`` (= ``cov_m_conso``, voir :func:`consommation`).
 
+Lot 6 (22/12/2026) : ``rev_i_transferts_publics`` = barèmes 2021 × bénéficiaires déclarés de s15, sans calage
+(voir :func:`transferts_publics`, :func:`couverture_transferts_publics`).
+
 Colonnes volontairement laissées à NaN (périmètre d'un lot ultérieur ou bloqué) :
 
-- ``rev_i_transferts_publics`` : programmes sociaux ``s15`` sans variable de montant (barème externe requis,
-  confirmé par la cartographie ; aucune section de remplacement trouvée).
 - ``rev_i_agricoles`` n'inclut PAS l'élevage (``s17``) ni la pêche (``s18``) : reportés, voir :func:`agricoles`.
 - ``cov_i_categorie_CGU`` : catégorie chef d'entreprise (section ``s10b``, forme juridique), non ouverte dans ce
   lot (seule l'attribution ventes/charges par propriétaire a été traitée).
@@ -653,6 +654,128 @@ def transferts_prives_recus(dossier, demo):
     return rev_i_autres_transferts, len(s13), non_apparies
 
 
+FICHIER_BAREMES_TRANSFERTS = "baremes_transferts_publics_civ_2021.csv"
+LIBELLES_S15 = {  # code du questionnaire (section 15, programmes 01-11) -> début du libellé dans la collection
+    1: "Don de céréales", 2: "Don de farines", 3: "Don de nourriture pour les élèves", 4: "Nourriture contre travail",
+    5: "Supplément alimentaire", 6: "Travaux publics à haute intensité", 7: "Transferts en cash",
+    8: "Programme de prise en charge des femmes", 9: "Soins pour les enfants", 10: "Soutien à cause de la COVID",
+    11: "Don de moustiquaire", 12: "12", 13: "13", 14: "14",
+}
+
+
+def baremes_transferts_publics():
+    """Barèmes 2021 des programmes s15 (une ligne par code, traitement, montant, source, preuve).
+
+    Source : ``public-policy-guides/cote-divoire`` ``docs/notes/ceq-baremes-2021-s15.md`` (synthèse du 21/12/2026,
+    rangs de preuve). Seuls les programmes ``traitement == "impute"`` entrent dans ``rev_i_transferts_publics`` ;
+    les transferts en nature (cantines, santé, moustiquaires) relèvent d'un autre fichier que ``inc_harm``.
+    """
+    return pd.read_csv(Path(__file__).parent / "parametres" / FICHIER_BAREMES_TRANSFERTS)
+
+
+def _s15_beneficiaires(dossier, demo):
+    """Lignes s15 « bénéficié au cours des 12 derniers mois » (``s15q05`` = Oui) du périmètre, avec le code."""
+    s15 = table(dossier, "s15_me_civ2021",
+                ["grappe", "menage", "vague", "s15q01", "s15q05", "s15q07", "s15q08__0", "s15q08__1", "s15q08__2",
+                 "s15q08__3", "s15q09", "s15q10a", "s15q10b"])
+    categories = list(s15["s15q01"].cat.categories)
+    for code, debut in LIBELLES_S15.items():
+        if not str(categories[code - 1]).startswith(debut):
+            raise ValueError(f"s15q01 : la modalité {code} est « {categories[code - 1]} », attendu « {debut}… »")
+    s15["code"] = s15["s15q01"].cat.codes.astype("int64") + 1
+    s15 = s15[s15["s15q05"] == "Oui"]
+    menages = demo[["grappe", "menage", "vague"]].drop_duplicates()
+    return s15.merge(menages, on=["grappe", "menage", "vague"], how="inner")
+
+
+def transferts_publics(dossier, demo):
+    """``rev_i_transferts_publics`` : barème 2021 × bénéficiaires DÉCLARÉS dans s15 (pas de calage).
+
+    s15 ne porte aucun montant : seuls le bénéfice (``s15q05``), le niveau (``s15q07`` ménage/individu), les
+    bénéficiaires (``s15q08__0-3``), le nombre de réceptions (``s15q09``) et la durée (``s15q10a/b``). Règles
+    (barèmes et sources : :func:`baremes_transferts_publics`) :
+
+    - 07 transferts en cash (PFSP) : 36 000 FCFA × nombre de réceptions ``s15q09`` plafonné à 4 (paiement
+      trimestriel ; forfait de sortie ignoré ; réceptions manquantes comptées 1) ;
+    - 10 soutien COVID-19 : 75 000 FCFA par ménage, une fois ;
+    - 06 HIMO : 55 000 FCFA × durée en mois (``s15q10b`` = Mois ; en jours : /30), plafonnée à 6 ; barème 2021
+      non lu (lu fin 2020 et 2023, identique) ;
+    - 04 nourriture contre travail : 0 (inactif en 2021) ; 01-02 céréales : exclus (barème PAM prévu, application
+      2021 non établie) ; 05 : indécidable ; 03, 08, 09, 11 : en nature, hors ``inc_harm`` ; 12-14 : sans libellé.
+
+    Attribution : programme déclaré au niveau du ménage, ou individuel sans bénéficiaire renseigné → chef de
+    ménage ; individuel (07, 10) → montant du ménage partagé à parts égales entre les bénéficiaires listés ;
+    HIMO → montant plein à chaque participant listé. Sous-déclaration forte (bénéficiaires pondérés contre
+    effectifs administratifs : :func:`couverture_transferts_publics`) : AUCUN calage ici, choix à trancher.
+
+    Rend ``(montants alignés sur demo, lignes s15 imputées avec leur code et leur montant de ménage)``.
+    """
+    s15 = _s15_beneficiaires(dossier, demo)
+    baremes = baremes_transferts_publics().set_index("code_s15")
+    imputes = baremes.index[baremes["traitement"] == "impute"]
+    s15 = s15[s15["code"].isin(imputes)].copy()
+
+    unitaire = s15["code"].map(baremes["montant_unitaire"]).astype("float64")
+    plafond = s15["code"].map(baremes["plafond_unites"]).astype("float64")
+    receptions = s15["s15q09"].astype("float64").fillna(1.0)
+    duree_mois = np.where(s15["s15q10b"].astype("string") == "Jour", s15["s15q10a"].astype("float64") / 30.0,
+                          s15["s15q10a"].astype("float64"))
+    duree_mois = pd.Series(duree_mois, index=s15.index).fillna(1.0)
+    unites = np.select(
+        [s15["code"] == 7, s15["code"] == 10, s15["code"] == 6],
+        [receptions, pd.Series(1.0, index=s15.index), duree_mois],
+        default=np.nan,
+    )
+    s15["montant"] = unitaire * np.minimum(unites, plafond)
+
+    colonnes_ind = [f"s15q08__{i}" for i in range(4)]
+    cle = ["grappe", "menage", "vague"]
+    individus = demo[cle + ["numind"]].assign(_ok=1)
+    lignes = []
+    for idx, ligne in s15.iterrows():
+        listes = [int(ligne[c]) for c in colonnes_ind if pd.notna(ligne[c])]
+        if ligne["s15q07"] == "Individu" and listes:
+            part = ligne["montant"] if ligne["code"] == 6 else ligne["montant"] / len(listes)
+            lignes += [(ligne["grappe"], ligne["menage"], ligne["vague"], n, part) for n in listes]
+        else:
+            lignes.append((ligne["grappe"], ligne["menage"], ligne["vague"], None, ligne["montant"]))
+    attrib = pd.DataFrame(lignes, columns=cle + ["numind", "montant"])
+
+    chefs = demo.loc[demo["cov_i_lien_cm"] == 1, cle + ["numind"]]
+    au_chef = attrib["numind"].isna()
+    attrib.loc[au_chef, "numind"] = attrib[au_chef].drop(columns="numind").merge(
+        chefs, on=cle, how="left", validate="m:1")["numind"].to_numpy()
+    attrib = attrib.merge(individus, on=cle + ["numind"], how="left")
+    orphelins = attrib["_ok"].isna()
+    if orphelins.any():  # bénéficiaire listé absent du périmètre : rendu au chef, jamais perdu
+        LOG.info("transferts publics : %d bénéficiaires listés hors périmètre, montant rendu au chef",
+                 int(orphelins.sum()))
+        attrib.loc[orphelins, "numind"] = attrib[orphelins].drop(columns=["numind", "_ok"]).merge(
+            chefs, on=cle, how="left", validate="m:1")["numind"].to_numpy()
+    agg = attrib.groupby(cle + ["numind"])["montant"].sum().reset_index()
+    agg["numind"] = agg["numind"].astype(demo["numind"].dtype)
+    jointure = demo[cle + ["numind"]].merge(agg, on=cle + ["numind"], how="left", validate="1:1")
+    return jointure["montant"].fillna(0.0).to_numpy(), s15[cle + ["code", "montant"]]
+
+
+def couverture_transferts_publics(dossier, demo):
+    """Bénéficiaires déclarés (ménages pondérés) et montant imputé pondéré par programme s15, face aux effectifs
+    et dépenses administratifs 2021 de :func:`baremes_transferts_publics` (taux de couverture de l'enquête)."""
+    s15 = _s15_beneficiaires(dossier, demo)
+    poids = demo[["grappe", "menage", "vague", "pond_i"]].drop_duplicates(["grappe", "menage", "vague"])
+    s15 = s15.merge(poids, on=["grappe", "menage", "vague"], how="left", validate="m:1")
+    baremes = baremes_transferts_publics().set_index("code_s15")
+    out = s15.groupby("code").agg(lignes=("pond_i", "size"), menages_ponderes=("pond_i", "sum"))
+    out = baremes[["programme", "traitement", "effectif_admin_2021", "unite_effectif_admin",
+                   "depense_admin_2021"]].join(out, how="left")
+    montant, lignes = transferts_publics(dossier, demo)
+    lignes = lignes.merge(poids, on=["grappe", "menage", "vague"], how="left", validate="m:1")
+    out["montant_impute_pondere"] = (lignes["montant"] * lignes["pond_i"]).groupby(lignes["code"]).sum()
+    out["couverture_effectif"] = out["menages_ponderes"] / out["effectif_admin_2021"]
+    out["couverture_depense"] = out["montant_impute_pondere"] / out["depense_admin_2021"]
+    return out, float((montant * demo["pond_i"]).sum())
+
+
 def construire():
     """Construit le tableau individuel (premier lot : identifiants/démographie, consommation, salariés/pensions,
     transferts privés reçus)."""
@@ -708,7 +831,7 @@ def construire():
     out["rev_i_independants_taxe"] = rev_i_independants_taxe
     out["rev_i_independants_Ntaxe"] = rev_i_independants_Ntaxe
     out["rev_i_agricoles"] = rev_i_agricoles
-    out["rev_i_transferts_publics"] = np.nan
+    out["rev_i_transferts_publics"], _ = transferts_publics(dossier, demo)
     return out[COLONNES_INC]
 
 

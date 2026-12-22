@@ -191,6 +191,22 @@ def test_transferts_prives_recus(df):
     assert sans_transfert.sum() > 0 and (~sans_transfert).sum() > 0
 
 
+def test_transferts_publics(df):
+    """rev_i_transferts_publics (s15 × barèmes 2021) : seuls les programmes 06, 07, 10 imputés ; conservation
+    lignes s15 → individus (au flottant près) ; couverture de l'enquête sous les effectifs administratifs."""
+    demo = ehcvm_2021.demographie(DOSSIER)
+    montants, lignes = ehcvm_2021.transferts_publics(DOSSIER, demo)
+    assert lignes.groupby("code").size().to_dict() == {6: 2, 7: 62, 10: 160}
+    assert (lignes["montant"] > 0).all() and (montants >= 0).all()
+    assert abs(montants.sum() - lignes["montant"].sum()) < 1e-3
+    assert (df["rev_i_transferts_publics"].to_numpy() == montants).all()
+    couverture, total = ehcvm_2021.couverture_transferts_publics(DOSSIER, demo)
+    assert abs(total - (df["rev_i_transferts_publics"] * df["pond_i"]).sum()) < 1.0
+    assert abs(couverture["montant_impute_pondere"].sum() - total) < 1.0
+    assert (couverture.loc[[6, 7, 10], "couverture_effectif"] < 1).all()
+    assert 7.6e9 < total < 7.8e9
+
+
 pytestmark_oracle = pytest.mark.skipif(not Path(ORACLE).is_file(), reason="TaxeIneq_inc_harm_CIV.dta (oracle) absent")
 
 
