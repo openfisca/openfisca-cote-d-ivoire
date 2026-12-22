@@ -1,5 +1,16 @@
 # Changelog
 
+### 2.1.1
+
+* Amélioration de la documentation des paramètres.
+* Zones impactées :
+  - `parameters/prelevements_obligatoires/prelevements_sociaux/cmu_obligatoire.yaml`
+* Détails :
+  - Cotisation CMU (500 F par mois, part salarié et part employeur) datée du 22 février 2017 (adoption du
+    décret n° 2017-123 en Conseil des ministres) au lieu du 1er janvier 1950 conventionnel ; références
+    (communiqué du Conseil des ministres, fiche du service public sur le partage 50/50) et documentation
+    ajoutées. Sans effet sur les calculs : `sante_salarie` et `sante_employeur` commencent au 1er juillet 2019.
+
 ### 2.1.0
 
 * Évolution du système socio-fiscal (ajout de paramètres).
