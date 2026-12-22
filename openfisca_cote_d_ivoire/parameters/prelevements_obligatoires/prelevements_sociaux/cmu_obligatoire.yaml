@@ -1,4 +1,15 @@
-description: CMU obligatoire (par mois)
-unit: currency
+description: Cotisation CMU au régime général de base, part due par le salarié et part due par l'employeur (chacune, par mois)
+metadata:
+  unit: currency
+  reference:
+  - Communiqué du Conseil des ministres du 22 février 2017 (décret n° 2017-123 fixant le montant et les modalités de recouvrement des cotisations ; cotisation de 1 000 F CFA par personne et par mois) - https://blog.ivoire-juriste.com/2017/02/les-differents-projets-de-decrets-adoptes-en-conseil-des-ministres-cote-divoire.html
+  - Service public de Côte d'Ivoire, « Procédure relative aux prestations de la CMU - le paiement des cotisations » (salariés du privé - 50 % employeur, 50 % salarié) - https://www.servicepublic.gouv.ci/accueil/detaildemarcheparticulier/1/189/14
+  documentation: >
+    Montant de 500 F = moitié de la cotisation forfaitaire de 1 000 F par personne et par mois. Le partage 50/50
+    vient d'une fiche du portail du service public antérieure aux décrets de 2017 ; le décret n° 2017-123 n'a
+    pas été lu. Date du 22 février 2017 = adoption du décret en Conseil des ministres (date de signature et
+    d'entrée en vigueur non vérifiées). Les cotisations des ayants droit (conjoint, six enfants au plus de
+    moins de 21 ans) ne sont pas modélisées.
 values:
-  1950-01-01: 500
+  2017-02-22:
+    value: 500
