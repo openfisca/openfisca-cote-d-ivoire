@@ -36,7 +36,7 @@ jobs:
           path: ~/.cache/uv
           key: uv-${{ runner.os }}-${{ hashFiles('uv.lock') }}
       - name: Install dependencies
-        run: uv sync --extra dev --extra survey
+        run: uv sync --extra dev
       - name: Build package
         run: make build
       - name: Cache release
@@ -98,7 +98,7 @@ jobs:
           path: ~/.cache/uv
           key: uv-${{ runner.os }}-${{ hashFiles('uv.lock') }}
       - name: Install dependencies
-        run: uv sync --extra dev --extra survey
+        run: uv sync --extra dev
       - name: Minimal version
         if: matrix.openfisca-dependencies == 'minimal'
         run: uv pip install $(python ${GITHUB_WORKSPACE}/.github/get_minimal_version.py)

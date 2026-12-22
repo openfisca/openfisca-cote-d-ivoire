@@ -11,13 +11,13 @@ deps:
 
 install:
 	@# Install OpenFisca-Cote-d-Ivoire for development (editable).
-	uv sync --extra dev --extra survey
+	uv sync --extra dev
 
 build: clean deps
 	@# Build and install the package from wheel to test the distributed version.
 	uv build
 	uv pip uninstall openfisca-cote-d-ivoire 2>/dev/null || true
-	find dist -name "*.whl" -exec uv pip install {}[dev,survey] \;
+	find dist -name "*.whl" -exec uv pip install {}[dev] \;
 
 check-syntax-errors:
 	$(UV) python -m compileall -q .
