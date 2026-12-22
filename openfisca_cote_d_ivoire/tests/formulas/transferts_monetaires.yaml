@@ -40,3 +40,15 @@
       p1: {}
   output:
     transferts_monetaires_publics: 0
+
+- name: FSS COVID-19 borné à 2020-2021 (aucun versement documenté en 2022)
+  period: 2022
+  input:
+    household:
+      personnes_de_reference: [p1]
+      soutien_covid_beneficiaire: true
+    persons:
+      p1: {}
+  output:
+    soutien_covid_transfert: 0
+    transferts_monetaires_publics: 0
