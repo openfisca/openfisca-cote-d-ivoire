@@ -145,3 +145,85 @@ def test_plafonds_par_conso(df):
     assert ehcvm_2021.JOURNAL_PLAFONDS["independants_2018"]["planchees"] == 147
     assert 634e9 < (df["rev_i_autres_transferts"] * df["pond_i"]).sum() < 635e9
     assert 429e9 < (df["rev_i_independants_taxe"] * df["pond_i"]).sum() < 430e9
+
+
+def test_agricoles_decomposition_cultures_elevage_peche(df):
+    """rev_i_agricoles (2018) = cultures (s16c/s16b) + élevage (s17) + pêche (s18_1-4), même règle d'attribution
+    que 2021 (:func:`ehcvm_2021._marge_attribuee`), chaque composante plafonnée [−2, 10] × dtot (voir docstring de
+    :func:`ehcvm_2018.cultures`). Structure différente de 2021 pour cultures (un seul module s16c au lieu de
+    s16b/s16d) et pêche (saisons haute/basse fusionnées dans s18_3/s18_4, pas de s18_5, propriétaire proxy
+    ``s18q02__0`` faute de question dédiée). Montants 2018 nettement plus bas que 2021 (959,5 / 10,6 / 23,9 Md
+    contre 1 310,3 / 32,3 / 10,0 Md), non recoupés avec un agrégat externe (limite reportée, comme 2021)."""
+    from openfisca_cote_d_ivoire.data import ehcvm_2021
+
+    demo = ehcvm_2018.demographie(DOSSIER)
+    w = df["pond_i"].to_numpy()
+    m_cultures, n_avec_cultures, n_sans_cultures = ehcvm_2018.cultures(DOSSIER, demo)
+    m_elevage, n_avec_elevage, _ = ehcvm_2018.elevage(DOSSIER, demo)
+    m_peche, n_avec_peche, _ = ehcvm_2018.peche(DOSSIER, demo)
+    total_cultures = (m_cultures * w).sum()
+    total_elevage = (m_elevage * w).sum()
+    total_peche = (m_peche * w).sum()
+    assert total_cultures == pytest.approx(959.5e9, rel=0.02)
+    assert total_elevage == pytest.approx(10.6e9, rel=0.05)
+    assert total_peche == pytest.approx(23.9e9, rel=0.05)
+    assert n_avec_cultures == 5252
+    assert n_sans_cultures == 857
+    assert n_avec_elevage > 0
+    assert n_avec_peche > 0
+
+    m_total, _, _ = ehcvm_2018.agricoles(DOSSIER, demo)
+    assert m_total == pytest.approx(m_cultures + m_elevage + m_peche)
+    assert (m_total * w).sum() == pytest.approx(total_cultures + total_elevage + total_peche)
+    assert (df["rev_i_agricoles"] == 0).sum() > 0
+
+    assert ehcvm_2021.JOURNAL_PLAFONDS["cultures_2018"]["plafonnees"] + \
+        ehcvm_2021.JOURNAL_PLAFONDS["cultures_2018"]["planchees"] > 0
+
+
+@pytest.fixture(scope="module")
+def prdt():
+    return ehcvm_2018.construire_produits()
+
+
+def test_produits_schema_et_cles(prdt, df):
+    """TaxeIneq_prdt_CIV 2018 : mêmes 4 colonnes et mêmes gardes que 2021 (voir
+    :func:`ehcvm_2021.produits`/:func:`ehcvm_2018.produits`)."""
+    assert list(prdt.columns) == ["hh_id", "prod_id", "depense", "bien_durable"]
+    assert not prdt.duplicated(["hh_id", "prod_id"]).any()
+    assert prdt.notna().all().all()
+    assert (prdt["depense"] != 0).all()
+    assert prdt["prod_id"].between(1, 501).all()
+    assert set(prdt["hh_id"]) <= set(df["hh_id"])
+    assert prdt["hh_id"].nunique() == 12992
+    assert (prdt["bien_durable"] == prdt["prod_id"].between(75, 119)).all()
+
+
+@pytest.mark.parametrize("achats_durables", ["s12", "conso"])
+def test_produits_aucun_retrait_silencieux(achats_durables):
+    """Montant gardé + montants retraits (par motif) = montant des deux sources (``ehcvm_conso:depan`` et
+    ``s12:s12q08``, toutes lignes) ; aucun motif inconnu. Couverture 2018 BEAUCOUP plus faible que 2021 (motif
+    ``sans_equivalent`` majoritaire sur ``ehcvm_conso``, voir :func:`ehcvm_2018.correspondance_2018`)."""
+    demo = ehcvm_2018.demographie(DOSSIER)
+    prdt_, retraits = ehcvm_2018._produits_et_retraits_2018(DOSSIER, demo, achats_durables)
+    source = (ehcvm_2018.table(DOSSIER, "ehcvm_conso_civ2018", ["depan"])["depan"].sum()
+              + ehcvm_2018.table(DOSSIER, "s12_me_civ2018", ["s12q08"])["s12q08"].fillna(0).sum())
+    assert prdt_["depense"].sum() + retraits["montant"].sum() == pytest.approx(source, rel=1e-9)
+    assert set(retraits["motif"]) <= {"sans_equivalent", "durables_autre_source", "hors_perimetre",
+                                      "s12_non_possede", "s12_possede_un_an_ou_plus", "s12_age_manquant",
+                                      "s12_valeur_manquante", "depense_nulle"}
+
+
+def test_produits_couverture_correspondance(prdt):
+    """Couverture réelle de la correspondance 2018 (limite documentée, voir :func:`ehcvm_2018.correspondance_2018`) :
+    moins de la moitié de la valeur pondérée de consommation est rattachée à un ``prod_id`` ENV 2015, le reste
+    est en ``sans_equivalent`` faute de mapping sémantique (pas une vraie absence d'équivalent)."""
+    demo = ehcvm_2018.demographie(DOSSIER)
+    menages = demo[["hh_id", "pond_i"]].drop_duplicates("hh_id")
+    j = prdt.merge(menages, on="hh_id", how="left")
+    total_pondere = (j["depense"] * j["pond_i"]).sum()
+    assert total_pondere == pytest.approx(5708e9, rel=0.02)
+    corr = ehcvm_2018.correspondance_2018()
+    conso_corr = corr[corr["source"] == "ehcvm_conso"]
+    part_sans_equivalent = (conso_corr["methode"] == "sans_equivalent").mean()
+    assert part_sans_equivalent > 0.4  # limite constatée, pas un objectif

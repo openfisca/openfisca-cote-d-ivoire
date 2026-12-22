@@ -80,15 +80,17 @@ dernier mois (``s10q46``-``s10q54``), la patente (``s10q55``), les autres impôt
 ``-2 × dtot`` du ménage propriétaire que 2021 (:func:`ehcvm_2021.independants`, voir sa docstring pour la
 justification), appliquée ici sans modification de la règle elle-même.
 
-Agricoles (cultures, section 16) : la structure diffère de 2021 (qui avait ``s16b``/``s16d``) : 2018 a ``s16a``
-(roster des cultures, 14 417 lignes), ``s16b`` (intrants/charges, 11 259 lignes) et ``s16c`` (récolte/vente, 22 223
-lignes). **Non ouvert dans ce lot** (budget de temps) : ``rev_i_agricoles`` reste à NaN, comme l'élevage (``s17``,
-structure très proche de 2021 mais non vérifiée ligne à ligne) et la pêche (``s18_1``-``s18_4``, structure différente
-de 2021 — ``s18_2`` = licences, ``s18_3``/``s18_4`` = charges/ventes à vérifier). RAPPORTÉ à un lot ultérieur.
+Agricoles (A3 lot 2, 22/12/2026) : ``rev_i_agricoles`` = cultures (``s16c`` récolte/vente 22 223 lignes +
+``s16b`` intrants/charges 11 259 lignes, PAS de ``s16d`` comme 2021 : voir :func:`cultures`) + élevage (``s17``,
+MEMES numéros de question que 2021, voir :func:`elevage`) + pêche (``s18_1``-``s18_4``, structure différente de
+2021 — pas de ``s18_5``, propriétaire proxy faute de question dédiée, voir :func:`peche`). Même plafond [−2, 10]
+× dtot que les indépendants et les transferts (:func:`ehcvm_2021.borner_par_conso`), appliqué ICI au montant déjà
+attribué par individu plutôt qu'à la marge du ménage (:func:`ehcvm_2021._marge_attribuee` est PARTAGÉE avec 2021
+et ne doit pas changer son résultat). Totaux pondérés 2018 : cultures 959,5 Md, élevage 10,6 Md, pêche 23,9 Md
+(2021 : 1 310,3 / 32,3 / 10,0 Md) — pas d'agrégat externe de revenu agricole trouvé pour recoupement, comme 2021.
 
 Colonnes volontairement à NaN (comme 2021, périmètre non traité dans ce lot) : ``rev_i_transferts_publics``
 (programmes sociaux, section 15, pas de montant direct, barème externe requis — section non ouverte dans ce lot),
-``rev_i_agricoles`` (voir plus haut, REPORTÉ entièrement contrairement à 2021 où les cultures étaient faites),
 ``cov_i_categorie_CGU``, ``cov_i_secteur_calage``, ``cov_i_secteur_activite`` (mêmes raisons que 2021).
 
 Nomenclatures catégorielles (``cov_m_region``, ``cov_i_sexe``...) : codes par rang d'apparition dans la collection
@@ -97,20 +99,30 @@ casse mixte dans la collection 2018 (ex. ``"AUTONOME D'ABIDJAN"`` vs ``"poro"``,
 source, pas corrigé ici, n'affecte que le code numérique attribué, pas la validité du rattachement).
 """
 
+import logging
+
 import numpy as np
 import pandas as pd
 
 from .ehcvm_2021 import (
     CollectionAbsente,
     COLONNES_INC,
+    DURABLES,
     FREQUENCE_PAR_AN,
+    SOURCES_ACHATS_DURABLES,
     UNITES_PAR_AN,  # noqa: F401 (réexporté pour compatibilité éventuelle)
     _annualiser,
     _code_categorie,
+    _compter,
+    _marge_attribuee,
     _repertoire_collection,
     borner_par_conso,
     table,
 )
+
+LOG = logging.getLogger(__name__)
+
+FICHIER_CORRESPONDANCE_2018 = "correspondance_ehcvm2018_env2015.csv"
 
 NOM_ENQUETE = "ehcvm_cote_d_ivoire_2018"
 VARIABLE_ENVIRONNEMENT = "OPENFISCA_COTE_D_IVOIRE_EHCVM_2018"
@@ -343,12 +355,157 @@ def independants(dossier, demo):
     return rev_i_independants_taxe, rev_i_independants_Ntaxe, len(b), non_apparies
 
 
+def _dtot_par_individu(dossier, demo):
+    """``dtot`` du ménage aligné sur l'ordre des lignes de ``demo`` (un dtot répété par membre)."""
+    wel = table(dossier, "ehcvm_welfare_civ2018", ["hhid", "dtot"])
+    return demo[["hhid"]].merge(wel, on="hhid", how="left", validate="m:1")["dtot"].astype("float64").to_numpy()
+
+
+def cultures(dossier, demo):
+    """``rev_i_agricoles`` (volet cultures, 2018) : ventes moins charges, voir :func:`ehcvm_2021._marge_attribuee`.
+
+    Plafond [−2, 10] × dtot (22/12/2026, même règle que les indépendants, voir :func:`ehcvm_2021.borner_par_conso`) :
+    appliqué ICI au montant déjà ATTRIBUÉ par individu (pas à la marge du ménage avant répartition, car
+    :func:`ehcvm_2021._marge_attribuee` est PARTAGÉE avec 2021 et ne doit pas changer son résultat — consigne du
+    22/12/2026 : les chiffres 2021 ne bougent pas). Interprétation : « ligne » = la part individuelle reçue, pas la
+    ligne brute du module source. Pas de s16d comme en 2021 : ventes et stock sont regroupes dans un seul module
+    s16c (22223 lignes), vente realisee s16cq17 (montant tire de la vente, deja monetaire), proprietaire s16cq18
+    (meme libelle que s16dq07 en 2021, renseigne sur 9379/9379 lignes a vente positive). Charges : s16b (11259
+    lignes, meme table et memes numeros de question qu'en 2021), s16bq09c, agregee au menage."""
+    ids = ["grappe", "menage", "vague"]
+    c = table(dossier, "s16c_me_civ2018", ids + ["s16cq17", "s16cq18"])
+    b = table(dossier, "s16b_me_civ2018", ids + ["s16bq09c"])
+    vente = c["s16cq17"].astype("float64").fillna(0.0)
+    vente.index = pd.MultiIndex.from_frame(c[ids])
+    numind = c["s16cq18"].to_numpy()
+    charges_menage = (
+        b["s16bq09c"].astype("float64").fillna(0.0).groupby([b["grappe"], b["menage"], b["vague"]]).sum()
+    )
+    montants, n_avec_vente, n_sans_vente = _marge_attribuee(ids, [(vente, numind)], charges_menage, demo)
+    montants = borner_par_conso(montants, _dtot_par_individu(dossier, demo), "cultures_2018")
+    return montants, n_avec_vente, n_sans_vente
+
+
+def elevage(dossier, demo):
+    """``rev_i_agricoles`` (volet élevage, 2018) : même table ``s17`` et MEMES numéros de question que
+    :func:`ehcvm_2021.elevage` (libellés DDI vérifiés identiques mot pour mot : ``s17q13``/``14``/``15__0``
+    vente d'animaux sur pied, ``s17q21``/``22__0`` viande après abattage, ``s17q26``/``27__0`` peaux,
+    ``s17q35``/``30``/``36__0`` lait, ``s17q46``/``43``/``47__0`` œufs ; charges ``s17q09`` achat d'animaux,
+    ``s17q24a`` charges espèces viande (``s17q24b``, en nature, EXCLUE comme 2021), aliments ``s17q51``×``s17q50``,
+    eau ``s17q55``×``s17q54``, vaccination ``s17q57``, déparasitage ``s17q59``, soins ``s17q61``). Même règle
+    d'attribution (:func:`ehcvm_2021._marge_attribuee`), seul le nom de la table source change (``s17_me_civ2018``).
+    """
+    ids = ["grappe", "menage", "vague"]
+    cols = ["s17q13", "s17q14", "s17q15__0", "s17q21", "s17q22__0", "s17q24a", "s17q26", "s17q27__0",
+            "s17q30", "s17q35", "s17q36__0", "s17q43", "s17q46", "s17q47__0", "s17q09",
+            "s17q50", "s17q51", "s17q54", "s17q55", "s17q57", "s17q59", "s17q61"]
+    s17 = table(dossier, "s17_me_civ2018", ids + cols)
+    idx = pd.MultiIndex.from_frame(s17[ids])
+
+    def z(colonne):
+        return s17[colonne].astype("float64").fillna(0.0)
+
+    ventes_items = []
+    for vente, owner in [
+        (z("s17q13") - z("s17q14"), s17["s17q15__0"]),
+        (z("s17q21"), s17["s17q22__0"]),
+        (z("s17q26"), s17["s17q27__0"]),
+        (z("s17q35") * z("s17q30") * 30.0, s17["s17q36__0"]),
+        (z("s17q46") * z("s17q43"), s17["s17q47__0"]),
+    ]:
+        vente = vente.copy()
+        vente.index = idx
+        ventes_items.append((vente, owner.to_numpy()))
+
+    charges_menage = (
+        (z("s17q09") + z("s17q24a") + z("s17q51") * z("s17q50") + z("s17q55") * z("s17q54")
+         + z("s17q57") + z("s17q59") + z("s17q61"))
+        .groupby([s17["grappe"], s17["menage"], s17["vague"]]).sum()
+    )
+    montants, n_avec_vente, n_sans_vente = _marge_attribuee(ids, ventes_items, charges_menage, demo)
+    montants = borner_par_conso(montants, _dtot_par_individu(dossier, demo), "elevage_2018")
+    return montants, n_avec_vente, n_sans_vente
+
+
+def peche(dossier, demo):
+    """``rev_i_agricoles`` (volet pêche, 2018) : structure DIFFÉRENTE de 2021 (pas de ``s18_5``, charges et
+    ventes regroupées par saison), libellés DDI vérifiés :
+
+    - ``s18_1`` (roster, 12 992 lignes ménage, 241 avec une activité de pêche renseignée) : ``s18q09``/``s18q10``
+      (« 12 derniers mois, ouvriers engagés » / « combien avez-vous payé ces ouvriers ? », déjà annuel) et
+      ``s18q11`` (« combien avez-vous dépensé en glace ? », 12 derniers mois, déjà annuel) : charges monétaires
+      SANS équivalent carburant/entretien (questions absentes du questionnaire 2018, contrairement à 2021).
+      Flags mensuels ``s18q06_1__1``-``12`` (saison haute) / ``s18q06_2__1``-``12`` (saison basse) : comptage des
+      mois par ménage, utilisé pour annualiser les ventes moyennes mensuelles ci-dessous. ``s18q02__0`` (« Qui
+      sont les pêcheurs principaux du ménage ? », premier nom cité) sert de PROPRIÉTAIRE proxy pour toutes les
+      ventes du ménage : AUCUNE question « qui contrôle le revenu » par vente n'existe dans ce module
+      (contrairement à s16c/s17), donc attribution au premier pêcheur cité (limite documentée, non vérifiable
+      autrement).
+    - ``s18_2`` (licences, 31 lignes) : ``s18q08`` (« pour chaque licence, combien coûtent ces permis ? »), lu tel
+      quel comme 2021 (même numéro de question), agrégé au ménage.
+    - ``s18_3`` (saison haute, 383 lignes, une par espèce) : ``s18q17`` (« en moyenne, combien avez-vous reçu de
+      la vente de [ESPÈCES] dans un mois ? ») × nombre de mois de saison haute du ménage (somme des flags
+      ``s18q06_1``).
+    - ``s18_4`` (saison basse, 250 lignes) : ``s18q23`` (même libellé, saison basse) × nombre de mois de saison
+      basse (somme des flags ``s18q06_2``).
+
+    Secteur marginal, comme 2021 (pêche 10,0 Md en 2021 pour 88 vendeurs).
+    """
+    ids = ["grappe", "menage", "vague"]
+    mois_hautes = [f"s18q06_1__{i}" for i in range(1, 13)]
+    mois_basses = [f"s18q06_2__{i}" for i in range(1, 13)]
+    s18_1 = table(dossier, "s18_1_me_civ2018", ids + ["s18q09", "s18q10", "s18q11", "s18q02__0"] + mois_hautes + mois_basses)
+    s18_2 = table(dossier, "s18_2_me_civ2018", ids + ["s18q08"])
+    s18_3 = table(dossier, "s18_3_me_civ2018", ids + ["s18q17"])
+    s18_4 = table(dossier, "s18_4_me_civ2018", ids + ["s18q23"])
+
+    def z(t, colonne):
+        return t[colonne].astype("float64").fillna(0.0)
+
+    nb_mois_haute = s18_1[mois_hautes].apply(lambda col: (col == "Oui").astype("float64")).sum(axis=1)
+    nb_mois_basse = s18_1[mois_basses].apply(lambda col: (col == "Oui").astype("float64")).sum(axis=1)
+    charges1 = z(s18_1, "s18q10") + z(s18_1, "s18q11")
+    charges1.index = pd.MultiIndex.from_frame(s18_1[ids])
+    licences = z(s18_2, "s18q08").groupby([s18_2["grappe"], s18_2["menage"], s18_2["vague"]]).sum()
+    charges_menage = charges1.groupby(level=[0, 1, 2]).sum().add(licences, fill_value=0.0)
+
+    nb_mois_haute_idx = nb_mois_haute.copy()
+    nb_mois_haute_idx.index = pd.MultiIndex.from_frame(s18_1[ids])
+    nb_mois_basse_idx = nb_mois_basse.copy()
+    nb_mois_basse_idx.index = pd.MultiIndex.from_frame(s18_1[ids])
+
+    idx3 = pd.MultiIndex.from_frame(s18_3[ids])
+    vente_haute = z(s18_3, "s18q17") * nb_mois_haute_idx.reindex(idx3).fillna(0.0).to_numpy()
+    vente_haute.index = idx3
+    owner_haute = s18_1.set_index(pd.MultiIndex.from_frame(s18_1[ids]))["s18q02__0"].reindex(idx3).to_numpy()
+
+    idx4 = pd.MultiIndex.from_frame(s18_4[ids])
+    vente_basse = z(s18_4, "s18q23") * nb_mois_basse_idx.reindex(idx4).fillna(0.0).to_numpy()
+    vente_basse.index = idx4
+    owner_basse = s18_1.set_index(pd.MultiIndex.from_frame(s18_1[ids]))["s18q02__0"].reindex(idx4).to_numpy()
+
+    ventes_items = [(vente_haute, owner_haute), (vente_basse, owner_basse)]
+    montants, n_avec_vente, n_sans_vente = _marge_attribuee(ids, ventes_items, charges_menage, demo)
+    montants = borner_par_conso(montants, _dtot_par_individu(dossier, demo), "peche_2018")
+    return montants, n_avec_vente, n_sans_vente
+
+
+def agricoles(dossier, demo):
+    """``rev_i_agricoles`` : somme cultures (``s16a/b/c``, voir :func:`cultures`) + élevage (``s17``, voir
+    :func:`elevage`) + pêche (``s18``, voir :func:`peche`), même structure de retour que
+    :func:`ehcvm_2021.agricoles`."""
+    m_cultures, n_avec, n_sans = cultures(dossier, demo)
+    m_elevage, _, _ = elevage(dossier, demo)
+    m_peche, _, _ = peche(dossier, demo)
+    return m_cultures + m_elevage + m_peche, n_avec, n_sans
+
+
 def construire():
     """Construit le tableau individuel (lot 1 : identifiants/démographie, consommation, salariés/pensions,
-    transferts privés reçus, chômage/inactif, propriétaire/loyers imputés, autoconsommation, indépendants).
+    transferts privés reçus, chômage/inactif, propriétaire/loyers imputés, autoconsommation, indépendants,
+    agricoles).
 
-    Agricoles (cultures/élevage/pêche) et transferts publics : reportés (voir docstring du module), colonnes à
-    NaN.
+    Transferts publics : reportés (voir docstring du module), colonne à NaN.
     """
     dossier = verifier()
     demo = demographie(dossier)
@@ -381,6 +538,7 @@ def construire():
     cov_m_proprietaire, rev_i_loyers_imputes = logement(dossier, demo)
     rev_i_autoconsommation = autoconsommation(dossier, demo)
     rev_i_independants_taxe, rev_i_independants_Ntaxe, _, _ = independants(dossier, demo)
+    rev_i_agricoles, _, _ = agricoles(dossier, demo)
 
     out = demo.drop(
         columns=["hhid", "grappe", "menage", "vague", "numind", "_salaire_total", "_salaire_formel", "_a_un_salaire"]
@@ -400,6 +558,134 @@ def construire():
     out["rev_i_autoconsommation"] = rev_i_autoconsommation
     out["rev_i_independants_taxe"] = rev_i_independants_taxe
     out["rev_i_independants_Ntaxe"] = rev_i_independants_Ntaxe
-    out["rev_i_agricoles"] = np.nan  # reporté (voir docstring du module)
+    out["rev_i_agricoles"] = rev_i_agricoles
     out["rev_i_transferts_publics"] = np.nan
     return out[COLONNES_INC]
+
+
+def correspondance_2018():
+    """Table ``(source, codpr, modep) -> prod_id`` ENV 2015 pour 2018 (``correspondance_ehcvm2018_env2015.csv``,
+    597 lignes, construite le 22/12/2026, voir A3 lot 2) :
+
+    - ``s12`` (45 articles durables) : libellés IDENTIQUES à 2021 (vérifié, les 45 articles du questionnaire 2018
+      sont un sous-ensemble exact des 45 de 2021) — reprise directe des ``prod_id`` de
+      ``correspondance_ehcvm2021_env2015.csv``, méthode ``identique_2021``.
+    - ``ehcvm_conso`` (552 couples codpr×modep 2018) : 238 couples (43 %, 5 547 Md FCFA pondérés sur 13 391, soit
+      41 %) ont un libellé IDENTIQUE à 2021 après normalisation (accents/casse/espaces, PAS de rapprochement
+      sémantique) : repris directement (``identique_2021``). Les 314 couples restants (7 843 Md, 59 % de la
+      valeur) sont marqués ``sans_equivalent`` : **CE N'EST PAS UNE ABSENCE RÉELLE D'ÉQUIVALENT ENV2015**, c'est
+      un rapprochement SÉMANTIQUE NON FAIT, faute de temps — la nomenclature ``codpr`` 2018 est structurellement
+      différente de 2021 pour l'alimentaire : 2018 utilise des catégories génériques (``Riz importé 1``,
+      ``Poisson frais type 2``) là où 2021 nomme les variétés/espèces (``Riz importé brisure``, ``Poisson frais
+      Appolo``) : AUCUN essai de rapprochement automatique (bag-of-words) n'a été retenu malgré des scores élevés
+      pour certains couples, car un échantillonnage manuel a montré des faux positifs sérieux (ex. ``Sucre`` ->
+      ``Lait concentré sucré``, ``Pate dentifrice`` -> ``Pate d'arachide``, ``Frais scolarite secondaire1`` ->
+      ``Poisson frais Appolo`` par homonymie française ``frais``) : retenir ces appariements aurait été une
+      analogie de nom, interdite par la consigne du projet. **REPORTÉ (gros chantier, du même ordre que la
+      correspondance 2021 initiale) : mapping COICOP produit par produit des ~190 postes alimentaires et de
+      consommation courante 2018 restants**, prioritairement les plus lourds (repas hors ménage ~1 992 Md, riz
+      importé/local ~440 Md, poisson frais/fumé ~440 Md, carburant moto ~223 Md, médicaments ~205 Md, transport
+      urbain taxi ~190 Md, bois de chauffe ~178 Md).
+    """
+    from importlib.resources import files
+
+    c = pd.read_csv(files("openfisca_cote_d_ivoire.data.parametres") / FICHIER_CORRESPONDANCE_2018,
+                    dtype={"codpr": "string", "modep": "string"}, keep_default_na=False, na_values={"prod_id": [""]})
+    c["modep"] = c["modep"].replace("", pd.NA)
+    return c
+
+
+def _produits_et_retraits_2018(dossier, demo, achats_durables):
+    """Comme :func:`ehcvm_2021._produits_et_retraits`, tables et correspondance 2018 (voir
+    :func:`correspondance_2018` pour la couverture et ses limites)."""
+    if achats_durables not in SOURCES_ACHATS_DURABLES:
+        raise ValueError(f"achats_durables doit valoir {SOURCES_ACHATS_DURABLES}, pas {achats_durables!r}")
+    corr = correspondance_2018()
+    menages = demo[["hhid", "hh_id"]].drop_duplicates("hhid")
+    retraits = []
+
+    conso = table(dossier, "ehcvm_conso_civ2018", ["hhid", "codpr", "modep", "depan", "hhweight"])
+    conso = conso.assign(codpr=conso["codpr"].astype("string"), modep=conso["modep"].astype("string"))
+    dedans = conso["hhid"].isin(menages["hhid"])
+    retraits.append(_compter(conso[~dedans], "hors_perimetre", "depan", "ehcvm_conso"))
+    conso = conso[dedans].merge(corr.loc[corr["source"] == "ehcvm_conso", ["codpr", "modep", "prod_id"]],
+                                on=["codpr", "modep"], how="left", validate="m:1", indicator=True)
+    if (conso["_merge"] != "both").any():
+        raise ValueError("couples (codpr, modep) absents de la correspondance 2018 : "
+                         f"{conso.loc[conso['_merge'] != 'both', ['codpr', 'modep']].drop_duplicates().head()}")
+    sans = conso["prod_id"].isna()
+    retraits.append(_compter(conso[sans], "sans_equivalent", "depan", "ehcvm_conso"))
+    conso = conso[~sans]
+    durable = conso["prod_id"].between(*DURABLES)
+    if achats_durables == "s12":
+        retraits.append(_compter(conso[durable], "durables_autre_source", "depan", "ehcvm_conso"))
+        conso = conso[~durable]
+    lignes = [conso[["hhid", "prod_id", "depan", "hhweight"]].rename(columns={"depan": "depense"})]
+
+    s12 = table(dossier, "s12_me_civ2018", ["grappe", "menage", "vague", "s12q01", "s12q02", "s12q07", "s12q08"])
+    s12 = s12.assign(codpr=s12["s12q01"].astype("string"))
+    wel = table(dossier, "ehcvm_welfare_civ2018", ["hhid", "grappe", "menage", "vague", "hhweight"])
+    s12 = s12.merge(wel, on=["grappe", "menage", "vague"], how="left", validate="m:1")
+    hors = s12["hhid"].isna() | ~s12["hhid"].isin(menages["hhid"])
+    retraits.append(_compter(s12[hors].assign(hhweight=s12.loc[hors, "hhweight"].fillna(0.0)), "hors_perimetre",
+                             "s12q08", "s12"))
+    s12 = s12[~hors]
+    # Casse différente de 2021 (vérifié : s12q02 2018 = "Oui"/"Non", 2021 = "oui"/"non" en minuscules).
+    possede = s12["s12q02"].astype("string") == "Oui"
+    retraits.append(_compter(s12[~possede], "s12_non_possede", "s12q08", "s12"))
+    s12 = s12[possede]
+    for motif, masque in [("s12_age_manquant", s12["s12q07"].isna()),
+                          ("s12_possede_un_an_ou_plus", s12["s12q07"] >= 1),
+                          ("s12_valeur_manquante", (s12["s12q07"] == 0) & s12["s12q08"].isna())]:
+        retraits.append(_compter(s12[masque], motif, "s12q08", "s12"))
+    s12 = s12[(s12["s12q07"] == 0) & s12["s12q08"].notna()]
+    s12 = s12.merge(corr.loc[corr["source"] == "s12", ["codpr", "prod_id"]], on="codpr", how="left", validate="m:1")
+    sans = s12["prod_id"].isna()
+    retraits.append(_compter(s12[sans], "sans_equivalent", "s12q08", "s12"))
+    s12 = s12[~sans]
+    if achats_durables == "s12":
+        lignes.append(s12[["hhid", "prod_id", "s12q08", "hhweight"]].rename(columns={"s12q08": "depense"}))
+    else:
+        retraits.append(_compter(s12, "durables_autre_source", "s12q08", "s12"))
+
+    p = pd.concat(lignes, ignore_index=True)
+    p = p.groupby(["hhid", "prod_id"], as_index=False).agg(depense=("depense", "sum"), hhweight=("hhweight", "first"))
+    nulle = p["depense"] == 0
+    if nulle.any():
+        retraits.append(pd.DataFrame({"source": ["agrege"], "codpr": pd.array([pd.NA], dtype="string"),
+                                      "modep": pd.array([pd.NA], dtype="string"),
+                                      "motif": ["depense_nulle"], "lignes": [int(nulle.sum())], "montant": [0.0],
+                                      "montant_pondere": [0.0]}))
+    p = p[~nulle].merge(menages, on="hhid", how="inner", validate="m:1")
+    p["prod_id"] = p["prod_id"].astype("int64")
+    p["bien_durable"] = p["prod_id"].between(*DURABLES).astype(float)
+    prdt = p.sort_values(["hh_id", "prod_id"])[["hh_id", "prod_id", "depense", "bien_durable"]].reset_index(drop=True)
+    colonnes = ["source", "codpr", "modep", "motif", "lignes", "montant", "montant_pondere"]
+    retraits = pd.concat([r[colonnes] for r in retraits if r is not None], ignore_index=True)
+    return prdt, retraits
+
+
+def produits(dossier, demo, achats_durables="s12"):
+    """``TaxeIneq_prdt_CIV`` 2018 : une ligne par ménage × ``prod_id`` ENV 2015, même schéma que
+    :func:`ehcvm_2021.produits` (voir :func:`correspondance_2018` pour la couverture 2018, nettement plus
+    faible que 2021 : 41 % de la valeur de consommation rattachée contre 2021 où la correspondance a été faite
+    produit par produit)."""
+    prdt, retraits = _produits_et_retraits_2018(dossier, demo, achats_durables)
+    LOG.info("TaxeIneq_prdt_CIV (EHCVM 2018, achats_durables=%s) : %d lignes gardées ; retraits : %s",
+             achats_durables, len(prdt),
+             ", ".join(f"{r.motif} {r.lignes} lignes / {r.montant:,.0f} FCFA"
+                       for r in retraits.groupby("motif", as_index=False)[["lignes", "montant"]].sum().itertuples()))
+    return prdt
+
+
+def retraits_produits(dossier, demo, achats_durables="s12"):
+    """Lignes sources écartées du fichier produits 2018, mêmes motifs que :func:`ehcvm_2021.retraits_produits`
+    (voir aussi :func:`correspondance_2018` : la très grande majorité du motif ``sans_equivalent`` ici vient du
+    mapping COICOP non fait, pas d'une vraie absence d'équivalent)."""
+    return _produits_et_retraits_2018(dossier, demo, achats_durables)[1]
+
+
+def construire_produits(achats_durables="s12"):
+    """Fichier produits seul (``TaxeIneq_prdt_CIV``) 2018 depuis la collection."""
+    dossier = verifier()
+    return produits(dossier, demographie(dossier), achats_durables)
