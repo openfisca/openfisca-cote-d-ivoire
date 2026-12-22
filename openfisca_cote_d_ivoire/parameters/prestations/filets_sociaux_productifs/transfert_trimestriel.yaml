@@ -1,0 +1,17 @@
+description: Programme des filets sociaux productifs (PFSP), transfert monétaire trimestriel par ménage bénéficiaire
+metadata:
+  unit: currency
+  reference:
+  - Banque mondiale, Implementation Completion and Results Report, Côte d'Ivoire Productive Social Safety Net Project (P143332), 25 juin 2024, § 15 (i), p. 9 ; § 23, p. 10 ; tableau 2 - https://documents.worldbank.org/curated/en/099070324080526823/pdf/BOSIB-b370c194-1f21-4147-ac7d-07dcbd2e5ace.pdf
+  - Gouvernement de Côte d'Ivoire, Bilan 2011-2020, fiche Solidarité, p. 4 - https://bilan2011-2020.gouv.ci/fichier/theme/1602507980Fiche-SOLIDARITE.pdf
+  - DGBF, Rapports annuels de performance 2021, ministère de la Solidarité, programme 3, p. 1508-1515 (quatre versements trimestriels de 36 000 F en 2021) - https://www.dgbf.ci/wp-content/uploads/2024/04/Rapport-Annuel-de-Performance-2021.pdf
+  documentation: >
+    36 000 F par trimestre et par ménage, pendant trois ans à compter de l'enrôlement (cohortes enrôlées à partir
+    de décembre 2016). Barème fixé par les documents du projet (financement Banque mondiale et État), pas par un
+    texte réglementaire : le décret n° 2018-102 définit le transfert sans en fixer le montant. Montant inchangé
+    dans la phase d'extension annoncée fin 2026 (presse). Date du 1er décembre 2016 = enrôlement de la première
+    cohorte (mois seulement, jour conventionnel).
+    Aucune variable du modèle n'utilise encore ce paramètre.
+values:
+  2016-12-01:
+    value: 36000

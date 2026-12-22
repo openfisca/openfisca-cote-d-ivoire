@@ -1,0 +1,15 @@
+description: Travaux à haute intensité de main-d'œuvre (THIMO), rémunération par jour de travail
+metadata:
+  unit: currency
+  reference:
+  - Banque mondiale, Implementation Completion and Results Report, Emergency Youth Employment and Skills Development Project (PEJEDEC, P122546), 29 juin 2021, p. 18, note 20 (« The jobs were paid FCFA 2,500 […] per workday ») - http://documents.worldbank.org/curated/en/695651626689625495/pdf/Cote-dIvoire-Emergency-Youth-Employment-and-Skills-Development-Project.pdf
+  - UCP-PEJEDEC, Résultats à court terme — THIMO, note de politique, p. 1 et 3 (« environ 55 000 FCFA par mois ») - http://www.pejedec.org/content/download/policy_note_thimo_pejedec_pdf.pdf
+  documentation: >
+    Emploi temporaire de six mois, six heures par jour, cinq jours par semaine, à 2 500 F par jour de travail
+    (barème du manuel d'exécution du PEJEDEC, 2012 à fin 2020, pas d'un texte réglementaire). Barème annoncé
+    identique en 2023 pour le THIMO de l'Agence Emploi Jeunes (55 000 F par mois dont 20 000 F épargnés) ; aucune
+    pièce datée de 2021 ne le confirme. Date du 1er janvier 2012 = début du projet (conventionnelle).
+    Aucune variable du modèle n'utilise encore ce paramètre.
+values:
+  2012-01-01:
+    value: 2500

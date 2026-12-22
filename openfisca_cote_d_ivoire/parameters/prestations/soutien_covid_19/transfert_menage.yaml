@@ -1,0 +1,15 @@
+description: Fonds spécial de solidarité COVID-19, transfert d'urgence par ménage vulnérable (montant total)
+metadata:
+  unit: currency
+  reference:
+  - UGP Filets sociaux (ministère de la Solidarité), « Lutte contre le Coronavirus - le Gouvernement accorde des transferts monétaires de 25 000 F CFA à des ménages vulnérables », 4 mai 2020 (« soit un montant cumulé de 75 000 F CFA ») - https://filetsociaux-ci.org/lutte-contre-le-coronavirus-le-gouvernement-accorde-des-transferts-monetaires-de-25-000-f-cfa-a-des-menages-vulnerables/
+  - Ministère de la Solidarité et de la Lutte contre la pauvreté, Rapport d'activités du FSS COVID-19, décembre 2021, p. 6 ; annexe p. 10-11 - https://solidarite.gouv.ci/uploads/doc/Rapport_dactivit%C3%A9s_du_Fonds_Sp%C3%A9cial_de_Solidarit%C3%A9_et_de_Soutien_(FSS_COVID-19)_DECEMBRE_2021.pdf
+  documentation: >
+    Fonds créé par l'ordonnance n° 2020-382 du 15 avril 2020 ; le montant est fixé par son comité de gestion, pas
+    par l'ordonnance. 2020 : 3 versements mensuels de 25 000 F (75 000 F au total) ; 2021 : 75 000 F versés en
+    une fois (136 810 ménages). Les bénéficiaires des filets sociaux productifs sont exclus. Fin du dispositif non
+    datée sur pièce : valeur laissée ouverte.
+    Aucune variable du modèle n'utilise encore ce paramètre.
+values:
+  2020-05-01:
+    value: 75000

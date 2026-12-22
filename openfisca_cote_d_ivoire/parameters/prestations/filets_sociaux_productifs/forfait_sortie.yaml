@@ -1,0 +1,13 @@
+description: Programme des filets sociaux productifs (PFSP), forfait de sortie versé une fois au ménage en fin de cycle
+metadata:
+  unit: currency
+  reference:
+  - Banque mondiale, Implementation Completion and Results Report, Côte d'Ivoire Productive Social Safety Net Project (P143332), 25 juin 2024, § 15 (i), p. 9 - https://documents.worldbank.org/curated/en/099070324080526823/pdf/BOSIB-b370c194-1f21-4147-ac7d-07dcbd2e5ace.pdf
+  documentation: >
+    72 000 F (deux trimestres) versés en une fois aux ménages en fin de cycle de trois ans, pour l'inclusion
+    économique. Date de première application non relevée : la première vague est antérieure à octobre 2020 ;
+    le 1er janvier 2020 est une borne conventionnelle.
+    Aucune variable du modèle n'utilise encore ce paramètre.
+values:
+  2020-01-01:
+    value: 72000
