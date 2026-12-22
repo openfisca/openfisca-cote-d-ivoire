@@ -1,0 +1,598 @@
+source,codpr,modep,prod_id,label_env,methode,justification
+s12,Salon  (Fauteuils et table basse),,110,Salon ordinaire,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Table à manger  (table + chaises),,112,Table,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Lit,,114,Lit,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Matelas simple,,115,Matelas,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Armoires et autres meubles,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Tapis,,117,Natte,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Fer à repasser électrique,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Fer à repasser à charbon,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Cuisinière à gaz ou électrique,,85,Cuisinière,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Bonbonne de gaz,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Réchaud (plaque) à gaz ou électrique,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Four à micro-onde ou électrique,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Foyers améliorés,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Robot de cuisine électrique (Moulinex),,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Mixeur/Presse-fruits non électrique,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Réfrigérateur,,80,Refrigerateur,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Congélateur,,81,Congelateur,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Ventilateur sur pied,,82,Ventilateur,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Radio simple/Radiocassette,,78,Radio,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Appareil TV,,77,Television,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Magnétoscope/CD/DVD,,79,Lecteur VCD/DVD,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Antenne parabolique / décodeur,,86,Antenne parabolique,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,"Lave-linge, sèche linge",,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Aspirateur,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Climatiseurs/splits,,83,Climatiseur,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Tondeuse à gazon et autre article de jardinage,,101,Tondeuse a gazon,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Groupe électrogène,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Voiture personnelle,,87,Voiture,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,"Cyclomoteur/Vélomoteur, motocyclette",,90,Velomoteur,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Bicyclette,,89,Bicyclette,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Appareil photo,,104,Appareil photo numerique,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Camescope,,105,Camera,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Chaîne Hi Fi,,106,Chaine HIFI,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Téléphone fixe,,76,Telephone fixe,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Téléphone portable,,75,Telephone portable,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Tablette,,100,Tablette,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Ordinateur,,84,Ordinateur,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Imprimante/Fax,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Caméra Vidéo,,105,Camera,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Pirogue et hors-bord (bateaux de plaisance),,92,Pirogue,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Fusils de chasse,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Guitare,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Piano et autre appareil de musique,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Immeuble/Maison,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+s12,Terrain non bâti,,,,identique_2021,"Libelle d'article durable identique a 2021 (s12), meme code article EHCVM dans les deux millesimes."
+ehcvm_conso,Pain moderne,Achat,209,Pain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Gâteaux,Achat,213,Biscuit et patisserie,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de bœuf,Achat,181,Viande de bœuf,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Lait concentré non-sucré,Achat,216,Lait conc. Non sucre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Fromage,Achat,219,Fromage,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Œufs,Achat,190,Œuf,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Huile de palme raffinée,Achat,224,Huile raffinee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Tomate fraîche,Achat,150,Tomate fraiche,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Oignon frais,Achat,155,Oignon,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Concentré de tomate,Achat,222,Pate de tomate,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Petits pois,Achat,129,Haricot vert,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pomme de terre,Achat,232,Pomme de terre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Sel,Achat,223,Sel,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Mayonnaise,Achat,221,Bouillon cube,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Eau minérale/ filtrée,Achat,240,Eau minerale,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Allumettes,Achat,3,Allumette,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Gaz domestique,Achat,21,gaz pour le chauffage,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Piles électriques,Achat,52,Pile,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Papier toilette,Achat,42,Savons et papier hygienique,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Loyer maison,Achat,74,loyers résidence principale,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Facture eau courante,Achat,73,eau via le reseau publique,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Facture electricite,Achat,44,electricite pour l'eclairage,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Facture internet,Achat,26,Cybercafe ou connexion domestiques a Internet,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Facture abonnement cable,Achat,25,Abonnement aux chaines de television etrangeres,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Recharge telephone mobile,Achat,24,Cartes prepayees ou abonnement telephone fixe ou mobile,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Ampoules electriques,Achat,4,Ampoule ordinaire et neon,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Brosse a dents,Achat,42,Savons et papier hygienique,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Tissus habillement,Achat,9,Autres depenses d'habillement non encore citees,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Sous-vetements femme,Achat,14,"Habits des femmes (vetements, tenues de fetes, pagnes)",identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Chaussures hommes,Achat,10,"Chaussures hommes, dammes et enfants",identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Chaussures femmes,Achat,10,"Chaussures hommes, dammes et enfants",identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Chaussures enfants,Achat,10,"Chaussures hommes, dammes et enfants",identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Consultation generaliste,Achat,37,Consultation d'un personnel de sante moderne et de vaccination,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,"Beignets, galettes",Achat,213,Biscuit et patisserie,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de mouton,Achat,182,Viande de mouton,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Orange,Achat,173,Orange,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Gombo frais,Achat,153,Gombo frais,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Arachides fraîches en coques,Achat,142,Arachide decortiquee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Manioc,Achat,133,Manioc fraix,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Miel,Achat,192,Miel,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Bougies,Achat,247,Eclairage de source diverse,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Sous-vetements homme,Achat,15,"Habits des hommes (chemises, pantalons, tissus)",identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,"Montres, reveils",Achat,16,Montres et bijoux,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pâtes alimentaires,Achat,210,Pate alimentaire,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de poulet,Achat,184,Viande de volaille,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Lait en poudre,Achat,214,Lait en poudre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Ananas,Achat,171,Ananas,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Noix de coco,Achat,165,Noix de cajou,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Carotte,Achat,157,Carotte,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso, Haricot vert,Achat,129,Haricot vert,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Concombre,Achat,160,Concombre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Niébé/Haricots secs,Achat,130,Haricot sec,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pâte d'arachide,Achat,143,Pâte d'arachide,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Farines de manioc,Achat,135,Farine de manioc,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Farine de maïs,Achat,123,Farine de mais,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Croissants,Achat,213,Biscuit et patisserie,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Salade (laitue),Achat,163,Salades divers,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Concombre,Don,288,Concombre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Loyer maison,Loyer imputee,74,loyers résidence principale,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Eau aupres revendeur,Achat,72,eau provenant d'autres sources,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Farine de mil,Achat,125,Farine de mil,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Lait concentré sucré,Achat,215,Lait conc. Sucre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Huile de palme rouge,Don,276,Huile de palm trad.,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Orange,Don,301,Orange,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Arachides séchées en coques,Don,270,Arachide decortiquee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Sel,Don,351,Sel,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Banane douce,Achat,172,Banane douce,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,"Cigarettes, Tabac",Achat,55,Tabac,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Biscuits,Achat,213,Biscuit et patisserie,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Beurre de karité,Achat,218,Beurre de karite,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Huile de palme rouge,Achat,148,Huile de palm trad.,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Ail,Achat,156,Piment,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Autres services recreatifs (photo),Achat,47,"Loisir (jeux, excursion, sport)",identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Igname,Autoconso,386,Igname,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Consultation guerisseur,Achat,41,Frais de consultation d'un guerisseur ou d'un tradi-praticien et depenses ordonnees par ces derniers,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Arachide grillée,Achat,142,Arachide decortiquee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Igname,Achat,131,Igname,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Journaux,Achat,43,Achats de journaux ou autre presse,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Vins modernes,Achat,230,Autres boisson alcoolisee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Consultation specialiste,Achat,37,Consultation d'un personnel de sante moderne et de vaccination,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de porc,Achat,183,Viande de porc,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Consultation dentiste,Achat,37,Consultation d'un personnel de sante moderne et de vaccination,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Ananas,Don,299,Ananas,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Poulet sur pied,Achat,184,Viande de volaille,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Mangue,Don,306,Mangue,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Chocolat en poudre,Achat,242,Cacao en poudre sucree,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Farine de blé local ou importé,Achat,211,farine de ble,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Carburant pour véhicule,Achat,8,Carburant,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Hospitalisation,Achat,38,Frais d'hospitalisation,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Tomate fraîche,Don,278,Tomate fraiche,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Oignon frais,Don,283,Oignon,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pâte d'arachide,Don,271,Pâte d'arachide,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Noix de coco,Autoconso,420,Noix de cajou,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,"Gari, tapioca",Achat,137,Gari,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Noix de cola,Achat,165,Noix de cajou,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Lait et farines pour bébé,Achat,244,Lait infantile,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Poivron frais,Achat,162,Poivron,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Canne à sucre,Don,306,Mangue,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Lavage de vehicules,Achat,32,Entretien et reparation de vehicule,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Poulet sur pied,Autoconso,439,Viande de volaille,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de chèvre,Don,310,Viande de mouton,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Ail,Don,284,Piment,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Mil,Achat,124,Mil en grain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pain traditionnel,Achat,209,Pain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Mangue,Achat,178,Mangue,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Jus en poudre,Don,359,Boisson non alcolisee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Farine de maïs,Autoconso,378,Farine de mais,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pâtes alimentaires,Don,338,Pate alimentaire,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pain moderne,Don,337,Pain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Croissants,Don,341,Biscuit et patisserie,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de bœuf,Don,309,Viande de bœuf,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Poulet sur pied,Don,312,Viande de volaille,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Lait en poudre,Don,342,Lait en poudre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Huile de palme raffinée,Don,352,Huile raffinee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Dattes,Don,293,Noix de cajou,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Carotte,Don,285,Carotte,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Concentré de tomate,Don,350,Pate de tomate,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Igname,Don,259,Igname,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pomme de terre,Don,360,Pomme de terre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Mayonnaise,Don,349,Bouillon cube,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,"Beignets, galettes",Don,341,Biscuit et patisserie,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Œufs,Don,318,Œuf,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Banane douce,Don,300,Banane douce,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Salade (laitue),Don,291,Salades divers,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Arachide grillée,Don,270,Arachide decortiquee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Gombo frais,Don,281,Gombo frais,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Manioc,Don,261,Manioc fraix,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Dattes,Achat,165,Noix de cajou,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Conserves de poisson,Achat,233,Boite de sardine,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Mangue,Autoconso,433,Mangue,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Niébé/Haricots secs,Don,258,Haricot sec,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Miel,Don,320,Miel,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Beurre de karité,Don,346,Beurre de karite,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Gâteaux,Don,341,Biscuit et patisserie,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Tomate séchée,Achat,130,Haricot sec,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Maïs en épi,Achat,121,Mais en epis,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Jus en poudre,Achat,231,Boisson non alcolisee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Patate douce,Achat,139,Patate douce,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de poulet,Don,312,Viande de volaille,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,"Gari, tapioca",Don,265,Gari,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Lait concentré non-sucré,Don,344,Lait conc. Non sucre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Conserves de poisson,Don,361,Boite de sardine,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Lait concentré sucré,Don,343,Lait conc. Sucre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de porc,Don,311,Viande de porc,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Biscuits,Don,341,Biscuit et patisserie,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Eau minérale/ filtrée,Don,368,Eau minerale,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Facture telephone fixe,Achat,24,Cartes prepayees ou abonnement telephone fixe ou mobile,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Noix de coco,Don,293,Noix de cajou,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Billet lotterie/PMU,Achat,47,"Loisir (jeux, excursion, sport)",identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,"Taro, macabo",Achat,138,Taro,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Maïs en épi,Don,249,Mais en epis,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Farine de mil,Don,253,Farine de mil,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Petits pois,Don,257,Haricot vert,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Bois de chauffe acheté,Achat,18,bois pour le chauffage,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Frais abonnement reseau eau,Achat,73,eau via le reseau publique,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de porc,Autoconso,438,Viande de porc,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de mouton,Don,310,Viande de mouton,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Noix de cola,Don,293,Noix de cajou,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso, Haricot vert,Don,257,Haricot vert,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Farine de maïs,Don,251,Farine de mais,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Arachides séchées en coques,Achat,142,Arachide decortiquee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Mil,Don,252,Mil en grain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,"Beignets, galettes",Autoconso,468,Biscuit et patisserie,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Manioc,Autoconso,388,Manioc fraix,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Canne à sucre,Achat,178,Mangue,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pain traditionnel,Don,337,Pain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Transport en avion,Achat,70,Voyages,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Fonio,Achat,128,Fonio en grain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Patate douce,Don,267,Patate douce,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Formation professionnelle,Achat,6,Depenses scolaires autres non encore citees,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Lait en poudre,Autoconso,469,Lait en poudre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Poivron frais,Don,290,Poivron,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Arachides fraîches en coques,Don,270,Arachide decortiquee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,"Frais visa, taxes aeroport",Achat,70,Voyages,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Sorgho,Achat,126,Sorgho en grain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pain moderne,Autoconso,464,Pain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Huile de palme raffinée,Autoconso,479,Huile raffinee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Fonio,Don,256,Fonio en grain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Fromage,Don,347,Fromage,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Huile de palme rouge,Autoconso,403,Huile de palm trad.,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de chèvre,Achat,182,Viande de mouton,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Farines de manioc,Don,263,Farine de manioc,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Gâteaux,Autoconso,468,Biscuit et patisserie,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Farine de mil,Autoconso,380,Farine de mil,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Orange,Autoconso,428,Orange,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de bœuf,Autoconso,436,Viande de bœuf,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Canne à sucre,Autoconso,433,Mangue,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Œufs,Autoconso,445,Œuf,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,"Taro, macabo",Don,266,Taro,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Tomate fraîche,Autoconso,405,Tomate fraiche,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Chocolat en poudre,Don,370,Cacao en poudre sucree,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de poulet,Autoconso,439,Viande de volaille,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Banane douce,Autoconso,427,Banane douce,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Arachides fraîches en coques,Autoconso,397,Arachide decortiquee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,"Gari, tapioca",Autoconso,392,Gari,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pétrole lampant,Achat,46,petrole pour l'eclairage,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Gombo frais,Autoconso,408,Gombo frais,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Tomate séchée,Autoconso,385,Haricot sec,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Niébé/Haricots secs,Autoconso,385,Haricot sec,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pâte d'arachide,Autoconso,398,Pâte d'arachide,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Ananas,Autoconso,426,Ananas,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Oignon frais,Autoconso,410,Oignon,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,"Taro, macabo",Autoconso,393,Taro,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Maïs en épi,Autoconso,376,Mais en epis,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Salade (laitue),Autoconso,418,Salades divers,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Concombre,Autoconso,415,Concombre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Frais cours particuliers pour adultes,Achat,54,"Repetiteur, maitre de maison, cours de renforcement, cours de vacances",identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Mil,Autoconso,379,Mil en grain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Sorgho,Autoconso,381,Sorgho en grain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Noix de cola,Autoconso,420,Noix de cajou,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Arachides séchées en coques,Autoconso,397,Arachide decortiquee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Arachide grillée,Autoconso,397,Arachide decortiquee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de chèvre,Autoconso,437,Viande de mouton,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Farines de manioc,Autoconso,390,Farine de manioc,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Viande de mouton,Autoconso,437,Viande de mouton,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Beurre de karité,Autoconso,473,Beurre de karite,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Miel,Autoconso,447,Miel,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Tomate séchée,Don,258,Haricot sec,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Noix de cajou,Autoconso,420,Noix de cajou,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Carotte,Autoconso,412,Carotte,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Dattes,Autoconso,420,Noix de cajou,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Concentré de tomate,Autoconso,477,Pate de tomate,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Huile de coton,Achat,224,Huile raffinee,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Poivron frais,Autoconso,417,Poivron,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pomme de terre,Autoconso,487,Pomme de terre,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Sésame,Autoconso,399,Pistache,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Biscuits,Autoconso,468,Biscuit et patisserie,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Sorgho,Don,254,Sorgho en grain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Lait et farines pour bébé,Don,372,Lait infantile,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Fonio,Autoconso,383,Fonio en grain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Ail,Autoconso,411,Piment,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Eau minérale/ filtrée,Autoconso,495,Eau minerale,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Noix de cajou,Achat,165,Noix de cajou,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Pain traditionnel,Autoconso,464,Pain,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Farine de blé local ou importé,Don,339,farine de ble,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Petits pois,Autoconso,384,Haricot vert,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Sésame,Don,272,Pistache,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Sésame,Achat,144,Pistache,identique_2021,"Libelle de produit (apres normalisation accents/casse/espaces) identique a 2021 (ehcvm_conso), meme mode d'acquisition."
+ehcvm_conso,Riz importé 2,Achat,208,Riz importe de luxe,proche,"via 2021 : Riz importé de luxe long grain. Code S7B #4 'Autre riz importé' (DDI 'importé 2') : generique, NE DISTINGUE PAS luxe/brisure (2021 a 2 categories pour 'autre riz importe') ; rattache au plus proche (luxe), incertitude documentee."
+ehcvm_conso,Abats et tripes,Achat,185,Abats,exact,via 2021 : Autres abats.../Tripes.
+ehcvm_conso,Poisson frais type 1,Achat,186,poisson frais Appolo,proche,"via 2021 : Carpe blanche -> poisson frais Appolo (groupe generique). Code S7B #35 'Tilapia frais (carpe grise importee)' (DDI 'type 1') : pas de categorie ENV dediee au tilapia, rattache au groupe poisson frais generique comme la carpe blanche en 2021."
+ehcvm_conso,Poisson frais type 2,Achat,186,poisson frais Appolo,proche,"via 2021 : Poisson frais Appolo. Code S7B #36 'Appolo frais (Chinchards)' (DDI 'type 2'), meme espece que 2021."
+ehcvm_conso,Beurre,Achat,227,Margarine,proche,"via 2021 : Beurre et Margarine (2021 regroupe, 2018 distingue Beurre de Beurre de karité)."
+ehcvm_conso,Feuilles locales 2,Achat,170,Autres feuilles,agrege,Code S7B #86 'Feuilles de patate' (DDI 'locale 2') -> via 2021 : Feuilles de patate.
+ehcvm_conso,Attiéke,Achat,134,Attieke,exact,via 2021 : Attiéke/Atoukpou.
+ehcvm_conso,Sucre,Achat,225,Sucre,exact,via 2021 : Sucre poudre/Sucre en morceaux -> Sucre.
+ehcvm_conso,"Caramel, bonbons, confiseries",Achat,228,Chocolat a croquer,proche,"via 2021 : Caramel, bonbons, confiseries, etc."
+ehcvm_conso,Piment,Achat,156,Piment,exact,via 2021 : Piment frais/Piment séché -> Piment.
+ehcvm_conso,Café,Achat,226,Cafe,agrege,via 2021 : Café en poudre (moulu) -> Cafe ; 2018 ne distingue pas moulu/soluble (regroupe).
+ehcvm_conso,Repas hors menage,Achat,238,Plats exterieurs,agrege,"via 2021 : Petit déjeuner/Déjeuner/Dîner/Boissons chaudes/Boisson non alc./Boisson alc. hors ménage -> Plats exterieurs (2018 agrege tous les repas et boissons pris hors du menage en UNE seule categorie S7A, contrairement a 2021 qui distingue 7 sous-postes ; la Collation -> Plats emportes (237) est aussi incluse ici sans distinction, limite documentee)."
+ehcvm_conso,Repas de fetes,Achat,62,Depenses pour les mariages et les baptemes,agrege,"via 2021 : Alimentation mariage/baptême/comm. (+ Alimentation funérailles/autres -> 61, regroupees en 2018 dans la section 9A 'depenses des fetes' tous evenements confondus ; mariages/baptemes retenu comme majoritaire, limite documentee)."
+ehcvm_conso,Transport urbain en taxi,Achat,7,"Depenses de bus, gbaka, woro-woro, taxi et autres transports en commun",agrege,via 2021 : Transport urb. en taxi.
+ehcvm_conso,"Savon de menage, lessive, detergents",Achat,42,Savons et papier hygienique,agrege,via 2021 : Savon/détergents.
+ehcvm_conso,"Insecticide, tortillon anti-moustique",Achat,,,sans_equivalent,"Pas de categorie ENV dediee ; 2021 classe aussi ce poste 'Insecticide, tortillon anti-moustique' en sans_equivalent (meme limite, pas un mapping non fait)."
+ehcvm_conso,Frais de coiffure/manicure homme et femme,Achat,11,"Coiffure, tresse, coupe de cheveux, foulars",exact,"via 2021 : Frais coif., manucure, pédicure."
+ehcvm_conso,"Savon de toilette, shampoing",Achat,42,Savons et papier hygienique,agrege,"via 2021 : Savon toilette, shampoing."
+ehcvm_conso,Pate dentifrice,Achat,42,Savons et papier hygienique,proche,via 2021 : Dentifrice.
+ehcvm_conso,"Lait, lotion de toilette corporelle",Achat,42,Savons et papier hygienique,proche,"via 2021 : Lait corporel, produits maquillage."
+ehcvm_conso,"Autres produits de toilettes (rasoir,  coton,  etc.)",Achat,42,Savons et papier hygienique,proche,via 2021 : meme libelle (produits de toilette divers).
+ehcvm_conso,Parfums,Achat,42,Savons et papier hygienique,proche,via 2021 : Parfum.
+ehcvm_conso,Frais de photocopies,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; absent aussi du codpr 2021 (poste non repris dans le questionnaire/fichier 2021).
+ehcvm_conso,Vetements femmes (15 ans et plus),Achat,14,"Habits des femmes (vetements, tenues de fetes, pagnes)",exact,via 2021 : Vêtements femmes.
+ehcvm_conso,Vetements enfants (0-14 ans),Achat,13,"Habits des enfants (vetements, tenues de fete)",exact,via 2021 : Vêtements enfants.
+ehcvm_conso,Frais de confection homme,Achat,12,"Frais de couture hommes, dames et enfants",agrege,via 2021 : Frais confection vêtements homme.
+ehcvm_conso,Habits acquis fetes,Achat,9,Autres depenses d'habillement non encore citees,proche,"via 2021 : Habits/Chaussures fêtes (2018 agrege tous les evenements de la section 9A, contrairement a 2021 qui distingue mariage/bapteme de funerailles)."
+ehcvm_conso,"Vaisselle: assiettes, couteau, etc.",Achat,48,Machette,agrege,"via 2021 : Vaisselle: assiettes, couteau, etc."
+ehcvm_conso,Frais scolarite primaire,Achat,31,Droits et autres frais d'inscription et scolarite,agrege,via 2021 : Frais insc./scol. primaire.
+ehcvm_conso,Livres/Fourn. Primaire,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,via 2021 : Livres/cahiers primaire + Aut. matériel primaire (regroupés 2018).
+ehcvm_conso,Frais scolarite secondaire1,Achat,31,Droits et autres frais d'inscription et scolarite,agrege,via 2021 : Frais insc./scol. secondaire 1.
+ehcvm_conso,Livres/Fourn. secondaire1,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,via 2021 : Livres/cahiers secondaire 1 + Aut. matériel secondaire 1 (regroupés 2018).
+ehcvm_conso,Salon (Fauteuils/table basse),Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Lit,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Refrigerateur,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Ventilateur sur pied,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Radio simple/Radiocassette,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Appareil TV,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Magnetoscope/CD/DVD,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Antenne parabolique/decodeur,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Telephone portable,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Ordinateur,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,"Aubergine, Courge",Achat,151,Aubergine locale,agrege,"via 2021 : Aubergine (+ Courge/Courgette -> 161, regroupées sous une seule categorie 2018) ; Aubergine retenue comme majoritaire, limite documentee."
+ehcvm_conso,Plantain,Achat,140,Banane plantain,exact,via 2021 : Banane plantain.
+ehcvm_conso,Cube alimentaire,Achat,221,Bouillon cube,exact,"via 2021 : Cube alimentaire (Maggi, Jumbo)."
+ehcvm_conso,Thé,Achat,229,The (sachet),exact,via 2021 : Thé (instantané).
+ehcvm_conso,Vetements hommes (15 ans et plus),Achat,15,"Habits des hommes (chemises, pantalons, tissus)",exact,via 2021 : Vêtements hommes.
+ehcvm_conso,Tapis,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Citrons,Achat,176,Citron,exact,via 2021 : Citron.
+ehcvm_conso,Autres légumes en feuilles,Achat,170,Autres feuilles,agrege,"via 2021 : Feuilles de patate / Autres feuilles (manioc, taro, baobab, haricot)."
+ehcvm_conso,Arachides décortiquées ou pilées,Achat,142,Arachide decortiquee,exact,via 2021 : Arachides décortiquées.
+ehcvm_conso,Vinaigre /moutarde,Achat,221,Bouillon cube,proche,via 2021 : Autres vinaigres/Moutarde.
+ehcvm_conso,Charbon de bois/Charbon minéral,Achat,19,charbon pour le chauffage,exact,via 2021 : Charbon de bois/minéral.
+ehcvm_conso,Linge de maison et articles associes,Achat,116,Drap et couverture,proche,via 2021 : Linge de maison.
+ehcvm_conso,"Ustensiles de cuisine: casserole, etc.",Achat,48,Machette,agrege,via 2021 : Ustensiles cuisine.
+ehcvm_conso,"Autres ustensiles de menage: seau, biberon, etc.",Achat,48,Machette,agrege,via 2021 : Autres ustensiles de menage.
+ehcvm_conso,"Bijoux: boucles, colliers, etc.",Achat,16,Montres et bijoux,agrege,"via 2021 : Bijoux: boucles d'oreilles, colliers, bracelets."
+ehcvm_conso,Riz importé 1,Achat,207,Riz importe denicachia,proche,"via 2021 : Riz importé populaire (dénicachia). Code S7B #3 'Riz importé populaire' (DDI 'importé 1'), meme libelle que 2021."
+ehcvm_conso,Poisson frais type 4,Achat,186,poisson frais Appolo,proche,"via 2021 : Poisson frais Appolo (groupe generique). Code S7B #38 'Autres poissons frais' (DDI 'type 4') : fourre-tout, rattache au groupe poisson frais generique faute de categorie ENV dediee."
+ehcvm_conso,Frais blanchiment vetements/linge,Achat,12,"Frais de couture hommes, dames et enfants",proche,via 2021 : Frais blanchiment vêtements.
+ehcvm_conso,Frais ramassage des ordures menageres,Achat,71,Enlevement des ordures,exact,via 2021 : Frais ramassage ordures.
+ehcvm_conso,Frais transport interlocalite voiture,Achat,70,Voyages,proche,via 2021 : Transport inter-localité car.
+ehcvm_conso,Examens medicaux,Achat,36,Depenses de sante non encore citees,proche,via 2021 : Examens médicaux hors hosp.
+ehcvm_conso,Medicaments,Achat,40,Produits pharmaceutiques,agrege,via 2021 : Medic. modernes public/privé hors hosp. (regroupés 2018).
+ehcvm_conso,Matelas simple,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,"Lait caillé, yaourt",Achat,217,Yogourt,proche,"via 2021 : Lait caillé, yaourt, dèguê."
+ehcvm_conso,Piment,Don,284,Piment,exact,via 2021 : Piment frais/Piment séché -> Piment.
+ehcvm_conso,Cube alimentaire,Don,349,Bouillon cube,exact,"via 2021 : Cube alimentaire (Maggi, Jumbo)."
+ehcvm_conso,Vinaigre /moutarde,Don,349,Bouillon cube,proche,via 2021 : Autres vinaigres/Moutarde.
+ehcvm_conso,Boissons gazeuses,Achat,231,Boisson non alcolisee,exact,"via 2021 : Boissons gazeuses (coca, etc.)."
+ehcvm_conso,Repas hors menage,Don,366,Plats exterieurs,agrege,"via 2021 : Petit déjeuner/Déjeuner/Dîner/Boissons chaudes/Boisson non alc./Boisson alc. hors ménage -> Plats exterieurs (2018 agrege tous les repas et boissons pris hors du menage en UNE seule categorie S7A, contrairement a 2021 qui distingue 7 sous-postes ; la Collation -> Plats emportes (237) est aussi incluse ici sans distinction, limite documentee)."
+ehcvm_conso,Materiel ptes reparations logement,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Matériel entretien/répar. du logement' en sans_equivalent.
+ehcvm_conso,Main oeuvre ptes reparation logement,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Main-oeuvre entretien/répar. logement' en sans_equivalent.
+ehcvm_conso,Vaccinations/prevention,Achat,37,Consultation d'un personnel de sante moderne et de vaccination,exact,via 2021 : Vaccinations.
+ehcvm_conso,Poisson frais type 3,Achat,186,poisson frais Appolo,proche,"via 2021 : Poisson frais Appolo (groupe generique). Code S7B #37 'Sardinelles fraiches' (DDI 'type 3') : pas de categorie ENV pour sardinelle fraiche (seule 'Boite de sardine' en conserve existe), rattache au groupe poisson frais generique."
+ehcvm_conso,Frais entretien chaussures,Achat,12,"Frais de couture hommes, dames et enfants",proche,via 2021 : Frais ent./rép. chaussures.
+ehcvm_conso,Choux,Achat,158,Chou,exact,via 2021 : Chou.
+ehcvm_conso,"Serviettes hygieniques, couches jetables bebe, etc.",Achat,42,Savons et papier hygienique,proche,"via 2021 : Serv. hyg., couches jetables bébé."
+ehcvm_conso,Contraceptif,Achat,36,Depenses de sante non encore citees,proche,Pas d'equivalent 2021 direct (codpr absent du fichier 2021) ; rattache au poste de sante generique 'depenses non encore citees' faute de categorie dediee a la contraception.
+ehcvm_conso,Frais de confection femme,Achat,12,"Frais de couture hommes, dames et enfants",agrege,via 2021 : Frais confection vêtements femme.
+ehcvm_conso,Frais de confection enfants,Achat,12,"Frais de couture hommes, dames et enfants",agrege,via 2021 : Frais de confection vêtements enfants.
+ehcvm_conso,Reparation appareils electro-menagers,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Réparation appareils électro-ménagers' en sans_equivalent.
+ehcvm_conso,Bonbonne de gaz,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Poisson fumé type 1,Achat,187,Poisson fume Hareng,proche,"via 2021 : Poisson fumé Hareng (Mangni). Code S7B #39 'Poisson fumé mangni' (DDI 'type 1'), meme produit que 2021."
+ehcvm_conso,"Pastèque, Melon",Achat,178,Mangue,coicop,"via 2021 : Pastèque/Melon -> Mangue (bloc 'autres fruits', meme regroupement que 2021)."
+ehcvm_conso,Gombo sec,Achat,154,Gombo sec,agrege,via 2021 : Gombo sec/séché/pilé/poudre (djoumgbélé).
+ehcvm_conso,Transport urbain en bus,Achat,7,"Depenses de bus, gbaka, woro-woro, taxi et autres transports en commun",agrege,via 2021 : Transport urb. en bus.
+ehcvm_conso,Armoires et autres meubles,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,"Crabes, crevettes, fruits de mer",Achat,206,Crabes,agrege,"via 2021 : Crabes (+ Crevettes fraiches/séchées -> 220, regroupées 2018), Crabes retenu comme majoritaire."
+ehcvm_conso,Autres fruits,Achat,178,Mangue,coicop,"via 2021 : Autres fruits (tamarin noir, liane sauvage, raisin, fraise, etc.) -> Mangue."
+ehcvm_conso,Chocolat,Achat,228,Chocolat a croquer,exact,"via 2021 : Chocolat à croquer, pâte à tartiner."
+ehcvm_conso,Jus de fruits,Achat,194,Boisson non alc. Tradition,agrege,"via 2021 : Jus de fruits traditionnel (+ Jus de fruits manufacturé -> 231, regroupes en 2018 ; traditionnel retenu comme majoritaire, limite documentee)."
+ehcvm_conso,Whisky et autres liqueurs,Achat,230,Autres boisson alcoolisee,exact,via 2021 : Whisky/autres liqueurs.
+ehcvm_conso,"Articles sport/detente (ballon, jeu de carte, etc.)",Achat,47,"Loisir (jeux, excursion, sport)",agrege,via 2021 : Articles sport et détente.
+ehcvm_conso,"Papier, enveloppes, articles de dessin",Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",proche,via 2021 : Papier rame/envelop./article dessin.
+ehcvm_conso,Frais legalisation doc. Adm.,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; absent aussi du codpr 2021.
+ehcvm_conso,Cours soutien primaire,Achat,54,"Repetiteur, maitre de maison, cours de renforcement, cours de vacances",agrege,"via 2021 : Aut. (soutien, repet.) primaire."
+ehcvm_conso,Cours soutien secondaire1,Achat,54,"Repetiteur, maitre de maison, cours de renforcement, cours de vacances",agrege,"via 2021 : Aut. (soutien, repet.) secondaire 1."
+ehcvm_conso,Table manger (table/chaises),Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Congelateur,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Bicyclette,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Lait frais,Achat,191,Lait frais,exact,via 2021 : Lait frais de vache.
+ehcvm_conso,Avocats,Achat,177,Avocat,exact,via 2021 : Avocat.
+ehcvm_conso,Soumbala,Achat,221,Bouillon cube,proche,via 2021 : Soumbala (moutarde africaine).
+ehcvm_conso,Poisson fumé type 2,Achat,205,Maquereau fume,proche,"via 2021 : Maquereau fume (groupe generique poisson fume). Code S7B #40 'Autres Poissons fumés' (DDI 'type 2') : fourre-tout, rattache au groupe poisson fume generique."
+ehcvm_conso,Riz local type 2,Achat,120,Riz local,agrege,via 2021 : Riz local gros grain/long grain -> Riz local. Code S7B #2 'Riz local gros grain' (DDI 'type 2').
+ehcvm_conso,Feuilles locales 3,Achat,166,Epinard,exact,Code S7B #87 'Epinards' (DDI 'locale 3') -> via 2021 : Epinards.
+ehcvm_conso,Jus de fruits,Don,322,Boisson non alc. Tradition,agrege,"via 2021 : Jus de fruits traditionnel (+ Jus de fruits manufacturé -> 231, regroupes en 2018 ; traditionnel retenu comme majoritaire, limite documentee)."
+ehcvm_conso,Boissons gazeuses,Don,359,Boisson non alcolisee,exact,"via 2021 : Boissons gazeuses (coca, etc.)."
+ehcvm_conso,Bières industrielles,Achat,246,Biere,exact,via 2021 : Bières industrielles.
+ehcvm_conso,Frais scolarite secondaire2,Achat,31,Droits et autres frais d'inscription et scolarite,agrege,via 2021 : Frais insc./scol. secondaire 2.
+ehcvm_conso,Livres/Fourn. secondaire2,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,via 2021 : Livres/cahiers secondaire 2 + Aut. matériel secondaire 2 (regroupés 2018).
+ehcvm_conso,Cours soutien secondaire2,Achat,54,"Repetiteur, maitre de maison, cours de renforcement, cours de vacances",agrege,"via 2021 : Aut. (soutien, repet.) secondaire 2."
+ehcvm_conso,Fer repasser electrique,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Cuisiniere gaz/electrique,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Climatiseurs/splits,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,"Arôme maggi, Jumbo",Achat,221,Bouillon cube,proche,"via 2021 : Arôme (Maggi, aromate, adja, etc.)."
+ehcvm_conso,Mixeur/Presse-fruits non elec.,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Tablette,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Poisson séché,Achat,187,Poisson fume Hareng,proche,"via 2021 : Poisson séché en condiment (adjovan) -> Poisson fume Hareng (seule categorie 'poisson séché' du fichier 2021, proche)."
+ehcvm_conso,Rechaud (plaque) gaz/electrique,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Robot cuisine electrique,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Gingembre,Achat,196,Gingembre,exact,via 2021 : Gingembre frais/moulu.
+ehcvm_conso,Bières industrielles,Don,374,Biere,exact,via 2021 : Bières industrielles.
+ehcvm_conso,Pieces detachees moyens transport individuel,Achat,32,Entretien et reparation de vehicule,proche,via 2021 : Pièces détachées moyen loco.
+ehcvm_conso,Frais assurance moyen transport individuel,Achat,5,Assurance vignette et visite technique,exact,via 2021 : Frais assurance moyen loco.
+ehcvm_conso,Voiture personnelle,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Chaine Hi Fi,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,"Aubergine, Courge",Don,279,Aubergine locale,agrege,"via 2021 : Aubergine (+ Courge/Courgette -> 161, regroupées sous une seule categorie 2018) ; Aubergine retenue comme majoritaire, limite documentee."
+ehcvm_conso,Attiéke,Don,262,Attieke,exact,via 2021 : Attiéke/Atoukpou.
+ehcvm_conso,Frais de demenagement,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Frais de déménagement' en sans_equivalent.
+ehcvm_conso,Feuilles locales 4,Achat,168,Kloila,exact,Code S7B #88 'Kplala' (DDI 'locale 4') -> via 2021 : Kplala.
+ehcvm_conso,Frais assurance maladie,Achat,35,Assurance maladie,exact,"Rattache DIRECTEMENT au prod_id ENV 35 (assurance maladie, categorie dediee existante dans produits_env_2015.csv) ; absent du codpr 2021 (poste non repris en 2021), donc pas de correspondance via 2021 possible ici."
+ehcvm_conso,Frais scolarite superieur,Achat,31,Droits et autres frais d'inscription et scolarite,agrege,via 2021 : Frais insc./scol. supérieur.
+ehcvm_conso,Livres/Fourn. superieur,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,via 2021 : Livres/cahiers supérieur + Aut. matériel supérieur (regroupés 2018).
+ehcvm_conso,Plantain,Don,268,Banane plantain,exact,via 2021 : Banane plantain.
+ehcvm_conso,Reparation/entretien vehicules,Achat,32,Entretien et reparation de vehicule,exact,via 2021 : Services rép./ent. trans. perso.
+ehcvm_conso,Reparation de meubles,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Réparation de meubles' en sans_equivalent.
+ehcvm_conso,Four micro-onde/electrique,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Plantain,Autoconso,395,Banane plantain,exact,via 2021 : Banane plantain.
+ehcvm_conso,Reparation appareils electroniques,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Réparation appareils électroniques' en sans_equivalent.
+ehcvm_conso,"Lave-linge, seche linge",Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Salaire personnel maison,Achat,49,Domestique,exact,via 2021 : Salaire personnel de maison.
+ehcvm_conso,Feuilles locales 1,Achat,169,Dah,exact,Code S7B #85 'Feuilles d'oseille (dah)' (DDI 'locale 1') -> via 2021 : Feuilles d'oseille (dah).
+ehcvm_conso,Carburant pour motocyclette,Achat,8,Carburant,agrege,via 2021 : Carburant pour moto.
+ehcvm_conso,Autres condiments,Achat,221,Bouillon cube,proche,via 2021 : Autres condiments (akpi etc).
+ehcvm_conso,Frais communication tel. cabine,Achat,23,Cabines telephoniques (fixe ou mobile),exact,via 2021 : Communication tél. cabine.
+ehcvm_conso,"Outillage de maison: marteau, pelle, etc.",Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Outillage de maison' en sans_equivalent.
+ehcvm_conso,Riz local type 2,Don,248,Riz local,agrege,via 2021 : Riz local gros grain/long grain -> Riz local. Code S7B #2 'Riz local gros grain' (DDI 'type 2').
+ehcvm_conso,Riz importé 2,Don,336,Riz importe de luxe,proche,"via 2021 : Riz importé de luxe long grain. Code S7B #4 'Autre riz importé' (DDI 'importé 2') : generique, NE DISTINGUE PAS luxe/brisure (2021 a 2 categories pour 'autre riz importe') ; rattache au plus proche (luxe), incertitude documentee."
+ehcvm_conso,Poisson frais type 1,Don,314,poisson frais Appolo,proche,"via 2021 : Carpe blanche -> poisson frais Appolo (groupe generique). Code S7B #35 'Tilapia frais (carpe grise importee)' (DDI 'type 1') : pas de categorie ENV dediee au tilapia, rattache au groupe poisson frais generique comme la carpe blanche en 2021."
+ehcvm_conso,Poisson frais type 4,Don,314,poisson frais Appolo,proche,"via 2021 : Poisson frais Appolo (groupe generique). Code S7B #38 'Autres poissons frais' (DDI 'type 4') : fourre-tout, rattache au groupe poisson frais generique faute de categorie ENV dediee."
+ehcvm_conso,Poisson fumé type 2,Don,333,Maquereau fume,proche,"via 2021 : Maquereau fume (groupe generique poisson fume). Code S7B #40 'Autres Poissons fumés' (DDI 'type 2') : fourre-tout, rattache au groupe poisson fume generique."
+ehcvm_conso,Avocats,Don,305,Avocat,exact,via 2021 : Avocat.
+ehcvm_conso,Autres fruits,Don,306,Mangue,coicop,"via 2021 : Autres fruits (tamarin noir, liane sauvage, raisin, fraise, etc.) -> Mangue."
+ehcvm_conso,Sucre,Don,353,Sucre,exact,via 2021 : Sucre poudre/Sucre en morceaux -> Sucre.
+ehcvm_conso,Gingembre,Don,324,Gingembre,exact,via 2021 : Gingembre frais/moulu.
+ehcvm_conso,Café,Don,354,Cafe,agrege,via 2021 : Café en poudre (moulu) -> Cafe ; 2018 ne distingue pas moulu/soluble (regroupe).
+ehcvm_conso,Thé,Don,357,The (sachet),exact,via 2021 : Thé (instantané).
+ehcvm_conso,Riz importé 1,Don,335,Riz importe denicachia,proche,"via 2021 : Riz importé populaire (dénicachia). Code S7B #3 'Riz importé populaire' (DDI 'importé 1'), meme libelle que 2021."
+ehcvm_conso,"Lait caillé, yaourt",Don,345,Yogourt,proche,"via 2021 : Lait caillé, yaourt, dèguê."
+ehcvm_conso,Poisson frais type 2,Don,314,poisson frais Appolo,proche,"via 2021 : Poisson frais Appolo. Code S7B #36 'Appolo frais (Chinchards)' (DDI 'type 2'), meme espece que 2021."
+ehcvm_conso,Poisson fumé type 1,Don,315,Poisson fume Hareng,proche,"via 2021 : Poisson fumé Hareng (Mangni). Code S7B #39 'Poisson fumé mangni' (DDI 'type 1'), meme produit que 2021."
+ehcvm_conso,Choux,Don,286,Chou,exact,via 2021 : Chou.
+ehcvm_conso,"Lampes , torches",Achat,56,Torche,proche,"via 2021 : Lampes (élect., tempêtes, torches)."
+ehcvm_conso,Autres tisanes et infusions,Achat,229,The (sachet),proche,via 2021 : Autres tisanes et infusions n.d.a.
+ehcvm_conso,Frais de mouture des céréales,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Frais moulure céréales' en sans_equivalent.
+ehcvm_conso,Cyclomoteur/Vélomoteur,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Maïs en grain,Achat,122,"Mais e, grain",exact,via 2021 : Maïs séché en grain (exclu maïs pop corn).
+ehcvm_conso,Soumbala,Don,349,Bouillon cube,proche,via 2021 : Soumbala (moutarde africaine).
+ehcvm_conso,Gombo sec,Don,282,Gombo sec,agrege,via 2021 : Gombo sec/séché/pilé/poudre (djoumgbélé).
+ehcvm_conso,Autres viandes n.d.a.,Achat,189,Viande de brousse,proche,"via 2021 : Autres viandes n.d.a. (à préciser lapin, grenouille, etc)."
+ehcvm_conso,Gibiers,Achat,189,Viande de brousse,exact,via 2021 : Gibiers (viande de brousse).
+ehcvm_conso,Riz local type 1,Achat,120,Riz local,agrege,"via 2021 : Riz local gros grain/long grain -> Riz local. Nomenclature 2018 : code S7B #1 'Riz local petit grain' (DDI codpr renomme 'type 1'), variete fine non distinguee par l'ENV."
+ehcvm_conso,Bières et vins traditionnels,Achat,193,Boisson alc. Tradition,exact,"via 2021 : Bières et vins traditionnels (Tchapalo, vin de palme, vin de raphia, vin de cajou, etc.)."
+ehcvm_conso,"Pt materiel electronique usage personnel (encre, DVD)",Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi ce poste en sans_equivalent.
+ehcvm_conso,Riz local type 1,Don,248,Riz local,agrege,"via 2021 : Riz local gros grain/long grain -> Riz local. Nomenclature 2018 : code S7B #1 'Riz local petit grain' (DDI codpr renomme 'type 1'), variete fine non distinguee par l'ENV."
+ehcvm_conso,Autres produits alimentaires,Achat,239,Champignon,exact,via 2021 : Autres produits alimentaires (champignon…).
+ehcvm_conso,Foyers ameliores,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,"Revues, journaux, magazines",Achat,43,Achats de journaux ou autre presse,agrege,"via 2021 : Revues, journal ou magazine."
+ehcvm_conso,Frais transport  interlocalite eau,Achat,70,Voyages,proche,via 2021 : Transport interlocalité par eau.
+ehcvm_conso,Livres non scolaires,Achat,43,Achats de journaux ou autre presse,proche,"via 2021 : Livre non scolaire, bande dessinée."
+ehcvm_conso,Feuilles locales 3,Don,294,Epinard,exact,Code S7B #87 'Epinards' (DDI 'locale 3') -> via 2021 : Epinards.
+ehcvm_conso,"Services hebergement: hotel, etc.",Achat,,,sans_equivalent,"Pas de categorie ENV dediee ; 2021 classe aussi 'Services hébergement: hôtel, etc.' en sans_equivalent."
+ehcvm_conso,Frais abonnement reseau electricite,Achat,44,electricite pour l'eclairage,proche,via 2021 : Frais abonnement électricité.
+ehcvm_conso,Imprimante/Fax,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Lubrifiants vehicules,Achat,32,Entretien et reparation de vehicule,proche,"via 2021 : Lubrifiants (meme regime que 2021, decision 3890640 : entretien du vehicule, pas le carburant)."
+ehcvm_conso,Transport urbain/rural par voie fluviale,Achat,7,"Depenses de bus, gbaka, woro-woro, taxi et autres transports en commun",proche,via 2021 : Transport urb. voie fluviale.
+ehcvm_conso,Feuilles locales 2,Don,298,Autres feuilles,agrege,Code S7B #86 'Feuilles de patate' (DDI 'locale 2') -> via 2021 : Feuilles de patate.
+ehcvm_conso,Vignette automobile/moto,Achat,5,Assurance vignette et visite technique,agrege,via 2021 : Vignette auto/moto.
+ehcvm_conso,Frais assurance vie,Achat,,,sans_equivalent,Pas de categorie ENV dediee a l'assurance-vie (verifie dans produits_env_2015.csv) ; absent aussi du codpr 2021.
+ehcvm_conso,Frais de timbre/mandat,Achat,30,Depenses de timbres et courriers divers,exact,"via 2021 : Timbre postaux, expédition mandat."
+ehcvm_conso,"Ticket cinema, concert",Achat,47,"Loisir (jeux, excursion, sport)",agrege,via 2021 : Droit entrée cinéma/concert/théâtre.
+ehcvm_conso,Ticket manifestations sportives.,Achat,47,"Loisir (jeux, excursion, sport)",agrege,via 2021 : Droit entrée manifestations sportives.
+ehcvm_conso,Telephone fixe,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Beurre,Don,355,Margarine,proche,"via 2021 : Beurre et Margarine (2021 regroupe, 2018 distingue Beurre de Beurre de karité)."
+ehcvm_conso,Citrons,Don,304,Citron,exact,via 2021 : Citron.
+ehcvm_conso,Transport urbain/rural en moto-taxi,Achat,7,"Depenses de bus, gbaka, woro-woro, taxi et autres transports en commun",agrege,via 2021 : Transport urb. en moto-taxi.
+ehcvm_conso,Transport urbain en train,Achat,7,"Depenses de bus, gbaka, woro-woro, taxi et autres transports en commun",proche,via 2021 : Transport urb. en train.
+ehcvm_conso,Autre légumes frais n.d.a.,Achat,163,Salades divers,agrege,"via 2021 : Autre légumes frais n.d.a. (aubergine violette, navet etc)."
+ehcvm_conso,Aliments/entretien animaux de compagnie,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Aliments/Entretien animaux de compagnie' en sans_equivalent.
+ehcvm_conso,Frais de parking,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Frais de parking' en sans_equivalent.
+ehcvm_conso,Lait frais,Don,319,Lait frais,exact,via 2021 : Lait frais de vache.
+ehcvm_conso,Taxes habitation/voiries,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Taxes habitation/voiries' en sans_equivalent.
+ehcvm_conso,"Caramel, bonbons, confiseries",Don,356,Chocolat a croquer,proche,"via 2021 : Caramel, bonbons, confiseries, etc."
+ehcvm_conso,Avocats,Autoconso,432,Avocat,exact,via 2021 : Avocat.
+ehcvm_conso,Abats et tripes,Don,313,Abats,exact,via 2021 : Autres abats.../Tripes.
+ehcvm_conso,Autres légumes en feuilles,Don,298,Autres feuilles,agrege,"via 2021 : Feuilles de patate / Autres feuilles (manioc, taro, baobab, haricot)."
+ehcvm_conso,Autres tisanes et infusions,Don,357,The (sachet),proche,via 2021 : Autres tisanes et infusions n.d.a.
+ehcvm_conso,"Crabes, crevettes, fruits de mer",Don,334,Crabes,agrege,"via 2021 : Crabes (+ Crevettes fraiches/séchées -> 220, regroupées 2018), Crabes retenu comme majoritaire."
+ehcvm_conso,Feuilles locales 4,Don,296,Kloila,exact,Code S7B #88 'Kplala' (DDI 'locale 4') -> via 2021 : Kplala.
+ehcvm_conso,Appareil photo,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Camescope,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Sel,Autoconso,478,Sel,exact,via 2021 : Sel.
+ehcvm_conso,Chocolat,Don,356,Chocolat a croquer,exact,"via 2021 : Chocolat à croquer, pâte à tartiner."
+ehcvm_conso,Transport inter-urbain en train,Achat,70,Voyages,proche,via 2021 : Transport inter-urb. en train.
+ehcvm_conso,Frais assurance maison,Achat,5,Assurance vignette et visite technique,agrege,via 2021 : Frais assurance maison/moyen trans.
+ehcvm_conso,Feuilles locales 1,Don,297,Dah,exact,Code S7B #85 'Feuilles d'oseille (dah)' (DDI 'locale 1') -> via 2021 : Feuilles d'oseille (dah).
+ehcvm_conso,Bois de chauffe ramassé (estimer la valeur),Achat,18,bois pour le chauffage,agrege,via 2021 : Bois de chauffe ramassé.
+ehcvm_conso,"Pastèque, Melon",Don,306,Mangue,coicop,"via 2021 : Pastèque/Melon -> Mangue (bloc 'autres fruits', meme regroupement que 2021)."
+ehcvm_conso,Cours soutien superieur,Achat,54,"Repetiteur, maitre de maison, cours de renforcement, cours de vacances",agrege,"via 2021 : Aut. (soutien, repet.) supérieur."
+ehcvm_conso,Poisson séché,Don,315,Poisson fume Hareng,proche,"via 2021 : Poisson séché en condiment (adjovan) -> Poisson fume Hareng (seule categorie 'poisson séché' du fichier 2021, proche)."
+ehcvm_conso,"Autres services: annonce radio, tv, etc.",Achat,,,sans_equivalent,Pas de categorie ENV dediee ; absent aussi du codpr 2021.
+ehcvm_conso,Autres agrumes,Achat,174,Mandarine,agrege,"via 2021 : Autres agrumes (mandarine, pamplemousse, etc.)."
+ehcvm_conso,"Charcuterie, conserves viandes",Achat,234,Conserve de viande,proche,"via 2021 : Charcuterie (jambon, saucisson), conserves de viandes."
+ehcvm_conso,Autres volailles domestiques,Achat,184,Viande de volaille,agrege,"via 2021 : Autres volailles domestiques (sur pied / viande), regroupe avec poulet."
+ehcvm_conso,"Arôme maggi, Jumbo",Autoconso,476,Bouillon cube,proche,"via 2021 : Arôme (Maggi, aromate, adja, etc.)."
+ehcvm_conso,Autres volailles domestiques,Don,312,Viande de volaille,agrege,"via 2021 : Autres volailles domestiques (sur pied / viande), regroupe avec poulet."
+ehcvm_conso,Attiéke,Autoconso,389,Attieke,exact,via 2021 : Attiéke/Atoukpou.
+ehcvm_conso,Cube alimentaire,Autoconso,476,Bouillon cube,exact,"via 2021 : Cube alimentaire (Maggi, Jumbo)."
+ehcvm_conso,"Arôme maggi, Jumbo",Don,349,Bouillon cube,proche,"via 2021 : Arôme (Maggi, aromate, adja, etc.)."
+ehcvm_conso,Autres condiments,Don,349,Bouillon cube,proche,via 2021 : Autres condiments (akpi etc).
+ehcvm_conso,Bières et vins traditionnels,Don,321,Boisson alc. Tradition,exact,"via 2021 : Bières et vins traditionnels (Tchapalo, vin de palme, vin de raphia, vin de cajou, etc.)."
+ehcvm_conso,Autres tisanes et infusions,Autoconso,484,The (sachet),proche,via 2021 : Autres tisanes et infusions n.d.a.
+ehcvm_conso,Produits de jardinage,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Produits de jardinage' en sans_equivalent.
+ehcvm_conso,Aspirateur,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Piano/autre appareil musique,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Frais envoi fax,Achat,30,Depenses de timbres et courriers divers,proche,via 2021 : Frais envoi de fax.
+ehcvm_conso,Tondeuse gazon/jardinage,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Camera Video,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Poisson frais type 4,Autoconso,441,poisson frais Appolo,proche,"via 2021 : Poisson frais Appolo (groupe generique). Code S7B #38 'Autres poissons frais' (DDI 'type 4') : fourre-tout, rattache au groupe poisson frais generique faute de categorie ENV dediee."
+ehcvm_conso,Fer repasser charbon,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Autres farines de céréales,Autoconso,378,Farine de mais,coicop,Pas d'equivalent 2021 direct (codpr absent du fichier 2021) ; rattache au bloc farine de cereales generique (meme bloc COICOP) faute de mieux.
+ehcvm_conso,Carburant groupe electrogene usage domestique,Achat,8,Carburant,proche,via 2021 : Carburant pour groupe elec.
+ehcvm_conso,Beurre,Autoconso,482,Margarine,proche,"via 2021 : Beurre et Margarine (2021 regroupe, 2018 distingue Beurre de Beurre de karité)."
+ehcvm_conso,Gibiers,Don,317,Viande de brousse,exact,via 2021 : Gibiers (viande de brousse).
+ehcvm_conso,Autres farines de céréales,Achat,123,Farine de mais,coicop,Pas d'equivalent 2021 direct (codpr absent du fichier 2021) ; rattache au bloc farine de cereales generique (meme bloc COICOP) faute de mieux.
+ehcvm_conso,Autres huiles n.d.a.,Achat,224,Huile raffinee,proche,"via 2021 : Autres huiles n.d.a. (maïs, huile palmiste, etc.)."
+ehcvm_conso,Autres céréales,Achat,122,"Mais e, grain",proche,via 2021 : Autres céréales en grain (à préciser) inclus maïs pop corn.
+ehcvm_conso,Gombo sec,Autoconso,409,Gombo sec,agrege,via 2021 : Gombo sec/séché/pilé/poudre (djoumgbélé).
+ehcvm_conso,"Charcuterie, conserves viandes",Don,362,Conserve de viande,proche,"via 2021 : Charcuterie (jambon, saucisson), conserves de viandes."
+ehcvm_conso,"Aubergine, Courge",Autoconso,406,Aubergine locale,agrege,"via 2021 : Aubergine (+ Courge/Courgette -> 161, regroupées sous une seule categorie 2018) ; Aubergine retenue comme majoritaire, limite documentee."
+ehcvm_conso,Autres produits laitiers,Achat,219,Fromage,proche,"via 2021 : Autres produits laitiers (crème fraiche, creme glâcée...)."
+ehcvm_conso,Citrons,Autoconso,431,Citron,exact,via 2021 : Citron.
+ehcvm_conso,Piment,Autoconso,411,Piment,exact,via 2021 : Piment frais/Piment séché -> Piment.
+ehcvm_conso,Bières industrielles,Autoconso,501,Biere,exact,via 2021 : Bières industrielles.
+ehcvm_conso,Autres huiles n.d.a.,Don,352,Huile raffinee,proche,"via 2021 : Autres huiles n.d.a. (maïs, huile palmiste, etc.)."
+ehcvm_conso,Sucre,Autoconso,480,Sucre,exact,via 2021 : Sucre poudre/Sucre en morceaux -> Sucre.
+ehcvm_conso,Gingembre,Autoconso,451,Gingembre,exact,via 2021 : Gingembre frais/moulu.
+ehcvm_conso,Location vehicule usage personnel,Achat,,,sans_equivalent,Pas de categorie ENV dediee ; 2021 classe aussi 'Location véhicule usage personnel' en sans_equivalent.
+ehcvm_conso,Autres agrumes,Don,302,Mandarine,agrege,"via 2021 : Autres agrumes (mandarine, pamplemousse, etc.)."
+ehcvm_conso,Poisson frais type 3,Don,314,poisson frais Appolo,proche,"via 2021 : Poisson frais Appolo (groupe generique). Code S7B #37 'Sardinelles fraiches' (DDI 'type 3') : pas de categorie ENV pour sardinelle fraiche (seule 'Boite de sardine' en conserve existe), rattache au groupe poisson frais generique."
+ehcvm_conso,Feuilles locales 1,Autoconso,424,Dah,exact,Code S7B #85 'Feuilles d'oseille (dah)' (DDI 'locale 1') -> via 2021 : Feuilles d'oseille (dah).
+ehcvm_conso,Soumbala,Autoconso,476,Bouillon cube,proche,via 2021 : Soumbala (moutarde africaine).
+ehcvm_conso,Abats et tripes,Autoconso,440,Abats,exact,via 2021 : Autres abats.../Tripes.
+ehcvm_conso,Autres légumes secs n.d.a.,Achat,130,Haricot sec,coicop,"via 2021 : Autres légumes secs n.d.a. (soja, pistache etc)."
+ehcvm_conso,Bières et vins traditionnels,Autoconso,448,Boisson alc. Tradition,exact,"via 2021 : Bières et vins traditionnels (Tchapalo, vin de palme, vin de raphia, vin de cajou, etc.)."
+ehcvm_conso,Feuilles locales 2,Autoconso,425,Autres feuilles,agrege,Code S7B #86 'Feuilles de patate' (DDI 'locale 2') -> via 2021 : Feuilles de patate.
+ehcvm_conso,Autres viandes n.d.a.,Autoconso,444,Viande de brousse,proche,"via 2021 : Autres viandes n.d.a. (à préciser lapin, grenouille, etc)."
+ehcvm_conso,Gibiers,Autoconso,444,Viande de brousse,exact,via 2021 : Gibiers (viande de brousse).
+ehcvm_conso,Autres légumes en feuilles,Autoconso,425,Autres feuilles,agrege,"via 2021 : Feuilles de patate / Autres feuilles (manioc, taro, baobab, haricot)."
+ehcvm_conso,Feuilles locales 4,Autoconso,423,Kloila,exact,Code S7B #88 'Kplala' (DDI 'locale 4') -> via 2021 : Kplala.
+ehcvm_conso,Arachides décortiquées ou pilées,Autoconso,397,Arachide decortiquee,exact,via 2021 : Arachides décortiquées.
+ehcvm_conso,Riz local type 2,Autoconso,375,Riz local,agrege,via 2021 : Riz local gros grain/long grain -> Riz local. Code S7B #2 'Riz local gros grain' (DDI 'type 2').
+ehcvm_conso,Autre légumes frais n.d.a.,Autoconso,418,Salades divers,agrege,"via 2021 : Autre légumes frais n.d.a. (aubergine violette, navet etc)."
+ehcvm_conso,Poisson fumé type 2,Autoconso,460,Maquereau fume,proche,"via 2021 : Maquereau fume (groupe generique poisson fume). Code S7B #40 'Autres Poissons fumés' (DDI 'type 2') : fourre-tout, rattache au groupe poisson fume generique."
+ehcvm_conso,Riz local type 1,Autoconso,375,Riz local,agrege,"via 2021 : Riz local gros grain/long grain -> Riz local. Nomenclature 2018 : code S7B #1 'Riz local petit grain' (DDI codpr renomme 'type 1'), variete fine non distinguee par l'ENV."
+ehcvm_conso,Huile d'arachide,Achat,224,Huile raffinee,proche,via 2021 : Huile d'arachide raffinée.
+ehcvm_conso,Autres céréales,Don,250,"Mais e, grain",proche,via 2021 : Autres céréales en grain (à préciser) inclus maïs pop corn.
+ehcvm_conso,Guitare,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Maïs en grain,Don,250,"Mais e, grain",exact,via 2021 : Maïs séché en grain (exclu maïs pop corn).
+ehcvm_conso, Haricot vert,Autoconso,384,Haricot vert,exact,via 2021 : Haricot vert / Petits pois.
+ehcvm_conso,Poisson séché,Autoconso,442,Poisson fume Hareng,proche,"via 2021 : Poisson séché en condiment (adjovan) -> Poisson fume Hareng (seule categorie 'poisson séché' du fichier 2021, proche)."
+ehcvm_conso,Maïs en grain,Autoconso,377,"Mais e, grain",exact,via 2021 : Maïs séché en grain (exclu maïs pop corn).
+ehcvm_conso,"Pastèque, Melon",Autoconso,433,Mangue,coicop,"via 2021 : Pastèque/Melon -> Mangue (bloc 'autres fruits', meme regroupement que 2021)."
+ehcvm_conso,Autres céréales,Autoconso,377,"Mais e, grain",proche,via 2021 : Autres céréales en grain (à préciser) inclus maïs pop corn.
+ehcvm_conso,Autres agrumes,Autoconso,429,Mandarine,agrege,"via 2021 : Autres agrumes (mandarine, pamplemousse, etc.)."
+ehcvm_conso,Autres fruits,Autoconso,433,Mangue,coicop,"via 2021 : Autres fruits (tamarin noir, liane sauvage, raisin, fraise, etc.) -> Mangue."
+ehcvm_conso,Autres viandes n.d.a.,Don,317,Viande de brousse,proche,"via 2021 : Autres viandes n.d.a. (à préciser lapin, grenouille, etc)."
+ehcvm_conso,Arachides décortiquées ou pilées,Don,270,Arachide decortiquee,exact,via 2021 : Arachides décortiquées.
+ehcvm_conso,Poisson frais type 3,Autoconso,441,poisson frais Appolo,proche,"via 2021 : Poisson frais Appolo (groupe generique). Code S7B #37 'Sardinelles fraiches' (DDI 'type 3') : pas de categorie ENV pour sardinelle fraiche (seule 'Boite de sardine' en conserve existe), rattache au groupe poisson frais generique."
+ehcvm_conso,Autre légumes frais n.d.a.,Don,291,Salades divers,agrege,"via 2021 : Autre légumes frais n.d.a. (aubergine violette, navet etc)."
+ehcvm_conso,Poisson frais type 1,Autoconso,441,poisson frais Appolo,proche,"via 2021 : Carpe blanche -> poisson frais Appolo (groupe generique). Code S7B #35 'Tilapia frais (carpe grise importee)' (DDI 'type 1') : pas de categorie ENV dediee au tilapia, rattache au groupe poisson frais generique comme la carpe blanche en 2021."
+ehcvm_conso,Autres tubercules n.d.a.,Achat,139,Patate douce,coicop,"Pas d'equivalent 2021 direct (codpr absent du fichier 2021) ; rattache au bloc tubercule generique (patate douce) faute de categorie dediee, valeur negligeable (0.05 Md)."
+ehcvm_conso,Autres légumes secs n.d.a.,Autoconso,385,Haricot sec,coicop,"via 2021 : Autres légumes secs n.d.a. (soja, pistache etc)."
+ehcvm_conso,Choux,Autoconso,413,Chou,exact,via 2021 : Chou.
+ehcvm_conso,Huile d'arachide,Don,352,Huile raffinee,proche,via 2021 : Huile d'arachide raffinée.
+ehcvm_conso,Huile d'arachide,Autoconso,479,Huile raffinee,proche,via 2021 : Huile d'arachide raffinée.
+ehcvm_conso,Frais transport interlocalite animal,Achat,70,Voyages,proche,via 2021 : Transport inter-localité traction animale.
+ehcvm_conso,Poisson fumé type 1,Autoconso,442,Poisson fume Hareng,proche,"via 2021 : Poisson fumé Hareng (Mangni). Code S7B #39 'Poisson fumé mangni' (DDI 'type 1'), meme produit que 2021."
+ehcvm_conso,Groupe electrogene,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : SANS EQUIVALENT par construction (l'ENV2015 ne reprend que les achats de durables issus de s12, pas une valeur d'usage imputee ; meme regle qu'en 2021, voir docstring correspondance_2018)."
+ehcvm_conso,Poisson frais type 2,Autoconso,441,poisson frais Appolo,proche,"via 2021 : Poisson frais Appolo. Code S7B #36 'Appolo frais (Chinchards)' (DDI 'type 2'), meme espece que 2021."
+ehcvm_conso,Autres produits alimentaires,Autoconso,494,Champignon,exact,via 2021 : Autres produits alimentaires (champignon…).
+ehcvm_conso,"Crabes, crevettes, fruits de mer",Autoconso,461,Crabes,agrege,"via 2021 : Crabes (+ Crevettes fraiches/séchées -> 220, regroupées 2018), Crabes retenu comme majoritaire."
+ehcvm_conso,Transport urbain/rural par traction animale,Achat,7,"Depenses de bus, gbaka, woro-woro, taxi et autres transports en commun",proche,via 2021 : Transport urb. traction animale.
+ehcvm_conso,Autres farines de céréales,Don,251,Farine de mais,coicop,Pas d'equivalent 2021 direct (codpr absent du fichier 2021) ; rattache au bloc farine de cereales generique (meme bloc COICOP) faute de mieux.
+ehcvm_conso,Autres volailles domestiques,Autoconso,439,Viande de volaille,agrege,"via 2021 : Autres volailles domestiques (sur pied / viande), regroupe avec poulet."
+ehcvm_conso,Lait concentré sucré,Autoconso,470,Lait conc. Sucre,exact,via 2021 : Lait concentré sucré.
+ehcvm_conso,Autres huiles n.d.a.,Autoconso,479,Huile raffinee,proche,"via 2021 : Autres huiles n.d.a. (maïs, huile palmiste, etc.)."
+ehcvm_conso,Farine de blé local ou importé,Autoconso,466,farine de ble,exact,via 2021 : Farine de blé local ou importé.
+ehcvm_conso,Autres produits alimentaires,Don,367,Champignon,exact,via 2021 : Autres produits alimentaires (champignon…).
+ehcvm_conso,Autres produits laitiers,Don,347,Fromage,proche,"via 2021 : Autres produits laitiers (crème fraiche, creme glâcée...)."
+ehcvm_conso,Autres légumes secs n.d.a.,Don,258,Haricot sec,coicop,"via 2021 : Autres légumes secs n.d.a. (soja, pistache etc)."
+ehcvm_conso,Boissons gazeuses,Autoconso,486,Boisson non alcolisee,exact,"via 2021 : Boissons gazeuses (coca, etc.)."

@@ -152,13 +152,13 @@ class CollectionAbsente(FileNotFoundError):
     pass
 
 
-def repertoire_collection():
-    """Dossier des parquets de l'enquête, ou ``None`` si introuvable.
+def _repertoire_collection(nom_enquete, variable_environnement):
+    """Dossier des parquets d'une enquête de la collection, ou ``None`` si introuvable.
 
-    Cherche d'abord ``OPENFISCA_COTE_D_IVOIRE_EHCVM_2021`` (surcharge explicite), puis la configuration standard
-    ``openfisca-survey-manager`` (jamais de chemin absolu en dur dans ce module).
+    Générique (réutilisée par :mod:`.ehcvm_2018`) : cherche d'abord ``variable_environnement`` (surcharge
+    explicite), puis la configuration standard ``openfisca-survey-manager`` (jamais de chemin absolu en dur).
     """
-    env = os.environ.get(VARIABLE_ENVIRONNEMENT)
+    env = os.environ.get(variable_environnement)
     if env:
         dossier = Path(env)
         return dossier if dossier.is_dir() else None
@@ -171,11 +171,20 @@ def repertoire_collection():
     if not chemin_json or not Path(chemin_json).is_file():
         return None
     meta = json.loads(Path(chemin_json).read_text())
-    enquete = meta.get("surveys", {}).get(NOM_ENQUETE)
+    enquete = meta.get("surveys", {}).get(nom_enquete)
     if not enquete or not enquete.get("parquet_file_path"):
         return None
     dossier = Path(enquete["parquet_file_path"])
     return dossier if dossier.is_dir() else None
+
+
+def repertoire_collection():
+    """Dossier des parquets de l'enquête, ou ``None`` si introuvable.
+
+    Cherche d'abord ``OPENFISCA_COTE_D_IVOIRE_EHCVM_2021`` (surcharge explicite), puis la configuration standard
+    ``openfisca-survey-manager`` (jamais de chemin absolu en dur dans ce module).
+    """
+    return _repertoire_collection(NOM_ENQUETE, VARIABLE_ENVIRONNEMENT)
 
 
 def verifier():
@@ -746,8 +755,14 @@ def transferts_publics(dossier, demo):
 
     Rend ``(montants alignés sur demo, lignes s15 imputées avec leur code et leur montant de ménage)``.
     """
-    s15 = _s15_beneficiaires(dossier, demo)
-    baremes = baremes_transferts_publics().set_index("code_s15")
+    return imputer_transferts_publics(_s15_beneficiaires(dossier, demo), baremes_transferts_publics(), demo)
+
+
+def imputer_transferts_publics(s15, baremes, demo):
+    """Corps de :func:`transferts_publics`, partagé avec 2018 : ``s15`` aux noms de questions et aux codes 2021
+    (``code``, ``s15q07``, ``s15q08__0-3``, ``s15q09``, ``s15q10a/b`` avec l'unité « Jour »), ``baremes`` à
+    colonne ``code_s15`` en codes 2021. Mêmes règles d'unités et d'attribution."""
+    baremes = baremes.set_index("code_s15")
     imputes = baremes.index[baremes["traitement"] == "impute"]
     s15 = s15[s15["code"].isin(imputes)].copy()
 

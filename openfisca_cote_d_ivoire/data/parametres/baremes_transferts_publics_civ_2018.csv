@@ -1,0 +1,11 @@
+code_s15_2018,code_s15,programme,traitement,montant_unitaire,unite,plafond_unites,attribution,effectif_admin_2018,unite_effectif_admin,source,preuve
+1,1,Don de céréales,exclu_bareme_non_etabli,,,,,,,"PAM : aucune ration ni valeur unitaire 2018 lue (même règle que 2021)",non lu
+2,2,Don de farines de céréales,exclu_bareme_non_etabli,,,,,,,idem ligne 1,non lu
+3,3,Nourriture à l'école (cantines),hors_revenu_en_nature,,,,,,,"transfert en nature (éducation), hors TaxeIneq_inc_harm",
+4,4,Nourriture contre travail,exclu_indecidable,,,,,,,"PAM, activité FFA : 109 ménages déclarants en 2018 mais aucun barème 2018 lu (2021 : inactif, 0)",indécidable
+5,5,Supplément nutritionnel,exclu_indecidable,,,,,,,aucun barème ni valeur unitaire publiés (même règle que 2021),indécidable
+6,6,HIMO (cash for work),impute,55000,mois,6,beneficiaires_declares_montant_plein,,,"2 500 FCFA/jour, emploi de 6 mois (policy note THIMO PEJEDEC, phase 2012-2015 : http://www.pejedec.org/content/download/policy_note_thimo_pejedec_pdf.pdf ; même barème lu fin 2020 et 2023 pour 2021) ; ≈ 22 jours/mois = 55 000 FCFA/mois ; barème 2018 NON lu ; effectif 2018-2019 non trouvé",rang 3 : barème encadrant 2018 non lu
+7,7,Transferts en cash du gouvernement/ONG,impute,36000,paiement,4,menage,35000,ménages,"PFSP : 36 000 FCFA/trimestre « jusqu'en 2020 », 35 000 ménages retenus en mai 2018, 50 000 jusqu'en décembre 2019 (Abidjan.net 26/05/2018 https://news.abidjan.net/articles/638246 ; APA 27/12/2019 https://news.abidjan.net/articles/667633) ; aucun document primaire (PAD, ISR P143332) ouvert",rang 3 lu (presse)
+8,8,Prise en charge des femmes enceintes,hors_revenu_en_nature,,,,,,,"transfert en nature (santé), hors TaxeIneq_inc_harm",
+9,9,Soins des moins de 5 ans,hors_revenu_en_nature,,,,,,,"transfert en nature (santé), hors TaxeIneq_inc_harm",
+10,11,Moustiquaires,hors_revenu_en_nature,,,,,,,"transfert en nature (santé), hors TaxeIneq_inc_harm",
