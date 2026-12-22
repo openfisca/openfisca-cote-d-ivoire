@@ -89,10 +89,12 @@ attribué par individu plutôt qu'à la marge du ménage (:func:`ehcvm_2021._mar
 et ne doit pas changer son résultat). Totaux pondérés 2018 : cultures 959,5 Md, élevage 10,6 Md, pêche 23,9 Md
 (2021 : 1 310,3 / 32,3 / 10,0 Md) — pas d'agrégat externe de revenu agricole trouvé pour recoupement, comme 2021.
 
-Colonnes volontairement à NaN : ``rev_i_transferts_publics`` (section 15 sans montant ; les barèmes de 2021 ne
-sont pas transposés à 2018 sans source datée ; les bénéficiaires déclarés par programme sont tout de même
-décomptés par :func:`beneficiaires_transferts_publics`, 9 341 lignes « Oui » dont 7 101 moustiquaires),
-``cov_i_categorie_CGU``, ``cov_i_secteur_calage``, ``cov_i_secteur_activite`` (mêmes raisons que 2021).
+Transferts publics (23/12/2026) : ``rev_i_transferts_publics`` = barèmes 2018 × bénéficiaires déclarés de s15 (PFSP,
+HIMO ; :func:`transferts_publics`), 2,70 Md pondérés, sans calage (barèmes de rang 3, voir
+:func:`baremes_transferts_publics_2018`) ; bénéficiaires déclarés par programme : :func:`beneficiaires_transferts_
+publics` (9 341 lignes « Oui » dont 7 101 moustiquaires).
+
+Colonnes volontairement à NaN : ``cov_i_categorie_CGU``, ``cov_i_secteur_calage``, ``cov_i_secteur_activite`` (mêmes raisons que 2021).
 
 Nomenclatures catégorielles (``cov_m_region``, ``cov_i_sexe``...) : codes par rang d'apparition dans la collection
 2018, PAS harmonisés avec 2021 ni avec l'ENV2015 (même limite que 2021, non traitée dans ce lot). ``region`` a une
@@ -101,6 +103,7 @@ source, pas corrigé ici, n'affecte que le code numérique attribué, pas la val
 """
 
 import logging
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -118,6 +121,7 @@ from .ehcvm_2021 import (
     _marge_attribuee,
     _repertoire_collection,
     borner_par_conso,
+    imputer_transferts_publics,
     table,
 )
 
@@ -536,10 +540,8 @@ def _s15_beneficiaires(dossier, demo):
 
 
 def beneficiaires_transferts_publics(dossier, demo):
-    """Bénéficiaires DÉCLARÉS par programme s15 en 2018, SANS montant (``rev_i_transferts_publics`` reste NaN).
-
-    Pourquoi pas de montant : les barèmes de :func:`ehcvm_2021.baremes_transferts_publics` sont datés 2021
-    (PFSP, HIMO, COVID) ; aucun barème 2018 n'a été lu. Les appliquer à 2018 serait une analogie non sourcée.
+    """Bénéficiaires DÉCLARÉS par programme s15 en 2018 (décompte, sans montant ; montants imputés :
+    :func:`transferts_publics`).
 
     Une ligne par code 2018 : ``code_2021`` (même libellé), ``programme`` (libellé de la collection), ``lignes``
     (ménages déclarants, non pondéré), ``menages_ponderes`` (``pond_i`` du ménage), ``niveau_individu`` (lignes
@@ -581,13 +583,42 @@ def beneficiaires_transferts_publics(dossier, demo):
     return out
 
 
+FICHIER_BAREMES_TRANSFERTS_2018 = "baremes_transferts_publics_civ_2018.csv"
+
+
+def baremes_transferts_publics_2018():
+    """Barèmes 2018 des programmes s15 (``code_s15_2018``, ``code_s15`` = code 2021 de même libellé, traitement,
+    montant, source, preuve). Sources lues le 23/12/2026 : PFSP 36 000 FCFA/trimestre « jusqu'en 2020 » (presse,
+    atelier de mi-parcours de mai 2018) ; HIMO 2 500 FCFA/jour sur 6 mois (PEJEDEC 2012-2015, même barème lu fin
+    2020 et 2023 ; 2018 non lu). Aucun document primaire (PAD, ISR) ouvert : rang 3."""
+    return pd.read_csv(Path(__file__).parent / "parametres" / FICHIER_BAREMES_TRANSFERTS_2018)
+
+
+def transferts_publics(dossier, demo):
+    """``rev_i_transferts_publics`` 2018 : barèmes 2018 × bénéficiaires DÉCLARÉS de s15, sans calage.
+
+    Mêmes règles que 2021 (:func:`ehcvm_2021.imputer_transferts_publics`) : PFSP (07) 36 000 FCFA × réceptions
+    plafonnées à 4 ; HIMO (06) 55 000 FCFA × durée en mois plafonnée à 6, montant plein à chaque participant
+    listé. Pas de COVID en 2018. Nourriture contre travail (04, 109 ménages) : indécidable faute de barème, exclu.
+    Les questions 2018 sont renommées aux noms 2021 (s15q03 → s15q07, s15q04__k → s15q08__k, s15q05 → s15q09,
+    s15q06a/b → s15q10a/b, unité « Jours » → « Jour ») et les codes aux codes 2021.
+    """
+    s15 = _s15_beneficiaires(dossier, demo)
+    renommage = {"s15q03": "s15q07", "s15q05": "s15q09", "s15q06a": "s15q10a", "s15q06b": "s15q10b",
+                 **{f"s15q04__{i}": f"s15q08__{i}" for i in range(4)}}
+    s15 = s15.drop(columns=["s15q07", "s15q09"], errors="ignore").rename(columns=renommage)
+    s15["s15q10b"] = s15["s15q10b"].astype("string").replace("Jours", "Jour")
+    s15["code"] = s15["code_2021"]
+    baremes = baremes_transferts_publics_2018().drop(columns="code_s15_2018")
+    return imputer_transferts_publics(s15, baremes, demo)
+
+
 def construire():
     """Construit le tableau individuel (lot 1 : identifiants/démographie, consommation, salariés/pensions,
     transferts privés reçus, chômage/inactif, propriétaire/loyers imputés, autoconsommation, indépendants,
     agricoles).
 
-    Transferts publics : colonne à NaN, aucun barème 2018 lu ; bénéficiaires déclarés par programme, sans montant :
-    :func:`beneficiaires_transferts_publics`.
+    Transferts publics : barèmes 2018 × bénéficiaires déclarés (:func:`transferts_publics`).
     """
     dossier = verifier()
     demo = demographie(dossier)
@@ -641,7 +672,7 @@ def construire():
     out["rev_i_independants_taxe"] = rev_i_independants_taxe
     out["rev_i_independants_Ntaxe"] = rev_i_independants_Ntaxe
     out["rev_i_agricoles"] = rev_i_agricoles
-    out["rev_i_transferts_publics"] = np.nan
+    out["rev_i_transferts_publics"], _ = transferts_publics(dossier, demo)
     return out[COLONNES_INC]
 
 

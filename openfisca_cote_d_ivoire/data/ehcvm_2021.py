@@ -755,8 +755,14 @@ def transferts_publics(dossier, demo):
 
     Rend ``(montants alignés sur demo, lignes s15 imputées avec leur code et leur montant de ménage)``.
     """
-    s15 = _s15_beneficiaires(dossier, demo)
-    baremes = baremes_transferts_publics().set_index("code_s15")
+    return imputer_transferts_publics(_s15_beneficiaires(dossier, demo), baremes_transferts_publics(), demo)
+
+
+def imputer_transferts_publics(s15, baremes, demo):
+    """Corps de :func:`transferts_publics`, partagé avec 2018 : ``s15`` aux noms de questions et aux codes 2021
+    (``code``, ``s15q07``, ``s15q08__0-3``, ``s15q09``, ``s15q10a/b`` avec l'unité « Jour »), ``baremes`` à
+    colonne ``code_s15`` en codes 2021. Mêmes règles d'unités et d'attribution."""
+    baremes = baremes.set_index("code_s15")
     imputes = baremes.index[baremes["traitement"] == "impute"]
     s15 = s15[s15["code"].isin(imputes)].copy()
 

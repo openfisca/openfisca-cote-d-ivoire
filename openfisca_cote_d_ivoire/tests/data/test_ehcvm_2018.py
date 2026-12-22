@@ -136,7 +136,7 @@ def test_schema_colonnes(df):
 
 
 def test_beneficiaires_transferts_publics_2018(df):
-    """s15 2018 : bénéficiaires déclarés par programme, SANS montant (aucun barème 2018 lu) ; 10 programmes
+    """s15 2018 : bénéficiaires déclarés par programme ; 10 programmes
     contrôlés par libellé, moustiquaire = code 10 en 2018 et 11 en 2021 ; lignes = décomptage direct de s15q02."""
     demo = ehcvm_2018.demographie(DOSSIER)
     benef = ehcvm_2018.beneficiaires_transferts_publics(DOSSIER, demo)
@@ -148,7 +148,20 @@ def test_beneficiaires_transferts_publics_2018(df):
     assert benef["lignes"].sum() == (brut["s15q02"] == "Oui").sum()
     assert (benef["individus_hors_perimetre"] == 0).all()
     assert (benef["menages_ponderes"] <= demo.drop_duplicates("hh_id")["pond_i"].sum()).all()
-    assert df["rev_i_transferts_publics"].isna().all()
+
+
+def test_transferts_publics_2018(df):
+    """rev_i_transferts_publics 2018 (barèmes 2018 × s15, sans calage) : seuls PFSP (07) et HIMO (06) imputés, en
+    codes 2021 ; conservation lignes s15 → individus ; 82 lignes, 2,70 Md pondérés (PFSP 1,99 Md sur 15 845 ménages
+    pondérés, contre 35 000 ménages retenus en mai 2018 : couverture ≈ 45 % ; HIMO 0,71 Md)."""
+    demo = ehcvm_2018.demographie(DOSSIER)
+    montants, lignes = ehcvm_2018.transferts_publics(DOSSIER, demo)
+    assert set(lignes["code"]) == {6, 7}
+    assert lignes.groupby("code").size().to_dict() == {6: 22, 7: 60}
+    assert abs(montants.sum() - lignes["montant"].sum()) < 1.0
+    assert (df["rev_i_transferts_publics"].to_numpy() == montants).all()
+    total = (df["rev_i_transferts_publics"] * df["pond_i"]).sum()
+    assert abs(total / 1e9 - 2.6974) < 1e-3
 
 
 def test_plafonds_par_conso(df):
