@@ -26,3 +26,6 @@ dist
 __pycache__
 *.egg-info
 .ruff_cache
+
+# pi : historique de saisie (personnel)
+.pi/ghost-autocomplete/
