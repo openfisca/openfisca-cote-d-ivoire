@@ -530,7 +530,7 @@ ehcvm_conso,Facture abonnement cable,Achat,25,Abonnement aux chaines de televisi
 ehcvm_conso,Recharge telephone mobile,Achat,24,Cartes prepayees ou abonnement telephone fixe ou mobile,exact,
 ehcvm_conso,Frais ent./rép. chaussures,Achat,12,"Frais de couture hommes, dames et enfants",proche,"Rattache a exp_cloth_coutures (reparations d'articles d'habillement), etendu aux chaussures faute de poste specifique."
 ehcvm_conso,Ampoules électriques,Achat,4,Ampoule ordinaire et neon,exact,
-ehcvm_conso,Lubrifiants,Achat,,,sans_equivalent,Lubrifiant pour vehicule classe par erreur en 'personal care' dans l'EHCVM ; pas de produit ENV correspondant.
+ehcvm_conso,Lubrifiants,Achat,32,Entretien et reparation de vehicule,proche,"Questionnaire EHCVM 2021, article 403 : huile moteur, huile de frein, liquide de batterie, graisses (le poste 'personal care' de ehcvm_conso est une erreur de classement). Rattache a l'entretien du vehicule (bien taxe au regime general) plutot qu'au carburant (prod 8, meme COICOP 07.2.2, mais regime propre aux carburants) ; decision du 22/12/2026."
 ehcvm_conso,Services rép./ent. trans. perso.,Achat,32,Entretien et reparation de vehicule,exact,
 ehcvm_conso,Transport inter-localité car,Achat,70,Voyages,proche,"Rattache a exp_voyage (deplacement interurbain), poste le plus proche."
 ehcvm_conso,Transport inter-localité traction animale,Achat,70,Voyages,proche,Idem Transport inter-localite car.
