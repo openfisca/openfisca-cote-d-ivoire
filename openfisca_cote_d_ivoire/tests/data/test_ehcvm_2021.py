@@ -209,3 +209,114 @@ def test_schema_colonnes_du_dta_oracle(df):
     numeriques = [c for c in oracle.columns if c not in ("hh_id", "pers_id")]
     for colonne in numeriques:
         assert pd.api.types.is_numeric_dtype(df[colonne]), colonne
+
+
+# --- Fichier produits (TaxeIneq_prdt_CIV) ------------------------------------------------------------------------
+
+ORACLE_PRDT = os.environ.get(
+    "OPENFISCA_COTE_D_IVOIRE_TAXINEQ_ORACLE_PRDT",
+    str(Path.home() / "Dropbox/Projet_Micro_Sim/resultats/TaxeIneq_prdt_CIV.dta"),
+)
+
+
+@pytest.fixture(scope="module")
+def demo_dossier():
+    dossier = ehcvm_2021.verifier()
+    return dossier, ehcvm_2021.demographie(dossier)
+
+
+@pytest.fixture(scope="module")
+def prdt(demo_dossier):
+    dossier, demo = demo_dossier
+    return ehcvm_2021.produits(dossier, demo)
+
+
+def test_correspondance_couvre_ehcvm_conso_et_s12(demo_dossier):
+    """Chaque couple (codpr, modep) de ehcvm_conso et chaque article de s12 a une ligne, une seule."""
+    dossier, _ = demo_dossier
+    corr = ehcvm_2021.correspondance()
+    assert not corr.duplicated(["source", "codpr", "modep"]).any()
+    conso = ehcvm_2021.table(dossier, "ehcvm_conso_civ2021", ["codpr", "modep"]).astype("string").drop_duplicates()
+    cc = corr[corr["source"] == "ehcvm_conso"]
+    m = conso.merge(cc, on=["codpr", "modep"], how="left", indicator=True)
+    assert (m["_merge"] == "both").all(), m.loc[m["_merge"] != "both", ["codpr", "modep"]].head()
+    s12 = ehcvm_2021.table(dossier, "s12_me_civ2021", ["s12q01"])["s12q01"].astype("string").dropna().unique()
+    assert set(s12) <= set(corr.loc[corr["source"] == "s12", "codpr"])
+    assert set(corr["methode"]) <= {"exact", "proche", "agrege", "coicop", "sans_equivalent"}
+    assert (corr["prod_id"].isna() == (corr["methode"] == "sans_equivalent")).all()
+
+
+def test_correspondance_prod_id_et_blocs_alimentaires():
+    """prod_id existants ; un aliment garde le même numéro M dans les trois blocs (achat, don, autoconsommation) ;
+    une justification qui cite « M<i> » pointe bien vers une variable en M<i> (garde contre la confusion entre
+    numéro M et prod_id, trouvée à la relecture : repas hors ménage rattachés à 119 « Pilon et mortier »)."""
+    corr = ehcvm_2021.correspondance()
+    variable = PRODUITS_ENV.set_index("prod_id")["variable"]
+    avec = corr.dropna(subset=["prod_id"])
+    assert avec["prod_id"].isin(variable.index).all()
+    var = avec["prod_id"].astype(int).map(variable)
+    blocs = {"Achat": "exp_food_M", "Don": "exp_food_gift_M", "Autoconso": "exp_autoconso_M"}
+    aliment = var.str.match(r"exp_(food|food_gift|autoconso)_M\d+$")
+    for modep, prefixe in blocs.items():
+        sel = aliment & (avec["modep"] == modep)
+        assert var[sel].str.startswith(prefixe).all(), modep
+    numero = var[aliment].str.extract(r"M(\d+)$")[0]
+    par_codpr = numero.groupby(avec.loc[aliment, "codpr"]).nunique()
+    assert (par_codpr == 1).all(), par_codpr[par_codpr > 1]
+    cite = avec["justification"].str.extract(r"\bM(\d+)\b")[0]
+    sel = cite.notna() & avec["source"].eq("ehcvm_conso")
+    assert (var[sel].str.extract(r"M(\d+)$")[0] == cite[sel]).all()
+
+
+PRODUITS_ENV = pd.read_csv(Path(ehcvm_2021.__file__).parent / "parametres" / "produits_env_2015.csv")
+
+
+def test_produits_schema_et_cles(prdt, df):
+    assert list(prdt.columns) == ["hh_id", "prod_id", "depense", "bien_durable"]
+    assert not prdt.duplicated(["hh_id", "prod_id"]).any()
+    assert prdt.notna().all().all()
+    assert (prdt["depense"] != 0).all()
+    assert prdt["prod_id"].between(1, 501).all()
+    assert set(prdt["hh_id"]) <= set(df["hh_id"])
+    assert prdt["hh_id"].nunique() == 12965
+    assert (prdt["bien_durable"] == prdt["prod_id"].between(75, 119)).all()
+
+
+def test_produits_conservation(prdt, demo_dossier):
+    """Le total pondéré est celui des lignes rattachées de ehcvm_conso (hors achats de durables) plus les achats
+    de moins d'un an de s12 : aucun montant perdu ni compté deux fois par la jointure."""
+    dossier, demo = demo_dossier
+    corr = ehcvm_2021.correspondance()
+    cc = corr[(corr["source"] == "ehcvm_conso") & corr["prod_id"].notna() & ~corr["prod_id"].between(75, 119)]
+    c = ehcvm_2021.table(dossier, "ehcvm_conso_civ2021", ["hhid", "codpr", "modep", "depan"])
+    c = c.assign(codpr=c["codpr"].astype("string"), modep=c["modep"].astype("string"))
+    attendu_conso = c.merge(cc[["codpr", "modep"]], on=["codpr", "modep"])["depan"].sum()
+    s12 = ehcvm_2021.table(dossier, "s12_me_civ2021", ["grappe", "menage", "vague", "s12q01", "s12q02", "s12q07",
+                                                        "s12q08"])
+    wel = ehcvm_2021.table(dossier, "ehcvm_welfare_civ2021", ["grappe", "menage", "vague"])
+    s12 = s12.merge(wel, on=["grappe", "menage", "vague"])
+    s12 = s12[(s12["s12q02"].astype("string") == "oui") & (s12["s12q07"] == 0)]
+    rattaches = set(corr.loc[(corr["source"] == "s12") & corr["prod_id"].notna(), "codpr"])
+    attendu_s12 = s12.loc[s12["s12q01"].astype("string").isin(rattaches), "s12q08"].sum()
+    assert prdt["depense"].sum() == pytest.approx(attendu_conso + attendu_s12, rel=1e-9)
+    assert prdt.loc[prdt["bien_durable"] == 1, "depense"].sum() == pytest.approx(attendu_s12, rel=1e-9)
+
+
+def test_produits_achats_durables_conso(demo_dossier, prdt):
+    dossier, demo = demo_dossier
+    autre = ehcvm_2021.produits(dossier, demo, achats_durables="conso")
+    hors = ~autre["prod_id"].between(75, 119)
+    assert autre.loc[hors, "depense"].sum() == pytest.approx(
+        prdt.loc[prdt["bien_durable"] == 0, "depense"].sum(), rel=1e-9)
+    with pytest.raises(ValueError):
+        ehcvm_2021.produits(dossier, demo, achats_durables="les_deux")
+
+
+@pytest.mark.skipif(not Path(ORACLE_PRDT).is_file(), reason="oracle TaxeIneq_prdt_CIV.dta absent")
+def test_produits_schema_du_dta_oracle(prdt):
+    """Mêmes 4 colonnes que l'oracle ENV 2015 (métadonnées seules)."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        lecteur = pd.read_stata(ORACLE_PRDT, iterator=True)
+        colonnes = list(lecteur.variable_labels())
+    assert set(prdt.columns) == set(colonnes)

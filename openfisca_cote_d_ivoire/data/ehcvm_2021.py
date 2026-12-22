@@ -706,3 +706,84 @@ def construire():
     out["rev_i_agricoles"] = rev_i_agricoles
     out["rev_i_transferts_publics"] = np.nan
     return out[COLONNES_INC]
+
+
+# --- Consommation par produit (``TaxeIneq_prdt_CIV``) -----------------------------------------------------------
+
+FICHIER_CORRESPONDANCE = "correspondance_ehcvm2021_env2015.csv"
+SOURCES_ACHATS_DURABLES = ("s12", "conso")
+DURABLES = (75, 119)  # exp_equip_K1..K45 de l'ENV 2015 (do-file 1d, l. 716)
+
+
+def correspondance():
+    """Table ``(source, codpr, modep) -> prod_id`` ENV 2015 (775 lignes, méthode et justification par ligne).
+
+    ``source`` = ``ehcvm_conso`` (codpr × modep de ``ehcvm_conso``) ou ``s12`` (articles de la section 12, biens
+    durables). ``prod_id`` vide = sans équivalent dans la nomenclature ENV 2015 (exclu du fichier produits ; voir
+    ``methode``/``justification``). Construite le 22/12/2026 (libellés relus ligne à ligne, trois rattachements
+    restaurant/alcool corrigés à la relecture) ; double codage non fait.
+    """
+    from importlib.resources import files
+
+    c = pd.read_csv(files("openfisca_cote_d_ivoire.data.parametres") / FICHIER_CORRESPONDANCE,
+                    dtype={"codpr": "string", "modep": "string"}, keep_default_na=False, na_values={"prod_id": [""]})
+    c["modep"] = c["modep"].replace("", pd.NA)
+    return c
+
+
+def produits(dossier, demo, achats_durables="s12"):
+    """``TaxeIneq_prdt_CIV`` : une ligne par ménage × ``prod_id`` ENV 2015 (``hh_id``, ``prod_id``, ``depense``,
+    ``bien_durable``), dépense annuelle en FCFA, lignes nulles retirées (comme l'ENV, do-file 1d l. 709).
+
+    Le ``prod_id`` ENV porte à la fois le produit et le mode d'acquisition pour l'alimentaire (achat
+    ``exp_food_M<i>``, don reçu ``exp_food_gift_M<i>``, autoconsommation ``exp_autoconso_M<i>``) : il est donné par
+    le couple ``(codpr, modep)`` de ``ehcvm_conso`` (``depan``, annuel). Les valeurs d'usage des biens durables
+    (``modep`` = « Valeur usage BD ») n'ont pas d'équivalent : l'ENV prend les achats.
+
+    ``achats_durables`` (achats de biens durables, ``prod_id`` 75-119) :
+
+    - ``"s12"`` (défaut, comme l'ENV : inventaire K, ``k4`` si ``k3`` = 1) : articles de la section 12 possédés
+      depuis moins d'un an (``s12q07`` = 0), valeur d'acquisition ``s12q08`` ; les achats de durables de
+      ``ehcvm_conso`` (lignes ``inclus`` = 0) sont alors écartés pour ne pas compter deux fois ;
+    - ``"conso"`` : achats des 12 derniers mois de ``ehcvm_conso`` (``inclus`` = 0, postes plus agrégés, montants
+      plus élevés : voiture 92,0 contre 79,5 Md, moto 108,8 contre 39,3, téléphone 66,5 contre 35,5, pondérés) ; s12
+      écartée.
+    """
+    if achats_durables not in SOURCES_ACHATS_DURABLES:
+        raise ValueError(f"achats_durables doit valoir {SOURCES_ACHATS_DURABLES}, pas {achats_durables!r}")
+    corr = correspondance()
+    durable = corr["prod_id"].between(*DURABLES)
+    menages = demo[["hhid", "hh_id"]].drop_duplicates("hhid")
+
+    conso = table(dossier, "ehcvm_conso_civ2021", ["hhid", "codpr", "modep", "inclus", "depan"])
+    conso = conso[conso["hhid"].isin(menages["hhid"])]
+    conso = conso.assign(codpr=conso["codpr"].astype("string"), modep=conso["modep"].astype("string"))
+    cc = corr[corr["source"] == "ehcvm_conso"]
+    if achats_durables == "s12":
+        cc = cc[~durable.loc[cc.index]]
+    lignes = [conso.merge(cc[["codpr", "modep", "prod_id"]], on=["codpr", "modep"], how="inner", validate="m:1")
+              [["hhid", "prod_id", "depan"]].rename(columns={"depan": "depense"})]
+
+    if achats_durables == "s12":
+        s12 = table(dossier, "s12_me_civ2021", ["grappe", "menage", "vague", "s12q01", "s12q02", "s12q07", "s12q08"])
+        wel = table(dossier, "ehcvm_welfare_civ2021", ["hhid", "grappe", "menage", "vague"])
+        s12 = s12.merge(wel, on=["grappe", "menage", "vague"], how="inner", validate="m:1")
+        s12 = s12[(s12["s12q02"].astype("string") == "oui") & (s12["s12q07"] == 0)]
+        s12 = s12.assign(codpr=s12["s12q01"].astype("string"))
+        cs = corr[corr["source"] == "s12"]
+        lignes.append(s12.merge(cs[["codpr", "prod_id"]], on="codpr", how="inner", validate="m:1")
+                      [["hhid", "prod_id", "s12q08"]].rename(columns={"s12q08": "depense"}))
+
+    p = pd.concat(lignes, ignore_index=True).dropna(subset=["prod_id"])
+    p = p.groupby(["hhid", "prod_id"], as_index=False)["depense"].sum()
+    p = p[p["depense"] != 0]
+    p = p.merge(menages, on="hhid", how="inner", validate="m:1")
+    p["prod_id"] = p["prod_id"].astype("int64")
+    p["bien_durable"] = p["prod_id"].between(*DURABLES).astype(float)
+    return p.sort_values(["hh_id", "prod_id"])[["hh_id", "prod_id", "depense", "bien_durable"]].reset_index(drop=True)
+
+
+def construire_produits(achats_durables="s12"):
+    """Fichier produits seul (``TaxeIneq_prdt_CIV``) depuis la collection."""
+    dossier = verifier()
+    return produits(dossier, demographie(dossier), achats_durables)
