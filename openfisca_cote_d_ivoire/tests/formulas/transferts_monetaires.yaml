@@ -1,0 +1,42 @@
+- name: PFSP en 2021, quatre trimestres et forfait de sortie ; FSS COVID-19
+  period: 2021
+  input:
+    household:
+      personnes_de_reference: [p1]
+      pfsp_beneficiaire: true
+      pfsp_sortie_dans_annee: true
+      soutien_covid_beneficiaire: true
+    persons:
+      p1:
+        thimo_jours_travailles: 130
+  output:
+    pfsp_transferts_trimestriels: 144000  # 4 × 36 000
+    pfsp_forfait_sortie: 72000
+    soutien_covid_transfert: 75000
+    transferts_monetaires_publics: 291000
+    thimo_remuneration: 325000  # 130 × 2 500
+
+- name: PFSP enrôlé en cours d'année (deux trimestres), non bénéficiaire du FSS
+  period: 2021
+  input:
+    household:
+      personnes_de_reference: [p1]
+      pfsp_beneficiaire: true
+      pfsp_nombre_trimestres: 2
+    persons:
+      p1: {}
+  output:
+    pfsp_transferts_trimestriels: 72000
+    pfsp_forfait_sortie: 0
+    soutien_covid_transfert: 0
+    transferts_monetaires_publics: 72000
+
+- name: Ménage non bénéficiaire
+  period: 2021
+  input:
+    household:
+      personnes_de_reference: [p1]
+    persons:
+      p1: {}
+  output:
+    transferts_monetaires_publics: 0
