@@ -16,7 +16,7 @@ from openfisca_cote_d_ivoire.data import ehcvm_2018, ehcvm_2021
 
 import pandas as pd
 
-REFERENCE = {'2018': {'inc_hash': 4266690994931738294,
+REFERENCE = {'2018': {'inc_hash': 9166794416083875148,  # 23/12, correction activ7j 2018 (était 4266690994931738294)
           'inc_lignes': 61116,
           'inc_nan': {'cov_i_cadre': 35798,
                       'cov_i_categorie_CGU': 61116,
@@ -36,7 +36,7 @@ REFERENCE = {'2018': {'inc_hash': 4266690994931738294,
                          'cov_i_chomage': 373176.75371456146,
                          'cov_i_classe_frequente': 19773654.47455883,
                          'cov_i_conso': 13231340579849.098,
-                         'cov_i_inactif': 10891219.910801888,
+                         'cov_i_inactif': 12641597.202357292,  # 23/12 : libellé 2018 « TF ne cherchant pas » (était 10891219.910801888)
                          'cov_i_lien_cm': 81983690.64153957,
                          'cov_i_no_mere': 31533773.718266487,
                          'cov_i_no_pere': 10469329.064695358,

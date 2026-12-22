@@ -214,7 +214,9 @@ def demographie(dossier):
     out["cov_i_chomage"] = np.where(hors_champ, np.nan,
                                      np.where(activ7j.isin(["Chomeur", "TF cherchant emploi"]), 1.0, 0.0))
     out["cov_i_inactif"] = np.where(hors_champ, np.nan,
-                                     np.where(activ7j.isin(["Inactif", "TF cherchant pas"]), 1.0, 0.0))
+                                     np.where(activ7j.isin(["Inactif", "TF ne cherchant pas"]), 1.0, 0.0))
+    # Libellé 2018 « TF ne cherchant pas » (2021 : « TF cherchant pas ») ; corrigé le 23/12/2026 (5 383 individus
+    # auparavant classés 0).
 
     for colonne in ["cov_i_categorie_CGU", "cov_i_secteur_calage", "cov_i_secteur_activite"]:
         out[colonne] = np.nan
