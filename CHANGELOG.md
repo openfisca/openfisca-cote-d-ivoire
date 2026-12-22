@@ -1,5 +1,17 @@
 # Changelog
 
+### 2.3.1
+
+* Évolution du système socio-fiscal (bornage d'une variable).
+* Zones impactées :
+  - `variables/prestations/prestations_en_espece.py`
+  - `parameters/prestations/soutien_covid_19/transfert_menage.yaml`
+  - `tests/formulas/transferts_monetaires.yaml`
+* Détails :
+  - `soutien_covid_transfert` bornée à 2020-2021 (`end = "2021-12-31"`) : le rapport d'activités du FSS COVID-19
+    (décembre 2021) ne documente de versements qu'en 2020 et 2021 ; nul à partir de 2022.
+  - THIMO : classement tranché, rémunération en revenu d'activité, hors `transferts_monetaires_publics`.
+
 ### 2.3.0
 
 * Évolution du système socio-fiscal (ajout de variables).

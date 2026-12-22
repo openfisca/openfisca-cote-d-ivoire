@@ -8,8 +8,8 @@ metadata:
     Fonds créé par l'ordonnance n° 2020-382 du 15 avril 2020 ; le montant est fixé par son comité de gestion, pas
     par l'ordonnance. 2020 : 3 versements mensuels de 25 000 F (75 000 F au total) ; 2021 : 75 000 F versés en
     une fois (136 810 ménages). Les bénéficiaires des filets sociaux productifs sont exclus. Fin du dispositif non
-    datée sur pièce : valeur laissée ouverte.
-    Aucune variable du modèle n'utilise encore ce paramètre.
+    datée sur pièce : aucun versement documenté après 2021 ; la variable `soutien_covid_transfert` est bornée
+    à 2020-2021 (`end`), la valeur du paramètre reste ouverte.
 values:
   2020-05-01:
     value: 75000

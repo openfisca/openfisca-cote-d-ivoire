@@ -71,7 +71,9 @@ class soutien_covid_transfert(Variable):
     entity = Household
     definition_period = YEAR
     label = "Transfert d'urgence du Fonds spécial de solidarité COVID-19 reçu dans l'année"
+    reference = "Rapport d'activités du FSS COVID-19, décembre 2021 : versements en 2020 et 2021 seulement"
     unit = "currency"
+    end = "2021-12-31"
 
     def formula_2020_01_01(household, period, parameters):
         p = parameters(period).prestations.soutien_covid_19
@@ -102,7 +104,7 @@ class transferts_monetaires_publics(Variable):
     entity = Household
     definition_period = YEAR
     label = "Transferts monétaires publics aux ménages (PFSP, FSS COVID-19)"
-    reference = "THIMO exclus : rémunération d'un travail, classement CEQ à trancher"
+    reference = "THIMO exclus : rémunération d'un travail, classée en revenu d'activité"
     unit = "currency"
 
     def formula(household, period):
