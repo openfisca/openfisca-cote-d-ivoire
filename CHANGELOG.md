@@ -1,6 +1,6 @@
 # Changelog
 
-### 1.8.1
+### 2.0.1
 
 * Amélioration de la documentation des paramètres.
 * Zones impactées :
@@ -11,6 +11,18 @@
     circulaire des douanes n° 66 du 30 avril 1970) au lieu du 1er janvier 1950 conventionnel.
   - Eau : tarifs par tranche datés du 9 janvier 1995 (décret n° 94-657, JO du 5 janvier 1995) au lieu du
     1er janvier 1950 conventionnel. Clé `attestee_le` retirée des deux paramètres.
+
+### 2.0.0
+
+* Évolution technique (incompatible).
+* Détails :
+  - Le modèle ne charge plus de données d'enquête : retrait de `input_data_builder`, `survey_scenarios`, des tests
+    qui les utilisaient (`test_add_ceq_framework`, `test_aggregates`, `test_aggregates_bis`,
+    `test_analyse_preliminaire`, `test_survey_scenario_from_stata_data`), de `aggregates.csv` et de l'extra `survey`.
+  - La préparation des données d'enquête (ENV 2015, EHCVM 2018 et 2021) vit désormais dans
+    [openfisca-ceq-afrique-ouest](https://github.com/openfisca/openfisca-ceq-afrique-ouest)
+    (`openfisca_ceq_afrique_ouest.data.env_2015`, `openfisca_ceq_afrique_ouest.data.ehcvm`).
+  - Paramètre `coicop` de `CountryTaxBenefitSystem` sans effet (défaut `False`, avertissement de dépréciation si `True`) : le crochet importait un module retiré d'openfisca-ceq >= 3 et ne faisait plus rien ; les variables COICOP sont ajoutées par openfisca-ceq-afrique-ouest. Extra `ceq` retiré.
 
 ### 1.8.0
 
