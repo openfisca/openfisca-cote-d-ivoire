@@ -1,0 +1,776 @@
+source,codpr,modep,prod_id,label_env,methode,justification
+ehcvm_conso,Riz local gros grain,Achat,120,Riz local,agrege,Regroupe avec riz local long grain sous M1 Riz local (ENV ne distingue pas gros/long grain).
+ehcvm_conso,Riz local gros grain,Autoconso,375,Riz local,agrege,Regroupe avec riz local long grain sous M1 Riz local (ENV ne distingue pas gros/long grain).
+ehcvm_conso,Riz local gros grain,Don,248,Riz local,agrege,Regroupe avec riz local long grain sous M1 Riz local (ENV ne distingue pas gros/long grain).
+ehcvm_conso,Riz local long grain,Achat,120,Riz local,agrege,Idem riz local gros grain -> M1.
+ehcvm_conso,Riz local long grain,Autoconso,375,Riz local,agrege,Idem riz local gros grain -> M1.
+ehcvm_conso,Riz local long grain,Don,248,Riz local,agrege,Idem riz local gros grain -> M1.
+ehcvm_conso,Riz importé populaire (dénicachia),Achat,207,Riz importe denicachia,exact,Correspond a M88 Riz importe denicachia.
+ehcvm_conso,Riz importé populaire (dénicachia),Don,335,Riz importe denicachia,exact,Correspond a M88 Riz importe denicachia.
+ehcvm_conso,Riz importé de luxe long grain,Achat,208,Riz importe de luxe,exact,Correspond a M89 Riz importe de luxe.
+ehcvm_conso,Riz importé de luxe long grain,Don,336,Riz importe de luxe,exact,Correspond a M89 Riz importe de luxe.
+ehcvm_conso,Maïs en épi,Achat,121,Mais en epis,exact,
+ehcvm_conso,Maïs en épi,Autoconso,376,Mais en epis,exact,
+ehcvm_conso,Maïs en épi,Don,249,Mais en epis,exact,
+ehcvm_conso,Maïs séché en grain (exclu maïs pop corn),Achat,122,"Mais e, grain",exact,
+ehcvm_conso,Maïs séché en grain (exclu maïs pop corn),Autoconso,377,"Mais e, grain",exact,
+ehcvm_conso,Maïs séché en grain (exclu maïs pop corn),Don,250,"Mais e, grain",exact,
+ehcvm_conso,Mil,Achat,124,Mil en grain,exact,
+ehcvm_conso,Mil,Autoconso,379,Mil en grain,exact,
+ehcvm_conso,Mil,Don,252,Mil en grain,exact,
+ehcvm_conso,Sorgho,Achat,126,Sorgho en grain,exact,
+ehcvm_conso,Sorgho,Autoconso,381,Sorgho en grain,exact,
+ehcvm_conso,Sorgho,Don,254,Sorgho en grain,exact,
+ehcvm_conso,Fonio,Achat,128,Fonio en grain,exact,
+ehcvm_conso,Fonio,Autoconso,383,Fonio en grain,exact,
+ehcvm_conso,Fonio,Don,256,Fonio en grain,exact,
+ehcvm_conso,Autres céréales en grain (à préciser) inclus maïs pop corn,Achat,122,"Mais e, grain",proche,"Pas de poste 'autres cereales' dans l'ENV ; rattache a M3 Mais en grain, meme regime (exonere/equipements)."
+ehcvm_conso,Autres céréales en grain (à préciser) inclus maïs pop corn,Autoconso,377,"Mais e, grain",proche,"Pas de poste 'autres cereales' dans l'ENV ; rattache a M3 Mais en grain, meme regime (exonere/equipements)."
+ehcvm_conso,Autres céréales en grain (à préciser) inclus maïs pop corn,Don,250,"Mais e, grain",proche,"Pas de poste 'autres cereales' dans l'ENV ; rattache a M3 Mais en grain, meme regime (exonere/equipements)."
+ehcvm_conso,Farine de maïs,Achat,123,Farine de mais,exact,
+ehcvm_conso,Farine de maïs,Autoconso,378,Farine de mais,exact,
+ehcvm_conso,Farine de maïs,Don,251,Farine de mais,exact,
+ehcvm_conso,Semoule de mais,Achat,123,Farine de mais,proche,"Semoule rattachee a M4 Farine de mais, meme code COICOP farines/semoules/cereales."
+ehcvm_conso,Semoule de mais,Autoconso,378,Farine de mais,proche,"Semoule rattachee a M4 Farine de mais, meme code COICOP farines/semoules/cereales."
+ehcvm_conso,Semoule de mais,Don,251,Farine de mais,proche,"Semoule rattachee a M4 Farine de mais, meme code COICOP farines/semoules/cereales."
+ehcvm_conso,Farine de mil,Achat,125,Farine de mil,exact,
+ehcvm_conso,Farine de mil,Autoconso,380,Farine de mil,exact,
+ehcvm_conso,Farine de mil,Don,253,Farine de mil,exact,
+ehcvm_conso,Semoule de mil,Achat,125,Farine de mil,proche,Meme code COICOP que M6 Farine de mil.
+ehcvm_conso,Semoule de mil,Autoconso,380,Farine de mil,proche,Meme code COICOP que M6 Farine de mil.
+ehcvm_conso,Semoule de mil,Don,253,Farine de mil,proche,Meme code COICOP que M6 Farine de mil.
+ehcvm_conso,Farine de blé local ou importé,Achat,211,farine de ble,exact,
+ehcvm_conso,Farine de blé local ou importé,Don,339,farine de ble,exact,
+ehcvm_conso,Couscous de blé,Achat,211,farine de ble,proche,Meme code COICOP 01.1.1.4.1 que M92 farine de ble ; pas de poste couscous.
+ehcvm_conso,Couscous de blé,Don,339,farine de ble,proche,Meme code COICOP 01.1.1.4.1 que M92 farine de ble ; pas de poste couscous.
+ehcvm_conso,Pâtes alimentaires,Achat,210,Pate alimentaire,exact,
+ehcvm_conso,Pâtes alimentaires,Don,338,Pate alimentaire,exact,
+ehcvm_conso,Pain moderne,Achat,209,Pain,agrege,ENV n'a qu'un seul poste Pain (M90) ; regroupe moderne/traditionnel/sucre.
+ehcvm_conso,Pain moderne,Autoconso,464,Pain,agrege,ENV n'a qu'un seul poste Pain (M90) ; regroupe moderne/traditionnel/sucre.
+ehcvm_conso,Pain moderne,Don,337,Pain,agrege,ENV n'a qu'un seul poste Pain (M90) ; regroupe moderne/traditionnel/sucre.
+ehcvm_conso,Pain traditionnel,Achat,209,Pain,agrege,Cf. Pain moderne -> M90.
+ehcvm_conso,Pain traditionnel,Autoconso,464,Pain,agrege,Cf. Pain moderne -> M90.
+ehcvm_conso,Pain traditionnel,Don,337,Pain,agrege,Cf. Pain moderne -> M90.
+ehcvm_conso,Croissants,Achat,213,Biscuit et patisserie,proche,"Rattache a M94 Biscuit et patisserie, meme code COICOP 01.1.1.3.2."
+ehcvm_conso,Croissants,Autoconso,468,Biscuit et patisserie,proche,"Rattache a M94 Biscuit et patisserie, meme code COICOP 01.1.1.3.2."
+ehcvm_conso,Croissants,Don,341,Biscuit et patisserie,proche,"Rattache a M94 Biscuit et patisserie, meme code COICOP 01.1.1.3.2."
+ehcvm_conso,Biscuits,Achat,213,Biscuit et patisserie,agrege,Regroupe avec gateaux/beignets sous M94 Biscuit et patisserie.
+ehcvm_conso,Biscuits,Autoconso,468,Biscuit et patisserie,agrege,Regroupe avec gateaux/beignets sous M94 Biscuit et patisserie.
+ehcvm_conso,Biscuits,Don,341,Biscuit et patisserie,agrege,Regroupe avec gateaux/beignets sous M94 Biscuit et patisserie.
+ehcvm_conso,Gâteaux,Achat,213,Biscuit et patisserie,agrege,Cf. Biscuits.
+ehcvm_conso,Gâteaux,Autoconso,468,Biscuit et patisserie,agrege,Cf. Biscuits.
+ehcvm_conso,Gâteaux,Don,341,Biscuit et patisserie,agrege,Cf. Biscuits.
+ehcvm_conso,"Beignets, galettes",Achat,213,Biscuit et patisserie,agrege,"Patisserie locale rattachee a M94, meme code COICOP."
+ehcvm_conso,"Beignets, galettes",Autoconso,468,Biscuit et patisserie,agrege,"Patisserie locale rattachee a M94, meme code COICOP."
+ehcvm_conso,"Beignets, galettes",Don,341,Biscuit et patisserie,agrege,"Patisserie locale rattachee a M94, meme code COICOP."
+ehcvm_conso,Viande de bœuf,Achat,181,Viande de bœuf,exact,
+ehcvm_conso,Viande de bœuf,Autoconso,436,Viande de bœuf,exact,
+ehcvm_conso,Viande de bœuf,Don,309,Viande de bœuf,exact,
+ehcvm_conso,Viande de mouton,Achat,182,Viande de mouton,exact,
+ehcvm_conso,Viande de mouton,Autoconso,437,Viande de mouton,exact,
+ehcvm_conso,Viande de mouton,Don,310,Viande de mouton,exact,
+ehcvm_conso,Viande de chèvre,Achat,182,Viande de mouton,proche,Pas de poste chevre separe ; meme code COICOP 01.1.2 (petits ruminants) que M63 mouton.
+ehcvm_conso,Viande de chèvre,Autoconso,437,Viande de mouton,proche,Pas de poste chevre separe ; meme code COICOP 01.1.2 (petits ruminants) que M63 mouton.
+ehcvm_conso,Viande de chèvre,Don,310,Viande de mouton,proche,Pas de poste chevre separe ; meme code COICOP 01.1.2 (petits ruminants) que M63 mouton.
+ehcvm_conso,"Autres abats (foie, rognon, tête, patte, cou, gorge, os, testicule, queue, peau, etc.)",Achat,185,Abats,exact,
+ehcvm_conso,"Autres abats (foie, rognon, tête, patte, cou, gorge, os, testicule, queue, peau, etc.)",Autoconso,440,Abats,exact,
+ehcvm_conso,"Autres abats (foie, rognon, tête, patte, cou, gorge, os, testicule, queue, peau, etc.)",Don,313,Abats,exact,
+ehcvm_conso,Viande de porc,Achat,183,Viande de porc,exact,
+ehcvm_conso,Viande de porc,Autoconso,438,Viande de porc,exact,
+ehcvm_conso,Viande de porc,Don,311,Viande de porc,exact,
+ehcvm_conso,Poulet sur pied,Achat,184,Viande de volaille,agrege,Regroupe avec viande de poulet/autres volailles sous M65 Viande de volaille.
+ehcvm_conso,Poulet sur pied,Autoconso,439,Viande de volaille,agrege,Regroupe avec viande de poulet/autres volailles sous M65 Viande de volaille.
+ehcvm_conso,Poulet sur pied,Don,312,Viande de volaille,agrege,Regroupe avec viande de poulet/autres volailles sous M65 Viande de volaille.
+ehcvm_conso,Viande de poulet,Achat,184,Viande de volaille,agrege,Cf. Poulet sur pied.
+ehcvm_conso,Viande de poulet,Autoconso,439,Viande de volaille,agrege,Cf. Poulet sur pied.
+ehcvm_conso,Viande de poulet,Don,312,Viande de volaille,agrege,Cf. Poulet sur pied.
+ehcvm_conso,"Viande d'autres volailles domestiques (pintade, canard, dindon; caille, pigeon…)",Achat,184,Viande de volaille,agrege,Memes code COICOP volaille que M65.
+ehcvm_conso,"Viande d'autres volailles domestiques (pintade, canard, dindon; caille, pigeon…)",Autoconso,439,Viande de volaille,agrege,Memes code COICOP volaille que M65.
+ehcvm_conso,"Viande d'autres volailles domestiques (pintade, canard, dindon; caille, pigeon…)",Don,312,Viande de volaille,agrege,Memes code COICOP volaille que M65.
+ehcvm_conso,"Charcuterie (jambon, saucisson), conserves de viandes",Achat,234,Conserve de viande,proche,"Rattache a M115 Conserve de viande, meme code COICOP charcuterie/conserves 01.1.2.4.6."
+ehcvm_conso,"Charcuterie (jambon, saucisson), conserves de viandes",Don,362,Conserve de viande,proche,"Rattache a M115 Conserve de viande, meme code COICOP charcuterie/conserves 01.1.2.4.6."
+ehcvm_conso,"Viande séchée (boeuf, mouton, chameau, etc.)",Achat,181,Viande de bœuf,proche,Pas de poste viande sechee ; rattache a M62 Viande de boeuf (meme code COICOP viande 01.1.2).
+ehcvm_conso,"Viande séchée (boeuf, mouton, chameau, etc.)",Autoconso,436,Viande de bœuf,proche,Pas de poste viande sechee ; rattache a M62 Viande de boeuf (meme code COICOP viande 01.1.2).
+ehcvm_conso,"Viande séchée (boeuf, mouton, chameau, etc.)",Don,309,Viande de bœuf,proche,Pas de poste viande sechee ; rattache a M62 Viande de boeuf (meme code COICOP viande 01.1.2).
+ehcvm_conso,Gibiers (viande de brousse),Achat,189,Viande de brousse,exact,
+ehcvm_conso,Gibiers (viande de brousse),Autoconso,444,Viande de brousse,exact,
+ehcvm_conso,Gibiers (viande de brousse),Don,317,Viande de brousse,exact,
+ehcvm_conso,"Autres viandes n.d.a. ( à préciser lapin, grenouille, etc)",Achat,189,Viande de brousse,proche,"Rattache a M70 Viande de brousse, meme code COICOP gibier/autres viandes."
+ehcvm_conso,"Autres viandes n.d.a. ( à préciser lapin, grenouille, etc)",Autoconso,444,Viande de brousse,proche,"Rattache a M70 Viande de brousse, meme code COICOP gibier/autres viandes."
+ehcvm_conso,"Autres viandes n.d.a. ( à préciser lapin, grenouille, etc)",Don,317,Viande de brousse,proche,"Rattache a M70 Viande de brousse, meme code COICOP gibier/autres viandes."
+ehcvm_conso,Poisson frais Appolo,Achat,186,poisson frais Appolo,exact,
+ehcvm_conso,Poisson frais Appolo,Autoconso,441,poisson frais Appolo,exact,
+ehcvm_conso,Poisson frais Appolo,Don,314,poisson frais Appolo,exact,
+ehcvm_conso,Carpe blanche,Achat,186,poisson frais Appolo,proche,"Pas de poste carpe blanche ; rattache au poisson frais generique M67 Appolo, meme code COICOP poisson frais 01.1.3.1.1."
+ehcvm_conso,Carpe blanche,Autoconso,441,poisson frais Appolo,proche,"Pas de poste carpe blanche ; rattache au poisson frais generique M67 Appolo, meme code COICOP poisson frais 01.1.3.1.1."
+ehcvm_conso,Carpe blanche,Don,314,poisson frais Appolo,proche,"Pas de poste carpe blanche ; rattache au poisson frais generique M67 Appolo, meme code COICOP poisson frais 01.1.3.1.1."
+ehcvm_conso,Poisson frais Carpe rouge,Achat,203,Poisson frais carpe rouge,exact,
+ehcvm_conso,Poisson frais Carpe rouge,Autoconso,458,Poisson frais carpe rouge,exact,
+ehcvm_conso,Poisson frais Carpe rouge,Don,331,Poisson frais carpe rouge,exact,
+ehcvm_conso,Poisson frais Capitaine,Achat,201,Poisson frais capitaine,exact,
+ehcvm_conso,Poisson frais Capitaine,Autoconso,456,Poisson frais capitaine,exact,
+ehcvm_conso,Poisson frais Capitaine,Don,329,Poisson frais capitaine,exact,
+ehcvm_conso,Poisson fumé Hareng (Mangni),Achat,187,Poisson fume Hareng,exact,
+ehcvm_conso,Poisson fumé Hareng (Mangni),Autoconso,442,Poisson fume Hareng,exact,
+ehcvm_conso,Poisson fumé Hareng (Mangni),Don,315,Poisson fume Hareng,exact,
+ehcvm_conso,Poisson fumé Maquereau,Achat,205,Maquereau fume,exact,
+ehcvm_conso,Poisson fumé Maquereau,Autoconso,460,Maquereau fume,exact,
+ehcvm_conso,Poisson fumé Maquereau,Don,333,Maquereau fume,exact,
+ehcvm_conso,Sardinelles fumées,Achat,205,Maquereau fume,proche,"Pas de poste sardinelle ; rattache a M86 Maquereau fume, meme code COICOP poisson fume 01.1.3.2.1."
+ehcvm_conso,Sardinelles fumées,Autoconso,460,Maquereau fume,proche,"Pas de poste sardinelle ; rattache a M86 Maquereau fume, meme code COICOP poisson fume 01.1.3.2.1."
+ehcvm_conso,Sardinelles fumées,Don,333,Maquereau fume,proche,"Pas de poste sardinelle ; rattache a M86 Maquereau fume, meme code COICOP poisson fume 01.1.3.2.1."
+ehcvm_conso,Crabes,Achat,206,Crabes,exact,
+ehcvm_conso,Crabes,Autoconso,461,Crabes,exact,
+ehcvm_conso,Crabes,Don,334,Crabes,exact,
+ehcvm_conso,Crevettes fraiches,Achat,220,Crevettes,exact,
+ehcvm_conso,Crevettes fraiches,Autoconso,475,Crevettes,exact,
+ehcvm_conso,Crevettes fraiches,Don,348,Crevettes,exact,
+ehcvm_conso,Crevettes séchées,Achat,220,Crevettes,proche,Meme code COICOP crustaces/mollusques 01.1.3.1.2 que M101 Crevettes.
+ehcvm_conso,Crevettes séchées,Autoconso,475,Crevettes,proche,Meme code COICOP crustaces/mollusques 01.1.3.1.2 que M101 Crevettes.
+ehcvm_conso,Crevettes séchées,Don,348,Crevettes,proche,Meme code COICOP crustaces/mollusques 01.1.3.1.2 que M101 Crevettes.
+ehcvm_conso,Autres fruits de mer (écrevisse…),Achat,206,Crabes,proche,"Rattache a M87 Crabes, meme code COICOP crustaces/mollusques."
+ehcvm_conso,Autres fruits de mer (écrevisse…),Autoconso,461,Crabes,proche,"Rattache a M87 Crabes, meme code COICOP crustaces/mollusques."
+ehcvm_conso,Autres fruits de mer (écrevisse…),Don,334,Crabes,proche,"Rattache a M87 Crabes, meme code COICOP crustaces/mollusques."
+ehcvm_conso,Conserves de poisson,Achat,233,Boite de sardine,proche,"Rattache a M114 Boite de sardine, meme code COICOP poisson en conserve 01.1.3.2.1."
+ehcvm_conso,Conserves de poisson,Don,361,Boite de sardine,proche,"Rattache a M114 Boite de sardine, meme code COICOP poisson en conserve 01.1.3.2.1."
+ehcvm_conso,Lait frais de vache,Achat,191,Lait frais,exact,
+ehcvm_conso,Lait frais de vache,Autoconso,446,Lait frais,exact,
+ehcvm_conso,Lait frais de vache,Don,319,Lait frais,exact,
+ehcvm_conso,"Lait caillé, yaourt, dèguê",Achat,217,Yogourt,proche,"Rattache a M98 Yogourt, meme code COICOP laits fermentes."
+ehcvm_conso,"Lait caillé, yaourt, dèguê",Autoconso,472,Yogourt,proche,"Rattache a M98 Yogourt, meme code COICOP laits fermentes."
+ehcvm_conso,"Lait caillé, yaourt, dèguê",Don,345,Yogourt,proche,"Rattache a M98 Yogourt, meme code COICOP laits fermentes."
+ehcvm_conso,Lait concentré sucré,Achat,215,Lait conc. Sucre,exact,
+ehcvm_conso,Lait concentré sucré,Don,343,Lait conc. Sucre,exact,
+ehcvm_conso,Lait concentré non-sucré,Achat,216,Lait conc. Non sucre,exact,
+ehcvm_conso,Lait concentré non-sucré,Don,344,Lait conc. Non sucre,exact,
+ehcvm_conso,Lait en poudre,Achat,214,Lait en poudre,exact,
+ehcvm_conso,Lait en poudre,Autoconso,469,Lait en poudre,exact,
+ehcvm_conso,Lait en poudre,Don,342,Lait en poudre,exact,
+ehcvm_conso,Fromage,Achat,219,Fromage,exact,
+ehcvm_conso,Fromage,Don,347,Fromage,exact,
+ehcvm_conso,Lait et farines pour bébé,Achat,244,Lait infantile,proche,"Rattache a M125 Lait infantile (dominante lait), meme code COICOP 01.1.4."
+ehcvm_conso,Lait et farines pour bébé,Don,372,Lait infantile,proche,"Rattache a M125 Lait infantile (dominante lait), meme code COICOP 01.1.4."
+ehcvm_conso,"Autres produits laitiers (crème fraiche, creme glâcée...)",Achat,219,Fromage,proche,"Rattache a M100 Fromage, meme code COICOP produits laitiers 01.1.4."
+ehcvm_conso,"Autres produits laitiers (crème fraiche, creme glâcée...)",Don,347,Fromage,proche,"Rattache a M100 Fromage, meme code COICOP produits laitiers 01.1.4."
+ehcvm_conso,Œufs,Achat,190,Œuf,exact,
+ehcvm_conso,Œufs,Autoconso,445,Œuf,exact,
+ehcvm_conso,Œufs,Don,318,Œuf,exact,
+ehcvm_conso,Beurre et Margarine,Achat,227,Margarine,proche,"Rattache a M108 Margarine (regime fiscal identique a Beurre de karite M99 d'ailleurs), poste generique beurre/margarine."
+ehcvm_conso,Beurre et Margarine,Autoconso,482,Margarine,proche,"Rattache a M108 Margarine (regime fiscal identique a Beurre de karite M99 d'ailleurs), poste generique beurre/margarine."
+ehcvm_conso,Beurre et Margarine,Don,355,Margarine,proche,"Rattache a M108 Margarine (regime fiscal identique a Beurre de karite M99 d'ailleurs), poste generique beurre/margarine."
+ehcvm_conso,Beurre de karité,Achat,218,Beurre de karite,exact,
+ehcvm_conso,Beurre de karité,Autoconso,473,Beurre de karite,exact,
+ehcvm_conso,Beurre de karité,Don,346,Beurre de karite,exact,
+ehcvm_conso,Huile de palme rouge,Achat,148,Huile de palm trad.,proche,Huile de palme artisanale rouge rattachee a M29 Huile de palm trad.
+ehcvm_conso,Huile de palme rouge,Autoconso,403,Huile de palm trad.,proche,Huile de palme artisanale rouge rattachee a M29 Huile de palm trad.
+ehcvm_conso,Huile de palme rouge,Don,276,Huile de palm trad.,proche,Huile de palme artisanale rouge rattachee a M29 Huile de palm trad.
+ehcvm_conso,Huile d'arachide raffinée,Achat,224,Huile raffinee,proche,"Rattache a M105 Huile raffinee (poste generique huile raffinee), meme code COICOP 01.1.5.2.1."
+ehcvm_conso,Huile d'arachide raffinée,Autoconso,479,Huile raffinee,proche,"Rattache a M105 Huile raffinee (poste generique huile raffinee), meme code COICOP 01.1.5.2.1."
+ehcvm_conso,Huile d'arachide raffinée,Don,352,Huile raffinee,proche,"Rattache a M105 Huile raffinee (poste generique huile raffinee), meme code COICOP 01.1.5.2.1."
+ehcvm_conso,Huile de coton,Achat,224,Huile raffinee,proche,Idem Huile d'arachide raffinee -> M105.
+ehcvm_conso,Huile de coton,Don,352,Huile raffinee,proche,Idem Huile d'arachide raffinee -> M105.
+ehcvm_conso,Huile de palme raffinée,Achat,224,Huile raffinee,proche,"Rattache a M105 Huile raffinee, meme code COICOP."
+ehcvm_conso,Huile de palme raffinée,Autoconso,479,Huile raffinee,proche,"Rattache a M105 Huile raffinee, meme code COICOP."
+ehcvm_conso,Huile de palme raffinée,Don,352,Huile raffinee,proche,"Rattache a M105 Huile raffinee, meme code COICOP."
+ehcvm_conso,Noix de palme( graine de palme),Achat,147,Nois de palme,exact,
+ehcvm_conso,Noix de palme( graine de palme),Autoconso,402,Nois de palme,exact,
+ehcvm_conso,Noix de palme( graine de palme),Don,275,Nois de palme,exact,
+ehcvm_conso,"Autres huiles n.d.a. (maïs, huile palmiste, etc.)",Achat,224,Huile raffinee,proche,Rattache au poste generique M105 Huile raffinee.
+ehcvm_conso,"Autres huiles n.d.a. (maïs, huile palmiste, etc.)",Autoconso,479,Huile raffinee,proche,Rattache au poste generique M105 Huile raffinee.
+ehcvm_conso,"Autres huiles n.d.a. (maïs, huile palmiste, etc.)",Don,352,Huile raffinee,proche,Rattache au poste generique M105 Huile raffinee.
+ehcvm_conso,Mangue,Achat,178,Mangue,exact,
+ehcvm_conso,Mangue,Autoconso,433,Mangue,exact,
+ehcvm_conso,Mangue,Don,306,Mangue,exact,
+ehcvm_conso,Ananas,Achat,171,Ananas,exact,
+ehcvm_conso,Ananas,Autoconso,426,Ananas,exact,
+ehcvm_conso,Ananas,Don,299,Ananas,exact,
+ehcvm_conso,Orange,Achat,173,Orange,exact,
+ehcvm_conso,Orange,Autoconso,428,Orange,exact,
+ehcvm_conso,Orange,Don,301,Orange,exact,
+ehcvm_conso,Citron,Achat,176,Citron,exact,
+ehcvm_conso,Citron,Autoconso,431,Citron,exact,
+ehcvm_conso,Citron,Don,304,Citron,exact,
+ehcvm_conso,"Autres agrumes (mandarine, pamplemousse, etc.)",Achat,174,Mandarine,agrege,Regroupe mandarine (M55) et pamplemousse (M56) ; M55 retenu comme representant.
+ehcvm_conso,"Autres agrumes (mandarine, pamplemousse, etc.)",Autoconso,429,Mandarine,agrege,Regroupe mandarine (M55) et pamplemousse (M56) ; M55 retenu comme representant.
+ehcvm_conso,"Autres agrumes (mandarine, pamplemousse, etc.)",Don,302,Mandarine,agrege,Regroupe mandarine (M55) et pamplemousse (M56) ; M55 retenu comme representant.
+ehcvm_conso,Banane douce,Achat,172,Banane douce,exact,
+ehcvm_conso,Banane douce,Autoconso,427,Banane douce,exact,
+ehcvm_conso,Banane douce,Don,300,Banane douce,exact,
+ehcvm_conso,Avocat,Achat,177,Avocat,exact,
+ehcvm_conso,Avocat,Autoconso,432,Avocat,exact,
+ehcvm_conso,Avocat,Don,305,Avocat,exact,
+ehcvm_conso,Pastèque,Achat,178,Mangue,coicop,"Pas de poste pasteque ; rattache au code COICOP 'Fruits frais' 01.1.6.1.1 via M59 Mangue (meme regime exonere, part_importation proche)."
+ehcvm_conso,Pastèque,Autoconso,433,Mangue,coicop,"Pas de poste pasteque ; rattache au code COICOP 'Fruits frais' 01.1.6.1.1 via M59 Mangue (meme regime exonere, part_importation proche)."
+ehcvm_conso,Pastèque,Don,306,Mangue,coicop,"Pas de poste pasteque ; rattache au code COICOP 'Fruits frais' 01.1.6.1.1 via M59 Mangue (meme regime exonere, part_importation proche)."
+ehcvm_conso,Melon,Achat,178,Mangue,coicop,"Idem Pasteque -> code COICOP Fruits frais, rattache a M59."
+ehcvm_conso,Melon,Autoconso,433,Mangue,coicop,"Idem Pasteque -> code COICOP Fruits frais, rattache a M59."
+ehcvm_conso,Melon,Don,306,Mangue,coicop,"Idem Pasteque -> code COICOP Fruits frais, rattache a M59."
+ehcvm_conso,Dattes,Achat,165,Noix de cajou,coicop,"Fruit seche ; rattache au code COICOP 'Fruits surgeles, apertises ou secs' 01.1.6.2.1 via M46 Noix de cajou."
+ehcvm_conso,Dattes,Autoconso,420,Noix de cajou,coicop,"Fruit seche ; rattache au code COICOP 'Fruits surgeles, apertises ou secs' 01.1.6.2.1 via M46 Noix de cajou."
+ehcvm_conso,Dattes,Don,293,Noix de cajou,coicop,"Fruit seche ; rattache au code COICOP 'Fruits surgeles, apertises ou secs' 01.1.6.2.1 via M46 Noix de cajou."
+ehcvm_conso,Noix de coco,Achat,165,Noix de cajou,coicop,Meme code COICOP fruits secs que Dattes -> M46.
+ehcvm_conso,Noix de coco,Autoconso,420,Noix de cajou,coicop,Meme code COICOP fruits secs que Dattes -> M46.
+ehcvm_conso,Noix de coco,Don,293,Noix de cajou,coicop,Meme code COICOP fruits secs que Dattes -> M46.
+ehcvm_conso,Canne à sucre,Achat,178,Mangue,coicop,"Rattache au code COICOP Fruits frais via M59, faute de poste specifique."
+ehcvm_conso,Canne à sucre,Autoconso,433,Mangue,coicop,"Rattache au code COICOP Fruits frais via M59, faute de poste specifique."
+ehcvm_conso,Canne à sucre,Don,306,Mangue,coicop,"Rattache au code COICOP Fruits frais via M59, faute de poste specifique."
+ehcvm_conso,Pommes,Achat,236,Mangue importee,proche,"Fruit importe taxe ; rattache a M117 Mangue importee (meme regime : taux_normal, tva 0.02, part_importation=1)."
+ehcvm_conso,Pommes,Autoconso,491,Mangue importee,proche,"Fruit importe taxe ; rattache a M117 Mangue importee (meme regime : taux_normal, tva 0.02, part_importation=1)."
+ehcvm_conso,Pommes,Don,364,Mangue importee,proche,"Fruit importe taxe ; rattache a M117 Mangue importee (meme regime : taux_normal, tva 0.02, part_importation=1)."
+ehcvm_conso,Papaye,Achat,179,Papaye,exact,
+ehcvm_conso,Papaye,Autoconso,434,Papaye,exact,
+ehcvm_conso,Papaye,Don,307,Papaye,exact,
+ehcvm_conso,Fruit de baobab,Achat,178,Mangue,coicop,"Rattache au code COICOP Fruits frais via M59, faute de poste specifique."
+ehcvm_conso,Fruit de baobab,Autoconso,433,Mangue,coicop,"Rattache au code COICOP Fruits frais via M59, faute de poste specifique."
+ehcvm_conso,Fruit de baobab,Don,306,Mangue,coicop,"Rattache au code COICOP Fruits frais via M59, faute de poste specifique."
+ehcvm_conso,Néré,Achat,178,Mangue,coicop,Idem Fruit de baobab -> M59.
+ehcvm_conso,Néré,Autoconso,433,Mangue,coicop,Idem Fruit de baobab -> M59.
+ehcvm_conso,Néré,Don,306,Mangue,coicop,Idem Fruit de baobab -> M59.
+ehcvm_conso,"Autres fruits (tamarin noir, liane sauvage, raisin, fraise, etc.)",Achat,178,Mangue,coicop,"Poste fourre-tout fruits frais, rattache a M59."
+ehcvm_conso,"Autres fruits (tamarin noir, liane sauvage, raisin, fraise, etc.)",Autoconso,433,Mangue,coicop,"Poste fourre-tout fruits frais, rattache a M59."
+ehcvm_conso,"Autres fruits (tamarin noir, liane sauvage, raisin, fraise, etc.)",Don,306,Mangue,coicop,"Poste fourre-tout fruits frais, rattache a M59."
+ehcvm_conso,Salade (laitue),Achat,163,Salades divers,exact,
+ehcvm_conso,Salade (laitue),Autoconso,418,Salades divers,exact,
+ehcvm_conso,Salade (laitue),Don,291,Salades divers,exact,
+ehcvm_conso,Chou,Achat,158,Chou,exact,
+ehcvm_conso,Chou,Autoconso,413,Chou,exact,
+ehcvm_conso,Chou,Don,286,Chou,exact,
+ehcvm_conso,Carotte,Achat,157,Carotte,exact,
+ehcvm_conso,Carotte,Autoconso,412,Carotte,exact,
+ehcvm_conso,Carotte,Don,285,Carotte,exact,
+ehcvm_conso,Haricot vert,Achat,129,Haricot vert,exact,
+ehcvm_conso,Haricot vert,Don,257,Haricot vert,exact,
+ehcvm_conso,Concombre,Achat,160,Concombre,exact,
+ehcvm_conso,Concombre,Autoconso,415,Concombre,exact,
+ehcvm_conso,Concombre,Don,288,Concombre,exact,
+ehcvm_conso,Aubergine,Achat,151,Aubergine locale,agrege,Regroupe aubergine locale (M32) et aubergine violette (M33) ; M32 retenu comme representant.
+ehcvm_conso,Aubergine,Autoconso,406,Aubergine locale,agrege,Regroupe aubergine locale (M32) et aubergine violette (M33) ; M32 retenu comme representant.
+ehcvm_conso,Aubergine,Don,279,Aubergine locale,agrege,Regroupe aubergine locale (M32) et aubergine violette (M33) ; M32 retenu comme representant.
+ehcvm_conso,Courge/Courgette,Achat,161,Courgette,agrege,"Courge rattachee a M42 Courgette, poste le plus proche."
+ehcvm_conso,Courge/Courgette,Autoconso,416,Courgette,agrege,"Courge rattachee a M42 Courgette, poste le plus proche."
+ehcvm_conso,Courge/Courgette,Don,289,Courgette,agrege,"Courge rattachee a M42 Courgette, poste le plus proche."
+ehcvm_conso,Poivron frais,Achat,162,Poivron,exact,
+ehcvm_conso,Poivron frais,Autoconso,417,Poivron,exact,
+ehcvm_conso,Poivron frais,Don,290,Poivron,exact,
+ehcvm_conso,Tomate fraîche,Achat,150,Tomate fraiche,exact,
+ehcvm_conso,Tomate fraîche,Autoconso,405,Tomate fraiche,exact,
+ehcvm_conso,Tomate fraîche,Don,278,Tomate fraiche,exact,
+ehcvm_conso,Tomate séchée,Achat,130,Haricot sec,proche,"Legume seche ; rattache au code COICOP 'legumes surgeles, secs' 01.1.7.2.1 via M11 Haricot sec."
+ehcvm_conso,Tomate séchée,Autoconso,385,Haricot sec,proche,"Legume seche ; rattache au code COICOP 'legumes surgeles, secs' 01.1.7.2.1 via M11 Haricot sec."
+ehcvm_conso,Tomate séchée,Don,258,Haricot sec,proche,"Legume seche ; rattache au code COICOP 'legumes surgeles, secs' 01.1.7.2.1 via M11 Haricot sec."
+ehcvm_conso,Gombo frais,Achat,153,Gombo frais,exact,
+ehcvm_conso,Gombo frais,Autoconso,408,Gombo frais,exact,
+ehcvm_conso,Gombo frais,Don,281,Gombo frais,exact,
+ehcvm_conso,Gombo sec/ séché/ pilé/poudre (djoumgbélé),Achat,154,Gombo sec,agrege,Regroupe gombo sec (M35) et gombo sec en poudre (M61) ; M35 retenu comme representant.
+ehcvm_conso,Gombo sec/ séché/ pilé/poudre (djoumgbélé),Autoconso,409,Gombo sec,agrege,Regroupe gombo sec (M35) et gombo sec en poudre (M61) ; M35 retenu comme representant.
+ehcvm_conso,Gombo sec/ séché/ pilé/poudre (djoumgbélé),Don,282,Gombo sec,agrege,Regroupe gombo sec (M35) et gombo sec en poudre (M61) ; M35 retenu comme representant.
+ehcvm_conso,Oignon frais,Achat,155,Oignon,exact,
+ehcvm_conso,Oignon frais,Autoconso,410,Oignon,exact,
+ehcvm_conso,Oignon frais,Don,283,Oignon,exact,
+ehcvm_conso,Ail,Achat,156,Piment,proche,"Pas de poste ail ; rattache a M37 Piment, meme code COICOP condiments/epices 01.1.9.1.1."
+ehcvm_conso,Ail,Autoconso,411,Piment,proche,"Pas de poste ail ; rattache a M37 Piment, meme code COICOP condiments/epices 01.1.9.1.1."
+ehcvm_conso,Ail,Don,284,Piment,proche,"Pas de poste ail ; rattache a M37 Piment, meme code COICOP condiments/epices 01.1.9.1.1."
+ehcvm_conso,Feuilles d'oseille (dah),Achat,169,Dah,exact,
+ehcvm_conso,Feuilles d'oseille (dah),Autoconso,424,Dah,exact,
+ehcvm_conso,Feuilles d'oseille (dah),Don,297,Dah,exact,
+ehcvm_conso,Feuilles de patate,Achat,170,Autres feuilles,agrege,"Rattache a M51 Autres feuilles, poste generique feuilles comestibles."
+ehcvm_conso,Feuilles de patate,Autoconso,425,Autres feuilles,agrege,"Rattache a M51 Autres feuilles, poste generique feuilles comestibles."
+ehcvm_conso,Feuilles de patate,Don,298,Autres feuilles,agrege,"Rattache a M51 Autres feuilles, poste generique feuilles comestibles."
+ehcvm_conso,Epinards,Achat,166,Epinard,exact,
+ehcvm_conso,Epinards,Autoconso,421,Epinard,exact,
+ehcvm_conso,Epinards,Don,294,Epinard,exact,
+ehcvm_conso,Kplala,Achat,168,Kloila,exact,Kloila dans l'ENV.
+ehcvm_conso,Kplala,Autoconso,423,Kloila,exact,Kloila dans l'ENV.
+ehcvm_conso,Kplala,Don,296,Kloila,exact,Kloila dans l'ENV.
+ehcvm_conso,"Autres feuilles (manioc, taro, baobab, haricot)",Achat,170,Autres feuilles,exact,Correspond au poste generique M51 Autres feuilles.
+ehcvm_conso,"Autres feuilles (manioc, taro, baobab, haricot)",Autoconso,425,Autres feuilles,exact,Correspond au poste generique M51 Autres feuilles.
+ehcvm_conso,"Autres feuilles (manioc, taro, baobab, haricot)",Don,298,Autres feuilles,exact,Correspond au poste generique M51 Autres feuilles.
+ehcvm_conso,"Autre légumes frais n.d.a. (aubergine violette, navet etc)",Achat,163,Salades divers,agrege,"Poste fourre-tout legumes frais, rattache a M44 Salades divers (poste generique le plus proche)."
+ehcvm_conso,"Autre légumes frais n.d.a. (aubergine violette, navet etc)",Autoconso,418,Salades divers,agrege,"Poste fourre-tout legumes frais, rattache a M44 Salades divers (poste generique le plus proche)."
+ehcvm_conso,"Autre légumes frais n.d.a. (aubergine violette, navet etc)",Don,291,Salades divers,agrege,"Poste fourre-tout legumes frais, rattache a M44 Salades divers (poste generique le plus proche)."
+ehcvm_conso,Concentré de tomate,Achat,222,Pate de tomate,exact,Correspond a M103 Pate de tomate.
+ehcvm_conso,Concentré de tomate,Autoconso,477,Pate de tomate,exact,Correspond a M103 Pate de tomate.
+ehcvm_conso,Concentré de tomate,Don,350,Pate de tomate,exact,Correspond a M103 Pate de tomate.
+ehcvm_conso,Petits pois,Achat,129,Haricot vert,proche,"Rattache a M10 Haricot vert, meme code COICOP legumes frais."
+ehcvm_conso,Petits pois,Autoconso,384,Haricot vert,proche,"Rattache a M10 Haricot vert, meme code COICOP legumes frais."
+ehcvm_conso,Petits pois,Don,257,Haricot vert,proche,"Rattache a M10 Haricot vert, meme code COICOP legumes frais."
+ehcvm_conso,Petit pois secs,Achat,130,Haricot sec,proche,"Rattache a M11 Haricot sec, meme code COICOP legumes secs."
+ehcvm_conso,Petit pois secs,Don,258,Haricot sec,proche,"Rattache a M11 Haricot sec, meme code COICOP legumes secs."
+ehcvm_conso,"Autres légumes secs n.d.a. (soja, pistache etc)",Achat,130,Haricot sec,coicop,Poste fourre-tout legumes/graines secs ; rattache au code COICOP legumes secs via M11.
+ehcvm_conso,"Autres légumes secs n.d.a. (soja, pistache etc)",Autoconso,385,Haricot sec,coicop,Poste fourre-tout legumes/graines secs ; rattache au code COICOP legumes secs via M11.
+ehcvm_conso,"Autres légumes secs n.d.a. (soja, pistache etc)",Don,258,Haricot sec,coicop,Poste fourre-tout legumes/graines secs ; rattache au code COICOP legumes secs via M11.
+ehcvm_conso,Niébé/Haricots secs,Achat,130,Haricot sec,exact,
+ehcvm_conso,Niébé/Haricots secs,Autoconso,385,Haricot sec,exact,
+ehcvm_conso,Niébé/Haricots secs,Don,258,Haricot sec,exact,
+ehcvm_conso,Arachides fraîches en coques,Achat,142,Arachide decortiquee,proche,"Rattache a M23 Arachide decortiquee, meme code COICOP fruits secs 01.1.6.2.1."
+ehcvm_conso,Arachides fraîches en coques,Autoconso,397,Arachide decortiquee,proche,"Rattache a M23 Arachide decortiquee, meme code COICOP fruits secs 01.1.6.2.1."
+ehcvm_conso,Arachides fraîches en coques,Don,270,Arachide decortiquee,proche,"Rattache a M23 Arachide decortiquee, meme code COICOP fruits secs 01.1.6.2.1."
+ehcvm_conso,Arachides séchées en coques,Achat,142,Arachide decortiquee,proche,Idem Arachides fraiches -> M23.
+ehcvm_conso,Arachides séchées en coques,Autoconso,397,Arachide decortiquee,proche,Idem Arachides fraiches -> M23.
+ehcvm_conso,Arachides séchées en coques,Don,270,Arachide decortiquee,proche,Idem Arachides fraiches -> M23.
+ehcvm_conso,Arachides décortiquées,Achat,142,Arachide decortiquee,exact,
+ehcvm_conso,Arachides décortiquées,Autoconso,397,Arachide decortiquee,exact,
+ehcvm_conso,Arachides décortiquées,Don,270,Arachide decortiquee,exact,
+ehcvm_conso,Arachides pilées/ concassé,Achat,142,Arachide decortiquee,proche,"Produit transforme a base d'arachide, meme code COICOP que M23."
+ehcvm_conso,Arachides pilées/ concassé,Autoconso,397,Arachide decortiquee,proche,"Produit transforme a base d'arachide, meme code COICOP que M23."
+ehcvm_conso,Arachides pilées/ concassé,Don,270,Arachide decortiquee,proche,"Produit transforme a base d'arachide, meme code COICOP que M23."
+ehcvm_conso,Arachide grillée,Achat,142,Arachide decortiquee,proche,Idem -> M23.
+ehcvm_conso,Arachide grillée,Autoconso,397,Arachide decortiquee,proche,Idem -> M23.
+ehcvm_conso,Arachide grillée,Don,270,Arachide decortiquee,proche,Idem -> M23.
+ehcvm_conso,Pâte d'arachide,Achat,143,Pâte d'arachide,exact,
+ehcvm_conso,Pâte d'arachide,Autoconso,398,Pâte d'arachide,exact,
+ehcvm_conso,Pâte d'arachide,Don,271,Pâte d'arachide,exact,
+ehcvm_conso,Fromage à base de soja,Achat,198,Soja,proche,"Rattache a M79 Soja (tofu/fromage de soja), faute de poste specifique."
+ehcvm_conso,Fromage à base de soja,Autoconso,453,Soja,proche,"Rattache a M79 Soja (tofu/fromage de soja), faute de poste specifique."
+ehcvm_conso,Sésame,Achat,144,Pistache,proche,"Rattache a M25 Pistache, meme code COICOP graines/fruits secs 01.1.6.2.1."
+ehcvm_conso,Sésame,Autoconso,399,Pistache,proche,"Rattache a M25 Pistache, meme code COICOP graines/fruits secs 01.1.6.2.1."
+ehcvm_conso,Sésame,Don,272,Pistache,proche,"Rattache a M25 Pistache, meme code COICOP graines/fruits secs 01.1.6.2.1."
+ehcvm_conso,Noix de cajou,Achat,165,Noix de cajou,exact,
+ehcvm_conso,Noix de cajou,Autoconso,420,Noix de cajou,exact,
+ehcvm_conso,Manioc,Achat,133,Manioc fraix,exact,Manioc fraix dans l'ENV.
+ehcvm_conso,Manioc,Autoconso,388,Manioc fraix,exact,Manioc fraix dans l'ENV.
+ehcvm_conso,Manioc,Don,261,Manioc fraix,exact,Manioc fraix dans l'ENV.
+ehcvm_conso,Igname,Achat,131,Igname,exact,
+ehcvm_conso,Igname,Autoconso,386,Igname,exact,
+ehcvm_conso,Igname,Don,259,Igname,exact,
+ehcvm_conso,Banane plantain,Achat,140,Banane plantain,exact,
+ehcvm_conso,Banane plantain,Autoconso,395,Banane plantain,exact,
+ehcvm_conso,Banane plantain,Don,268,Banane plantain,exact,
+ehcvm_conso,Pomme de terre,Achat,232,Pomme de terre,exact,
+ehcvm_conso,Pomme de terre,Autoconso,487,Pomme de terre,exact,
+ehcvm_conso,Pomme de terre,Don,360,Pomme de terre,exact,
+ehcvm_conso,"Taro, macabo",Achat,138,Taro,exact,
+ehcvm_conso,"Taro, macabo",Autoconso,393,Taro,exact,
+ehcvm_conso,"Taro, macabo",Don,266,Taro,exact,
+ehcvm_conso,Patate douce,Achat,139,Patate douce,exact,
+ehcvm_conso,Patate douce,Autoconso,394,Patate douce,exact,
+ehcvm_conso,Patate douce,Don,267,Patate douce,exact,
+ehcvm_conso,Farines de manioc,Achat,135,Farine de manioc,exact,
+ehcvm_conso,Farines de manioc,Autoconso,390,Farine de manioc,exact,
+ehcvm_conso,Farines de manioc,Don,263,Farine de manioc,exact,
+ehcvm_conso,"Gari, tapioca",Achat,137,Gari,exact,
+ehcvm_conso,"Gari, tapioca",Autoconso,392,Gari,exact,
+ehcvm_conso,"Gari, tapioca",Don,265,Gari,exact,
+ehcvm_conso,Attiéke/Atoukpou,Achat,134,Attieke,exact,
+ehcvm_conso,Attiéke/Atoukpou,Don,262,Attieke,exact,
+ehcvm_conso,Sucre poudre,Achat,225,Sucre,exact,
+ehcvm_conso,Sucre poudre,Autoconso,480,Sucre,exact,
+ehcvm_conso,Sucre poudre,Don,353,Sucre,exact,
+ehcvm_conso,Sucre en morceaux,Achat,225,Sucre,agrege,Regroupe avec sucre poudre sous M106 Sucre.
+ehcvm_conso,Sucre en morceaux,Autoconso,480,Sucre,agrege,Regroupe avec sucre poudre sous M106 Sucre.
+ehcvm_conso,Sucre en morceaux,Don,353,Sucre,agrege,Regroupe avec sucre poudre sous M106 Sucre.
+ehcvm_conso,Miel,Achat,192,Miel,exact,
+ehcvm_conso,Miel,Autoconso,447,Miel,exact,
+ehcvm_conso,Miel,Don,320,Miel,exact,
+ehcvm_conso,"Chocolat à croquer, pâte à tartiner",Achat,228,Chocolat a croquer,exact,
+ehcvm_conso,"Chocolat à croquer, pâte à tartiner",Don,356,Chocolat a croquer,exact,
+ehcvm_conso,"Caramel, bonbons, confiseries, etc",Achat,228,Chocolat a croquer,proche,Meme code COICOP confiserie/patisserie 01.1.9.3.2 que M109.
+ehcvm_conso,"Caramel, bonbons, confiseries, etc",Autoconso,483,Chocolat a croquer,proche,Meme code COICOP confiserie/patisserie 01.1.9.3.2 que M109.
+ehcvm_conso,"Caramel, bonbons, confiseries, etc",Don,356,Chocolat a croquer,proche,Meme code COICOP confiserie/patisserie 01.1.9.3.2 que M109.
+ehcvm_conso,Sel,Achat,223,Sel,exact,
+ehcvm_conso,Sel,Don,351,Sel,exact,
+ehcvm_conso,Piment séché/ poudre,Achat,156,Piment,agrege,Regroupe avec piment frais sous M37 Piment (ENV ne distingue pas frais/seche).
+ehcvm_conso,Piment séché/ poudre,Don,284,Piment,agrege,Regroupe avec piment frais sous M37 Piment (ENV ne distingue pas frais/seche).
+ehcvm_conso,Piment frais,Achat,156,Piment,exact,
+ehcvm_conso,Piment frais,Autoconso,411,Piment,exact,
+ehcvm_conso,Piment frais,Don,284,Piment,exact,
+ehcvm_conso,Gingembre frais,Achat,196,Gingembre,exact,
+ehcvm_conso,Gingembre frais,Autoconso,451,Gingembre,exact,
+ehcvm_conso,Gingembre frais,Don,324,Gingembre,exact,
+ehcvm_conso,Gingembre moulu,Achat,196,Gingembre,proche,Meme code COICOP que M77 Gingembre frais.
+ehcvm_conso,Gingembre moulu,Autoconso,451,Gingembre,proche,Meme code COICOP que M77 Gingembre frais.
+ehcvm_conso,Gingembre moulu,Don,324,Gingembre,proche,Meme code COICOP que M77 Gingembre frais.
+ehcvm_conso,"Cube alimentaire (Maggi, Jumbo, )",Achat,221,Bouillon cube,exact,
+ehcvm_conso,"Cube alimentaire (Maggi, Jumbo, )",Autoconso,476,Bouillon cube,exact,
+ehcvm_conso,"Cube alimentaire (Maggi, Jumbo, )",Don,349,Bouillon cube,exact,
+ehcvm_conso,"Arôme (Maggi, aromate,adja, etc.)",Achat,221,Bouillon cube,proche,Meme code COICOP condiments 01.1.9.1.1 que M102 Bouillon cube.
+ehcvm_conso,"Arôme (Maggi, aromate,adja, etc.)",Autoconso,476,Bouillon cube,proche,Meme code COICOP condiments 01.1.9.1.1 que M102 Bouillon cube.
+ehcvm_conso,"Arôme (Maggi, aromate,adja, etc.)",Don,349,Bouillon cube,proche,Meme code COICOP condiments 01.1.9.1.1 que M102 Bouillon cube.
+ehcvm_conso,Soumbala (moutarde africaine),Achat,221,Bouillon cube,proche,Condiment ; rattache au code COICOP condiments via M102.
+ehcvm_conso,Soumbala (moutarde africaine),Autoconso,476,Bouillon cube,proche,Condiment ; rattache au code COICOP condiments via M102.
+ehcvm_conso,Soumbala (moutarde africaine),Don,349,Bouillon cube,proche,Condiment ; rattache au code COICOP condiments via M102.
+ehcvm_conso,Mayonnaise,Achat,221,Bouillon cube,proche,Idem -> M102.
+ehcvm_conso,Mayonnaise,Autoconso,476,Bouillon cube,proche,Idem -> M102.
+ehcvm_conso,Mayonnaise,Don,349,Bouillon cube,proche,Idem -> M102.
+ehcvm_conso,Autres vinaigres,Achat,221,Bouillon cube,proche,"Meme code COICOP 'sels, epices, condiments, vinaigres et sauces' 01.1.9.1.1."
+ehcvm_conso,Autres vinaigres,Don,349,Bouillon cube,proche,"Meme code COICOP 'sels, epices, condiments, vinaigres et sauces' 01.1.9.1.1."
+ehcvm_conso,Moutarde,Achat,221,Bouillon cube,proche,Idem -> M102.
+ehcvm_conso,Moutarde,Don,349,Bouillon cube,proche,Idem -> M102.
+ehcvm_conso,Poivre,Achat,221,Bouillon cube,proche,Idem -> M102.
+ehcvm_conso,Poivre,Don,349,Bouillon cube,proche,Idem -> M102.
+ehcvm_conso,Autres condiments (akpi etc),Achat,221,Bouillon cube,proche,"Poste fourre-tout condiments, rattache a M102."
+ehcvm_conso,Autres condiments (akpi etc),Don,349,Bouillon cube,proche,"Poste fourre-tout condiments, rattache a M102."
+ehcvm_conso,Noix de cola,Achat,165,Noix de cajou,coicop,Fruit/graine seche ; rattache au code COICOP fruits secs via M46.
+ehcvm_conso,Noix de cola,Autoconso,420,Noix de cajou,coicop,Fruit/graine seche ; rattache au code COICOP fruits secs via M46.
+ehcvm_conso,Noix de cola,Don,293,Noix de cajou,coicop,Fruit/graine seche ; rattache au code COICOP fruits secs via M46.
+ehcvm_conso,Autres produits alimentaires (champignon …),Achat,239,Champignon,exact,Correspond a M120 Champignon (poste le plus proche malgre le libelle generique).
+ehcvm_conso,Autres produits alimentaires (champignon …),Autoconso,494,Champignon,exact,Correspond a M120 Champignon (poste le plus proche malgre le libelle generique).
+ehcvm_conso,Autres produits alimentaires (champignon …),Don,367,Champignon,exact,Correspond a M120 Champignon (poste le plus proche malgre le libelle generique).
+ehcvm_conso,Café en poudre (moulu),Achat,226,Cafe,exact,
+ehcvm_conso,Café en poudre (moulu),Don,354,Cafe,exact,
+ehcvm_conso,Café soluble (instantané),Achat,243,Cafe soluble ou moulu,exact,
+ehcvm_conso,Café soluble (instantané),Don,371,Cafe soluble ou moulu,exact,
+ehcvm_conso,Thé (instantané),Achat,229,The (sachet),exact,
+ehcvm_conso,Thé (instantané),Don,357,The (sachet),exact,
+ehcvm_conso,Chocolat en poudre,Achat,242,Cacao en poudre sucree,exact,
+ehcvm_conso,Chocolat en poudre,Don,370,Cacao en poudre sucree,exact,
+ehcvm_conso,"Autres tisanes et infusions n.d.a. (quinquelibat, citronelle, etc.)",Achat,229,The (sachet),proche,Meme code COICOP the/infusions que M110.
+ehcvm_conso,"Autres tisanes et infusions n.d.a. (quinquelibat, citronelle, etc.)",Don,357,The (sachet),proche,Meme code COICOP the/infusions que M110.
+ehcvm_conso,"Jus de fruits traditionnel (orange, bissap, gingembre, jus de cajou,etc.)",Achat,194,Boisson non alc. Tradition,exact,
+ehcvm_conso,"Jus de fruits traditionnel (orange, bissap, gingembre, jus de cajou,etc.)",Autoconso,449,Boisson non alc. Tradition,exact,
+ehcvm_conso,"Jus de fruits traditionnel (orange, bissap, gingembre, jus de cajou,etc.)",Don,322,Boisson non alc. Tradition,exact,
+ehcvm_conso,Eau minérale/ filtrée,Achat,240,Eau minerale,exact,
+ehcvm_conso,Eau minérale/ filtrée,Autoconso,495,Eau minerale,exact,
+ehcvm_conso,Eau minérale/ filtrée,Don,368,Eau minerale,exact,
+ehcvm_conso,"Boissons gazeuses (coca, etc.)",Achat,231,Boisson non alcolisee,exact,
+ehcvm_conso,"Boissons gazeuses (coca, etc.)",Autoconso,486,Boisson non alcolisee,exact,
+ehcvm_conso,"Boissons gazeuses (coca, etc.)",Don,359,Boisson non alcolisee,exact,
+ehcvm_conso,Jus en poudre,Achat,231,Boisson non alcolisee,proche,Meme code COICOP boisson non alcoolisee que M112.
+ehcvm_conso,Jus en poudre,Don,359,Boisson non alcolisee,proche,Meme code COICOP boisson non alcoolisee que M112.
+ehcvm_conso,"Bières et vins traditionnels (Tchapalo, vin de palme, vin de raphia, vin de cajou, etc.)",Achat,193,Boisson alc. Tradition,exact,
+ehcvm_conso,"Bières et vins traditionnels (Tchapalo, vin de palme, vin de raphia, vin de cajou, etc.)",Autoconso,448,Boisson alc. Tradition,exact,
+ehcvm_conso,"Bières et vins traditionnels (Tchapalo, vin de palme, vin de raphia, vin de cajou, etc.)",Don,321,Boisson alc. Tradition,exact,
+ehcvm_conso,"Bières industrielles (Bock, Guinness, Ivoire, Dopel, Chill, Heineken, Desperado etc)",Achat,246,Biere,exact,
+ehcvm_conso,"Bières industrielles (Bock, Guinness, Ivoire, Dopel, Chill, Heineken, Desperado etc)",Autoconso,501,Biere,exact,
+ehcvm_conso,"Bières industrielles (Bock, Guinness, Ivoire, Dopel, Chill, Heineken, Desperado etc)",Don,374,Biere,exact,
+ehcvm_conso,Riz importé brisure,Achat,207,Riz importe denicachia,proche,"Rattache a M88 Riz importe denicachia, meme code COICOP riz importe 01.1.1.4.3."
+ehcvm_conso,Riz importé brisure,Autoconso,462,Riz importe denicachia,proche,"Rattache a M88 Riz importe denicachia, meme code COICOP riz importe 01.1.1.4.3."
+ehcvm_conso,Riz importé brisure,Don,335,Riz importe denicachia,proche,"Rattache a M88 Riz importe denicachia, meme code COICOP riz importe 01.1.1.4.3."
+ehcvm_conso,"Céréales de petit déjeuner&nbsp;(quaker,corn flakes, granola, Flocon d’avoine, galette de riz soufflé..)",Achat,,,sans_equivalent,Produit alimentaire non retrouve dans la liste des 127 M de l'ENV (a verifier manuellement).
+ehcvm_conso,"Céréales de petit déjeuner&nbsp;(quaker,corn flakes, granola, Flocon d’avoine, galette de riz soufflé..)",Autoconso,,,sans_equivalent,Produit alimentaire non retrouve dans la liste des 127 M de l'ENV (a verifier manuellement).
+ehcvm_conso,"Céréales de petit déjeuner&nbsp;(quaker,corn flakes, granola, Flocon d’avoine, galette de riz soufflé..)",Don,,,sans_equivalent,Produit alimentaire non retrouve dans la liste des 127 M de l'ENV (a verifier manuellement).
+ehcvm_conso,"Autres produits de boulangerie (pain de mie, pain de son etc)",Achat,209,Pain,proche,Meme code COICOP boulangerie que M90 Pain.
+ehcvm_conso,Pain sucré,Achat,209,Pain,agrege,Regroupe avec les autres pains sous M90.
+ehcvm_conso,Pain sucré,Autoconso,464,Pain,agrege,Regroupe avec les autres pains sous M90.
+ehcvm_conso,Pain sucré,Don,337,Pain,agrege,Regroupe avec les autres pains sous M90.
+ehcvm_conso,Tripes (intestin et estomac),Achat,185,Abats,proche,Rattache a M66 Abats.
+ehcvm_conso,Tripes (intestin et estomac),Autoconso,440,Abats,proche,Rattache a M66 Abats.
+ehcvm_conso,Tripes (intestin et estomac),Don,313,Abats,proche,Rattache a M66 Abats.
+ehcvm_conso,"Autres volailles domestiques sur pied (pintade, canard, caille, pigeon, dindon etc)",Achat,184,Viande de volaille,agrege,Volaille ; regroupe sous M65.
+ehcvm_conso,"Autres volailles domestiques sur pied (pintade, canard, caille, pigeon, dindon etc)",Autoconso,439,Viande de volaille,agrege,Volaille ; regroupe sous M65.
+ehcvm_conso,"Autres volailles domestiques sur pied (pintade, canard, caille, pigeon, dindon etc)",Don,312,Viande de volaille,agrege,Volaille ; regroupe sous M65.
+ehcvm_conso,Escargots,Achat,188,Escargot,exact,
+ehcvm_conso,Escargots,Autoconso,443,Escargot,exact,
+ehcvm_conso,Escargots,Don,316,Escargot,exact,
+ehcvm_conso,"Lait frais stérilisé sans sucre, demi-écremé/ écremé",Achat,191,Lait frais,proche,"Rattache a M72 Lait frais, meme code COICOP laits 01.1.4.1.1."
+ehcvm_conso,"Lait frais stérilisé sans sucre, demi-écremé/ écremé",Autoconso,446,Lait frais,proche,"Rattache a M72 Lait frais, meme code COICOP laits 01.1.4.1.1."
+ehcvm_conso,"Lait frais stérilisé sans sucre, demi-écremé/ écremé",Don,319,Lait frais,proche,"Rattache a M72 Lait frais, meme code COICOP laits 01.1.4.1.1."
+ehcvm_conso,Pâte de manioc (placali),Achat,136,Pâte de manioc,exact,
+ehcvm_conso,Pâte de manioc (placali),Autoconso,391,Pâte de manioc,exact,
+ehcvm_conso,Pâte de manioc (placali),Don,264,Pâte de manioc,exact,
+ehcvm_conso,Poisson séché en condiment (adjovan),Achat,187,Poisson fume Hareng,proche,"Poisson seche/fume ; rattache a M68 Poisson fume Hareng, meme code COICOP."
+ehcvm_conso,Poisson séché en condiment (adjovan),Autoconso,442,Poisson fume Hareng,proche,"Poisson seche/fume ; rattache a M68 Poisson fume Hareng, meme code COICOP."
+ehcvm_conso,Poisson séché en condiment (adjovan),Don,315,Poisson fume Hareng,proche,"Poisson seche/fume ; rattache a M68 Poisson fume Hareng, meme code COICOP."
+ehcvm_conso,Feuille de Thé (Thé noir),Achat,229,The (sachet),proche,Meme code COICOP the/infusions que M110.
+ehcvm_conso,Feuille de Thé (Thé noir),Autoconso,484,The (sachet),proche,Meme code COICOP the/infusions que M110.
+ehcvm_conso,Feuille de Thé (Thé noir),Don,357,The (sachet),proche,Meme code COICOP the/infusions que M110.
+ehcvm_conso,"Jus de fruits manufacturé (orange, mangue, ananas etc)",Achat,231,Boisson non alcolisee,agrege,Regroupe avec boissons non alcoolisees sous M112.
+ehcvm_conso,"Jus de fruits manufacturé (orange, mangue, ananas etc)",Don,359,Boisson non alcolisee,agrege,Regroupe avec boissons non alcoolisees sous M112.
+ehcvm_conso,Petit déjeuner hors menage,Achat,238,Plats exterieurs,proche,"Repas pris hors du domicile ; rattache a exp_food_M119 Plats exterieurs (restauration traditionnelle), faute de poste petit-dejeuner specifique."
+ehcvm_conso,Petit déjeuner hors menage,Don,366,Plats exterieurs,proche,Idem Achat.
+ehcvm_conso,Déjeuner hors menage,Achat,238,Plats exterieurs,proche,Idem Petit dejeuner -> M119 Plats exterieurs.
+ehcvm_conso,Déjeuner hors menage,Don,366,Plats exterieurs,proche,Idem Achat.
+ehcvm_conso,Dîner hors ménage,Achat,238,Plats exterieurs,proche,Idem -> M119.
+ehcvm_conso,Dîner hors ménage,Don,366,Plats exterieurs,proche,Idem Achat.
+ehcvm_conso,Collation hors ménage,Achat,237,Plats emportes,proche,Collation/encas ; rattache a exp_food_M118 Plats emportes (restauration rapide/libre-service).
+ehcvm_conso,Collation hors ménage,Don,365,Plats emportes,proche,Idem Achat.
+ehcvm_conso,Boissons chaudes hors ménage,Achat,238,Plats exterieurs,proche,"Accessoire au repas au restaurant ; rattache a M119, pas de poste boisson-hors-domicile distinct."
+ehcvm_conso,Boissons chaudes hors ménage,Don,366,Plats exterieurs,proche,Idem Achat.
+ehcvm_conso,Boisson non alcoolisée hors ménage,Achat,238,Plats exterieurs,proche,Idem -> M119.
+ehcvm_conso,Boisson non alcoolisée hors ménage,Don,366,Plats exterieurs,proche,Idem Achat.
+ehcvm_conso,Boisson alcoolisée hors ménage,Achat,238,Plats exterieurs,proche,Idem -> M119.
+ehcvm_conso,Boisson alcoolisée hors ménage,Don,366,Plats exterieurs,proche,Idem Achat.
+ehcvm_conso,Cigarettes/Tabac,Achat,55,Tabac,exact,
+ehcvm_conso,Pétrole lampant,Achat,46,petrole pour l'eclairage,exact,exp_light_petrole : petrole pour l'eclairage.
+ehcvm_conso,Charbon de bois/minéral,Achat,19,charbon pour le chauffage,exact,
+ehcvm_conso,Bois de chauffe acheté,Achat,18,bois pour le chauffage,exact,
+ehcvm_conso,Bois de chauffe ramassé,Achat,18,bois pour le chauffage,agrege,"Meme produit que bois achete ; attention toutefois, le bois ramasse n'est generalement pas une depense monetaire au sens strict (limite signalee)."
+ehcvm_conso,Bougies,Achat,247,Eclairage de source diverse,proche,"Rattache a exp_light_autre (Eclairage de source diverse), faute de poste bougie specifique."
+ehcvm_conso,Allumettes,Achat,3,Allumette,exact,
+ehcvm_conso,Carburant pour véhicule,Achat,8,Carburant,exact,
+ehcvm_conso,Carburant pour moto,Achat,8,Carburant,agrege,"Meme produit carburant que vehicule, regroupe sous exp_carburant."
+ehcvm_conso,Transport urb. en taxi,Achat,7,"Depenses de bus, gbaka, woro-woro, taxi et autres transports en commun",agrege,Transport collectif urbain ; regroupe avec bus/moto-taxi sous exp_bus_taxi.
+ehcvm_conso,Transport urb. en bus,Achat,7,"Depenses de bus, gbaka, woro-woro, taxi et autres transports en commun",agrege,Idem Transport urb. en taxi.
+ehcvm_conso,Transport urb. en moto-taxi,Achat,7,"Depenses de bus, gbaka, woro-woro, taxi et autres transports en commun",agrege,Idem.
+ehcvm_conso,Transport urb. en train,Achat,7,"Depenses de bus, gbaka, woro-woro, taxi et autres transports en commun",proche,Pas de poste train urbain separe ; rattache au bucket transport public exp_bus_taxi.
+ehcvm_conso,Transport urb. voie fluviale,Achat,7,"Depenses de bus, gbaka, woro-woro, taxi et autres transports en commun",proche,Idem Transport urb. en train.
+ehcvm_conso,Transport urb. traction animale,Achat,7,"Depenses de bus, gbaka, woro-woro, taxi et autres transports en commun",proche,Idem.
+ehcvm_conso,Journaux,Achat,43,Achats de journaux ou autre presse,exact,
+ehcvm_conso,Frais moulure céréales,Achat,,,sans_equivalent,"Service de mouture (prestation), pas un produit alimentaire ; absent de la nomenclature ENV."
+ehcvm_conso,Whisky/autres liqueurs,Achat,230,Autres boisson alcoolisee,exact,Correspond a M111 Autres boisson alcoolisee.
+ehcvm_conso,Vins modernes,Achat,230,Autres boisson alcoolisee,proche,Pas de poste vin specifique ; rattache a M111 Autres boisson alcoolisee.
+ehcvm_conso,Gaz domestique,Achat,21,gaz pour le chauffage,exact,
+ehcvm_conso,Carburant pour groupe elec.,Achat,8,Carburant,proche,"Meme produit (carburant) que exp_carburant, usage different (generateur) mais poste ENV unique."
+ehcvm_conso,Piles électriques,Achat,52,Pile,exact,
+ehcvm_conso,Savon/détergents,Achat,42,Savons et papier hygienique,agrege,Regroupe avec les produits d'hygiene/papier hygienique sous exp_hygn.
+ehcvm_conso,"Insecticide, tortillon anti-moustique",Achat,,,sans_equivalent,Pas de poste insecticide dans l'ENV.
+ehcvm_conso,Salaire personnel de maison,Achat,49,Domestique,exact,exp_maid : Domestique.
+ehcvm_conso,Frais blanchiment vêtements,Achat,12,"Frais de couture hommes, dames et enfants",proche,"Service d'entretien du linge ; rattache a exp_cloth_coutures, meme code COICOP services lies a l'habillement."
+ehcvm_conso,Frais ramassage ordures,Achat,71,Enlevement des ordures,exact,
+ehcvm_conso,Lavage de véhicules,Achat,32,Entretien et reparation de vehicule,proche,"Rattache a exp_entretient_reparation, meme code COICOP entretien vehicule."
+ehcvm_conso,Frais de parking,Achat,,,sans_equivalent,Pas de poste stationnement dans l'ENV.
+ehcvm_conso,Communication tél. cabine,Achat,23,Cabines telephoniques (fixe ou mobile),exact,
+ehcvm_conso,Billet lotterie/PMU,Achat,47,"Loisir (jeux, excursion, sport)",proche,"Rattache a exp_loisirs, poste generique loisirs."
+ehcvm_conso,"Revues, journal ou magazine",Achat,43,Achats de journaux ou autre presse,agrege,Regroupe avec Journaux sous exp_journaux.
+ehcvm_conso,"Frais coif., manucure, pédicure",Achat,11,"Coiffure, tresse, coupe de cheveux, foulars",exact,
+ehcvm_conso,"Savon toilette, shampoing",Achat,42,Savons et papier hygienique,agrege,Regroupe avec Savon/detergents sous exp_hygn (meme code COICOP hygiene corporelle 12.1.3.2).
+ehcvm_conso,Dentifrice,Achat,42,Savons et papier hygienique,proche,"Rattache a exp_hygn, produit d'hygiene."
+ehcvm_conso,Papier toilette,Achat,42,Savons et papier hygienique,agrege,Papier hygienique explicitement mentionne dans le libelle de exp_hygn.
+ehcvm_conso,"Serv. hyg., couches jetables bébé",Achat,42,Savons et papier hygienique,proche,"Rattache a exp_hygn, produit d'hygiene."
+ehcvm_conso,"Lait corporel, produits maquillage",Achat,42,Savons et papier hygienique,proche,"Rattache a exp_hygn, faute de poste cosmetique separe."
+ehcvm_conso,Masque jetable COVID-19,Achat,,,sans_equivalent,"Produit specifique a la pandemie de COVID-19, absent de l'ENV 2015."
+ehcvm_conso,Loyer maison,Achat,74,loyers résidence principale,exact,
+ehcvm_conso,Loyer maison,Loyer imputee,74,loyers résidence principale,exact,exp_rent porte a la fois le loyer paye et le loyer impute des proprietaires dans l'ENV.
+ehcvm_conso,Facture eau courante,Achat,73,eau via le reseau publique,exact,
+ehcvm_conso,Eau aupres revendeur,Achat,72,eau provenant d'autres sources,exact,
+ehcvm_conso,Facture electricite,Achat,44,electricite pour l'eclairage,proche,Rattache a exp_light_electricite (poste electricite le plus generique ; exp_comb_electricite ne vise que le chauffage).
+ehcvm_conso,Facture telephone fixe,Achat,24,Cartes prepayees ou abonnement telephone fixe ou mobile,proche,"Rattache a exp_comm_carte_abonnements_tel (abonnement/facture telephonie), poste le plus proche."
+ehcvm_conso,Facture internet,Achat,26,Cybercafe ou connexion domestiques a Internet,exact,
+ehcvm_conso,Facture abonnement cable,Achat,25,Abonnement aux chaines de television etrangeres,exact,
+ehcvm_conso,Recharge telephone mobile,Achat,24,Cartes prepayees ou abonnement telephone fixe ou mobile,exact,
+ehcvm_conso,Frais ent./rép. chaussures,Achat,12,"Frais de couture hommes, dames et enfants",proche,"Rattache a exp_cloth_coutures (reparations d'articles d'habillement), etendu aux chaussures faute de poste specifique."
+ehcvm_conso,Ampoules électriques,Achat,4,Ampoule ordinaire et neon,exact,
+ehcvm_conso,Lubrifiants,Achat,32,Entretien et reparation de vehicule,proche,"Questionnaire EHCVM 2021, article 403 : huile moteur, huile de frein, liquide de batterie, graisses (le poste 'personal care' de ehcvm_conso est une erreur de classement). Rattache a l'entretien du vehicule (bien taxe au regime general) plutot qu'au carburant (prod 8, meme COICOP 07.2.2, mais regime propre aux carburants) ; decision du 22/12/2026."
+ehcvm_conso,Services rép./ent. trans. perso.,Achat,32,Entretien et reparation de vehicule,exact,
+ehcvm_conso,Transport inter-localité car,Achat,70,Voyages,proche,"Rattache a exp_voyage (deplacement interurbain), poste le plus proche."
+ehcvm_conso,Transport inter-localité traction animale,Achat,70,Voyages,proche,Idem Transport inter-localite car.
+ehcvm_conso,Transport interlocalité par eau,Achat,70,Voyages,proche,Idem.
+ehcvm_conso,"Timbre postaux, expédition mandat",Achat,30,Depenses de timbres et courriers divers,exact,
+ehcvm_conso,Frais envoi de fax,Achat,30,Depenses de timbres et courriers divers,proche,"Rattache a exp_courriers, meme code COICOP services postaux."
+ehcvm_conso,Produits de jardinage,Achat,,,sans_equivalent,"Pas de poste produit de jardinage consommable (K19-K21/K44-K45 sont des outils durables, pas des consommables)."
+ehcvm_conso,Aliments/Entretien animaux de compagnie,Achat,,,sans_equivalent,Pas de poste animaux de compagnie dans l'ENV.
+ehcvm_conso,Droit entrée manifestations sportives,Achat,47,"Loisir (jeux, excursion, sport)",agrege,Rattache a exp_loisirs.
+ehcvm_conso,"Droit entrée cinéma/concert/théâtre, etc.",Achat,47,"Loisir (jeux, excursion, sport)",agrege,Idem.
+ehcvm_conso,Autres services récréatifs (photo),Achat,47,"Loisir (jeux, excursion, sport)",agrege,Idem.
+ehcvm_conso,Masque lavable contre la COVID-19,Achat,,,sans_equivalent,Idem Masque jetable.
+ehcvm_conso,Médicaments en pharmacie sans ordonnance,Achat,40,Produits pharmaceutiques,exact,
+ehcvm_conso,Parfum,Achat,42,Savons et papier hygienique,proche,"Rattache a exp_hygn, faute de poste parfum separe."
+ehcvm_conso,Brosse à dents,Achat,42,Savons et papier hygienique,proche,Rattache a exp_hygn.
+ehcvm_conso,Tissus habillement,Achat,9,Autres depenses d'habillement non encore citees,proche,"Rattache a exp_cloth_autre (autres depenses d'habillement), poste generique."
+ehcvm_conso,Vêtements femmes,Achat,14,"Habits des femmes (vetements, tenues de fetes, pagnes)",exact,
+ehcvm_conso,Sous-vêtements femme,Achat,14,"Habits des femmes (vetements, tenues de fetes, pagnes)",agrege,Regroupe avec vetements femmes sous exp_cloth_femmes.
+ehcvm_conso,Vêtements enfants,Achat,13,"Habits des enfants (vetements, tenues de fete)",exact,
+ehcvm_conso,Vêtements hommes,Achat,15,"Habits des hommes (chemises, pantalons, tissus)",exact,
+ehcvm_conso,Sous-vêtements homme,Achat,15,"Habits des hommes (chemises, pantalons, tissus)",agrege,Regroupe avec vetements hommes sous exp_cloth_hommes.
+ehcvm_conso,Frais confection vêtements homme,Achat,12,"Frais de couture hommes, dames et enfants",agrege,Regroupe les frais de couture par sexe sous exp_cloth_coutures.
+ehcvm_conso,Frais confection vêtements femme,Achat,12,"Frais de couture hommes, dames et enfants",agrege,Idem Frais confection vetements homme.
+ehcvm_conso,Frais de confection vêtements enfants,Achat,12,"Frais de couture hommes, dames et enfants",agrege,Idem.
+ehcvm_conso,Chaussures hommes,Achat,10,"Chaussures hommes, dammes et enfants",agrege,Regroupe les chaussures par categorie sous exp_cloth_chaussures.
+ehcvm_conso,Chaussures femmes,Achat,10,"Chaussures hommes, dammes et enfants",agrege,Idem Chaussures hommes.
+ehcvm_conso,Chaussures enfants,Achat,10,"Chaussures hommes, dammes et enfants",agrege,Idem.
+ehcvm_conso,Habits/Chaussures fêtes,Achat,9,Autres depenses d'habillement non encore citees,proche,"Habillement occasionnel ; rattache a exp_cloth_autre, poste generique habillement."
+ehcvm_conso,Matériel entretien/répar. du logement,Achat,,,sans_equivalent,Pas de poste materiel d'entretien du logement dans l'ENV.
+ehcvm_conso,Main-oeuvre entretien/répar. logement,Achat,,,sans_equivalent,Pas de poste main d'oeuvre entretien logement dans l'ENV.
+ehcvm_conso,"Mat. const. (ciment, briques, etc.)",Achat,,,sans_equivalent,"Construction exclue du champ ENV (bien d'investissement, pas de consommation courante)."
+ehcvm_conso,"Aut. mat. const. (tôles, bois, élec., etc.)",Achat,,,sans_equivalent,Idem Mat. const.
+ehcvm_conso,Main-oeuvre construction,Achat,,,sans_equivalent,Idem Mat. const.
+ehcvm_conso,Frais puits/forage,Achat,,,sans_equivalent,"Investissement en infrastructure, absent de l'ENV."
+ehcvm_conso,Frais acquisition terrain logement,Achat,,,sans_equivalent,"Achat de terrain, absent de la nomenclature ENV (bien immobilier)."
+ehcvm_conso,Frais études architecte,Achat,,,sans_equivalent,"Service lie a la construction, absent de l'ENV."
+ehcvm_conso,Frais abonnement réseau eau,Achat,73,eau via le reseau publique,proche,Rattache au poste eau publique.
+ehcvm_conso,Frais abonnement électricité,Achat,44,electricite pour l'eclairage,proche,Rattache au poste electricite generique.
+ehcvm_conso,Frais connexion eau,Achat,,,sans_equivalent,"Frais de raccordement, absent de l'ENV (distinct de la facture d'eau courante)."
+ehcvm_conso,Frais connexion électricité,Achat,,,sans_equivalent,Idem Frais connexion eau.
+ehcvm_conso,Meubles salon,Achat,110,Salon ordinaire,agrege,"exp_equip_K36 Salon ordinaire ; la quantite/valeur retenue pour TaxeIneq viendra de s12 (regle du projet), ce couple est trace pour completude."
+ehcvm_conso,Lit/matelas et aut. meubles chambre,Achat,114,Lit,agrege,"Rattache a exp_equip_K40 Lit (representant du mobilier de chambre, regroupe avec matelas K41)."
+ehcvm_conso,Réparation de meubles,Achat,,,sans_equivalent,Pas de poste reparation de meubles dans l'ENV.
+ehcvm_conso,Linge de maison,Achat,116,Drap et couverture,proche,"Rattache a exp_equip_K42 Drap et couverture ; attention, ce poste ENV est marque bien_durable=1 alors que le linge de maison courant est plutot non durable (limite signalee)."
+ehcvm_conso,Appareils électro-ménagers,Achat,,,sans_equivalent,Categorie fourre-tout agregeant plusieurs electromenagers (K6-K34 selon le type) ; non rattachable a un seul prod_id sans arbitraire.
+ehcvm_conso,Plaque solaire ,Achat,,,sans_equivalent,Pas de poste panneau solaire dans la liste des biens durables ENV (K1-K45).
+ehcvm_conso,Batterie plaque solaire/aut. équip. solaire,Achat,,,sans_equivalent,Idem Plaque solaire.
+ehcvm_conso,Réparation appareils électro-ménagers,Achat,,,sans_equivalent,Pas de poste reparation d'electromenager dans l'ENV.
+ehcvm_conso,Vaisselle,Achat,48,Machette,agrege,"Rattache a exp_machette, meme code COICOP ustensiles de cuisine en metal 05.4.1."
+ehcvm_conso,Ustensiles cuisine,Achat,48,Machette,agrege,Idem Vaisselle.
+ehcvm_conso,Autres ustensiles de ménage,Achat,48,Machette,agrege,Idem.
+ehcvm_conso,Outillage de maison,Achat,,,sans_equivalent,Poste trop heterogene (outillage divers) pour un rattachement a un seul prod_id ENV.
+ehcvm_conso,"Lampes (élect., tempêtes, torches)",Achat,56,Torche,proche,"Rattache a exp_torche, meme code COICOP eclairage/petit materiel electrique 05.5.1.1.3."
+ehcvm_conso,Achat voiture personnelle,Achat,87,Voiture,exact,exp_equip_K13 Voiture.
+ehcvm_conso,Achat moto personnelle,Achat,90,Velomoteur,proche,"Rattache a exp_equip_K16 Velomoteur (deux-roues motorise, poste le plus proche)."
+ehcvm_conso,Pièces détachées moyen loco.,Achat,32,Entretien et reparation de vehicule,proche,Rattache a exp_entretient_reparation.
+ehcvm_conso,Frais assurance moyen loco,Achat,5,Assurance vignette et visite technique,exact,exp_assurance_vignette couvre l'assurance vehicule et la vignette.
+ehcvm_conso,Vignette auto/moto,Achat,5,Assurance vignette et visite technique,agrege,Vignette explicitement mentionnee dans le libelle de exp_assurance_vignette.
+ehcvm_conso,Autres services relatifs aux véhicules personnels,Achat,32,Entretien et reparation de vehicule,proche,"Rattache a exp_entretient_reparation, meme code COICOP entretien vehicule."
+ehcvm_conso,Location véhicule usage perso.,Achat,,,sans_equivalent,Pas de poste location de vehicule dans l'ENV.
+ehcvm_conso,Transport inter-urb. en train,Achat,70,Voyages,proche,Rattache a exp_voyage.
+ehcvm_conso,Transport en avion,Achat,70,Voyages,proche,Rattache a exp_voyage.
+ehcvm_conso,Frais de déménagement,Achat,,,sans_equivalent,Pas de poste demenagement dans l'ENV.
+ehcvm_conso,"Frais visa, taxes aéroport",Achat,70,Voyages,proche,Rattache a exp_voyage (frais de voyage).
+ehcvm_conso,Achat téléphone portable,Achat,75,Telephone portable,exact,exp_equip_K1 Telephone portable.
+ehcvm_conso,Appareils musique/images,Achat,,,sans_equivalent,Categorie ambigue (televiseur/chaine hifi/camera...) ; pas de rattachement unique defendable.
+ehcvm_conso,"Ordi./imprimante/tablette, etc.",Achat,84,Ordinateur,agrege,"Ordinateur (K10) retenu comme produit dominant du poste agrege (regroupe avec imprimante/tablette, non codes separement pour l'imprimante)."
+ehcvm_conso,Réparation appareils électroniques,Achat,,,sans_equivalent,Pas de poste reparation electronique dans l'ENV.
+ehcvm_conso,Petit mat. électronique usage perso.,Achat,,,sans_equivalent,Poste trop heterogene (petit materiel electronique divers).
+ehcvm_conso,Articles sport et détente,Achat,47,"Loisir (jeux, excursion, sport)",proche,Rattache a exp_loisirs.
+ehcvm_conso,"Livre non scolaire, bande dessinée",Achat,43,Achats de journaux ou autre presse,proche,"Rattache a exp_journaux, poste lecture le plus proche (COICOP 09.5.2 voisin)."
+ehcvm_conso,Papier rame/envelop./article dessin,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",proche,"Fourniture ; rattache a exp_fournitures_scolaires, poste le plus proche."
+ehcvm_conso,Frais pélérinage,Achat,,,sans_equivalent,Pas de poste pelerinage dans l'ENV.
+ehcvm_conso,Formation professionnelle,Achat,6,Depenses scolaires autres non encore citees,proche,"Rattache a exp_autre_scolaires (depenses scolaires autres), poste le plus proche."
+ehcvm_conso,Frais cours particuliers pour adultes,Achat,54,"Repetiteur, maitre de maison, cours de renforcement, cours de vacances",proche,Rattache a exp_soutients_scolaires (repetiteur/cours de renforcement).
+ehcvm_conso,"Services hébergement: hôtel, etc.",Achat,,,sans_equivalent,"Hebergement/hotellerie (COICOP 11.2) absent de la nomenclature ENV (seul exp_voyage, nature differente, existe pour les transports/voyages)."
+ehcvm_conso,"Montres, réveils",Achat,16,Montres et bijoux,exact,exp_cloth_montre : Montres et bijoux.
+ehcvm_conso,Bijoux,Achat,16,Montres et bijoux,agrege,exp_cloth_montre couvre 'Montres et bijoux' dans l'ENV.
+ehcvm_conso,Autres effets personnels,Achat,,,sans_equivalent,Poste trop heterogene pour un rattachement defendable.
+ehcvm_conso,Frais assurance maison/moyen trans.,Achat,5,Assurance vignette et visite technique,agrege,Combine assurance habitation/vehicule ; l'ENV ne connait que l'assurance vehicule (exp_assurance_vignette).
+ehcvm_conso,Taxes habitation/voiries,Achat,,,sans_equivalent,Taxe foncier/voirie absente de l'ENV.
+ehcvm_conso,Frais insc./scol. préscolaire,Achat,31,Droits et autres frais d'inscription et scolarite,agrege,Frais d'inscription/scolarite regroupes pour tous les niveaux sous exp_droit_inscription.
+ehcvm_conso,Cotisations préscolaire,Achat,29,"Contribution COGES, APE",agrege,Cotisations (COGES/APE) regroupees pour tous les niveaux sous exp_contributions_scolaires.
+ehcvm_conso,Livres/cahiers préscolaire,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,Livres/cahiers regroupes pour tous les niveaux sous exp_fournitures_scolaires.
+ehcvm_conso,Aut. matériel préscolaire,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,Autre materiel scolaire regroupe sous exp_fournitures_scolaires.
+ehcvm_conso,Uniformes préscolaire,Achat,69,"Frais d'uniforme, de tenue de sport et autres habillements",agrege,Regroupe les uniformes scolaires de tous niveaux sous exp_uniformes_scolaires.
+ehcvm_conso,Frais cantine préscolaire,Achat,50,"Nourriture, cantine, internat, pensionat et tuteur",agrege,Frais de cantine regroupes pour tous les niveaux sous exp_nourritures_scolaires.
+ehcvm_conso,Frais transport préscolaire,Achat,68,Frais de transport des personnes qui vont a l'ecole,agrege,Frais de transport scolaire regroupes sous exp_transports_scolaires.
+ehcvm_conso,"Aut. (soutien, repet.) préscolaire",Achat,54,"Repetiteur, maitre de maison, cours de renforcement, cours de vacances",agrege,Soutien/repetiteur regroupe pour tous les niveaux sous exp_soutients_scolaires.
+ehcvm_conso,Frais insc./scol. primaire,Achat,31,Droits et autres frais d'inscription et scolarite,agrege,Frais d'inscription/scolarite regroupes pour tous les niveaux sous exp_droit_inscription.
+ehcvm_conso,Cotisations primaire,Achat,29,"Contribution COGES, APE",agrege,Cotisations (COGES/APE) regroupees pour tous les niveaux sous exp_contributions_scolaires.
+ehcvm_conso,Livres/cahiers primaire,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,Livres/cahiers regroupes pour tous les niveaux sous exp_fournitures_scolaires.
+ehcvm_conso,Aut. matériel primaire,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,Autre materiel scolaire regroupe sous exp_fournitures_scolaires.
+ehcvm_conso,Uniformes primaire,Achat,69,"Frais d'uniforme, de tenue de sport et autres habillements",agrege,Idem Uniformes prescolaire.
+ehcvm_conso,Frais cantine primaire,Achat,50,"Nourriture, cantine, internat, pensionat et tuteur",agrege,Frais de cantine regroupes pour tous les niveaux sous exp_nourritures_scolaires.
+ehcvm_conso,Frais transport primaire,Achat,68,Frais de transport des personnes qui vont a l'ecole,agrege,Frais de transport scolaire regroupes sous exp_transports_scolaires.
+ehcvm_conso,"Aut. (soutien, repet.) primaire",Achat,54,"Repetiteur, maitre de maison, cours de renforcement, cours de vacances",agrege,Soutien/repetiteur regroupe pour tous les niveaux sous exp_soutients_scolaires.
+ehcvm_conso,Frais insc./scol. secondaire 1,Achat,31,Droits et autres frais d'inscription et scolarite,agrege,Frais d'inscription/scolarite regroupes pour tous les niveaux sous exp_droit_inscription.
+ehcvm_conso,Cotisations secondaire 1,Achat,29,"Contribution COGES, APE",agrege,Cotisations (COGES/APE) regroupees pour tous les niveaux sous exp_contributions_scolaires.
+ehcvm_conso,Livres/cahiers secondaire 1,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,Livres/cahiers regroupes pour tous les niveaux sous exp_fournitures_scolaires.
+ehcvm_conso,Aut. matériel secondaire 1,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,Autre materiel scolaire regroupe sous exp_fournitures_scolaires.
+ehcvm_conso,Uniformes secondaire 1,Achat,69,"Frais d'uniforme, de tenue de sport et autres habillements",agrege,Idem.
+ehcvm_conso,Frais cantine secondaire 1,Achat,50,"Nourriture, cantine, internat, pensionat et tuteur",agrege,Frais de cantine regroupes pour tous les niveaux sous exp_nourritures_scolaires.
+ehcvm_conso,Frais transport secondaire 1,Achat,68,Frais de transport des personnes qui vont a l'ecole,agrege,Frais de transport scolaire regroupes sous exp_transports_scolaires.
+ehcvm_conso,"Aut. (soutien, repet.) secondaire 1",Achat,54,"Repetiteur, maitre de maison, cours de renforcement, cours de vacances",agrege,Soutien/repetiteur regroupe pour tous les niveaux sous exp_soutients_scolaires.
+ehcvm_conso,Frais insc./scol. secondaire 2,Achat,31,Droits et autres frais d'inscription et scolarite,agrege,Frais d'inscription/scolarite regroupes pour tous les niveaux sous exp_droit_inscription.
+ehcvm_conso,Cotisations secondaire 2,Achat,29,"Contribution COGES, APE",agrege,Cotisations (COGES/APE) regroupees pour tous les niveaux sous exp_contributions_scolaires.
+ehcvm_conso,Livres/cahiers secondaire 2,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,Livres/cahiers regroupes pour tous les niveaux sous exp_fournitures_scolaires.
+ehcvm_conso,Aut. matériel secondaire 2,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,Autre materiel scolaire regroupe sous exp_fournitures_scolaires.
+ehcvm_conso,Uniformes secondaire 2,Achat,69,"Frais d'uniforme, de tenue de sport et autres habillements",agrege,Idem.
+ehcvm_conso,Frais cantine secondaire 2,Achat,50,"Nourriture, cantine, internat, pensionat et tuteur",agrege,Frais de cantine regroupes pour tous les niveaux sous exp_nourritures_scolaires.
+ehcvm_conso,Frais transport secondaire 2,Achat,68,Frais de transport des personnes qui vont a l'ecole,agrege,Frais de transport scolaire regroupes sous exp_transports_scolaires.
+ehcvm_conso,"Aut. (soutien, repet.) secondaire 2",Achat,54,"Repetiteur, maitre de maison, cours de renforcement, cours de vacances",agrege,Soutien/repetiteur regroupe pour tous les niveaux sous exp_soutients_scolaires.
+ehcvm_conso,Frais insc./scol. post-secondaire,Achat,31,Droits et autres frais d'inscription et scolarite,agrege,Frais d'inscription/scolarite regroupes pour tous les niveaux sous exp_droit_inscription.
+ehcvm_conso,Cotisations post-secondaire,Achat,29,"Contribution COGES, APE",agrege,Cotisations (COGES/APE) regroupees pour tous les niveaux sous exp_contributions_scolaires.
+ehcvm_conso,Livres/cahiers post-secondaire,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,Livres/cahiers regroupes pour tous les niveaux sous exp_fournitures_scolaires.
+ehcvm_conso,Aut. matériel post-secondaire,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,Autre materiel scolaire regroupe sous exp_fournitures_scolaires.
+ehcvm_conso,Uniformes post-secondaire,Achat,69,"Frais d'uniforme, de tenue de sport et autres habillements",agrege,Idem.
+ehcvm_conso,Frais cantine post-secondaire,Achat,50,"Nourriture, cantine, internat, pensionat et tuteur",agrege,Frais de cantine regroupes pour tous les niveaux sous exp_nourritures_scolaires.
+ehcvm_conso,Frais transport post-secondaire,Achat,68,Frais de transport des personnes qui vont a l'ecole,agrege,Frais de transport scolaire regroupes sous exp_transports_scolaires.
+ehcvm_conso,"Aut. (soutien, repet.) post-secondaire",Achat,54,"Repetiteur, maitre de maison, cours de renforcement, cours de vacances",agrege,Soutien/repetiteur regroupe pour tous les niveaux sous exp_soutients_scolaires.
+ehcvm_conso,Frais insc./scol. supérieur,Achat,31,Droits et autres frais d'inscription et scolarite,agrege,Frais d'inscription/scolarite regroupes pour tous les niveaux sous exp_droit_inscription.
+ehcvm_conso,Cotisations supérieur,Achat,29,"Contribution COGES, APE",agrege,Cotisations (COGES/APE) regroupees pour tous les niveaux sous exp_contributions_scolaires.
+ehcvm_conso,Livres/cahiers supérieur,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,Livres/cahiers regroupes pour tous les niveaux sous exp_fournitures_scolaires.
+ehcvm_conso,Aut. matériel supérieur,Achat,33,"Livres scolaires, cahiers et autres fournitures scolaires",agrege,Autre materiel scolaire regroupe sous exp_fournitures_scolaires.
+ehcvm_conso,Uniformes supérieur,Achat,69,"Frais d'uniforme, de tenue de sport et autres habillements",agrege,Idem.
+ehcvm_conso,Frais cantine supérieur,Achat,50,"Nourriture, cantine, internat, pensionat et tuteur",agrege,Frais de cantine regroupes pour tous les niveaux sous exp_nourritures_scolaires.
+ehcvm_conso,Frais transport supérieur,Achat,68,Frais de transport des personnes qui vont a l'ecole,agrege,Frais de transport scolaire regroupes sous exp_transports_scolaires.
+ehcvm_conso,"Aut. (soutien, repet.) supérieur",Achat,54,"Repetiteur, maitre de maison, cours de renforcement, cours de vacances",agrege,Soutien/repetiteur regroupe pour tous les niveaux sous exp_soutients_scolaires.
+ehcvm_conso,Consultation generaliste,Achat,37,Consultation d'un personnel de sante moderne et de vaccination,exact,
+ehcvm_conso,Consultation specialiste,Achat,37,Consultation d'un personnel de sante moderne et de vaccination,agrege,Regroupe avec consultation generaliste sous exp_health_consult.
+ehcvm_conso,Consultation dentiste,Achat,37,Consultation d'un personnel de sante moderne et de vaccination,proche,Pas de poste dentiste separe ; rattache a exp_health_consult.
+ehcvm_conso,Consultation guerisseur,Achat,41,Frais de consultation d'un guerisseur ou d'un tradi-praticien et depenses ordonnees par ces derniers,exact,
+ehcvm_conso,Examens medicaux hors hosp.,Achat,36,Depenses de sante non encore citees,proche,Rattache a exp_health_autre (depenses de sante non classees ailleurs).
+ehcvm_conso,Medic. modernes public hors hosp.,Achat,40,Produits pharmaceutiques,agrege,Regroupe avec medicaments prives sous exp_health_produits_pharma.
+ehcvm_conso,Medic. modernes privé hors hosp.,Achat,40,Produits pharmaceutiques,agrege,Idem Medic. modernes public.
+ehcvm_conso,Medic. tradi. hors hosp.,Achat,39,Medicaments traditionnels,exact,
+ehcvm_conso,Vaccinations,Achat,37,Consultation d'un personnel de sante moderne et de vaccination,exact,Le libelle ENV de exp_health_consult inclut explicitement la vaccination.
+ehcvm_conso,Circonsition,Achat,36,Depenses de sante non encore citees,proche,Rattache a exp_health_autre.
+ehcvm_conso,Bilan santé,Achat,36,Depenses de sante non encore citees,proche,Rattache a exp_health_autre.
+ehcvm_conso,Test Covid,Achat,,,sans_equivalent,"Test specifique a la pandemie de COVID-19, absent de l'ENV 2015."
+ehcvm_conso,"Transport ambulance, etc.",Achat,34,Frais de sejour et de transport des personnes accompagnant le malade,proche,Rattache a exp_health_accompagnant (transport lie a la sante).
+ehcvm_conso,Hospitalisation,Achat,38,Frais d'hospitalisation,exact,exp_health_hopital : Frais d'hospitalisation.
+ehcvm_conso,Frais accouchement,Achat,38,Frais d'hospitalisation,proche,"Rattache a exp_health_hopital, meme code COICOP soins hospitaliers."
+ehcvm_conso,Frais verres correcteurs/monture,Achat,,,sans_equivalent,Pas de poste optique dans l'ENV.
+ehcvm_conso,"Béquil./chaises roul./prothèses, etc.",Achat,,,sans_equivalent,Pas de poste materiel medical/orthopedique dans l'ENV.
+ehcvm_conso,VU Salon (Fauteuils/table basse),Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Table manger (table/chaises),Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Lit,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Matelas simple,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Armoires et autres meubles,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Tapis,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Fer repasser electrique,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Fer repasser charbon,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Cuisiniere gaz/electrique,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Bonbonne de gaz,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Rechaud (plaque) gaz/electrique,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Four micro-onde/electrique,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Foyers ameliores,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Robot cuisine electrique,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Mixeur/Presse-fruits non elec.,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Refrigerateur,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Congelateur,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Ventilateur sur pied,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Radio simple/Radiocassette,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Appareil TV,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Magnetoscope/CD/DVD,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Antenne parabolique/decodeur,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,"VU Lave-linge, seche linge",Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Aspirateur,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Climatiseurs/splits,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Tondeuse gazon/jardinage,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Groupe electrogene,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Voiture personnelle,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Cyclomoteur/Vélomoteur,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Bicyclette,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Appareil photo,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Camescope,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Chaine Hi Fi,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Telephone fixe,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Telephone portable,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Tablette,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Ordinateur,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Imprimante/Fax,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Camera Video,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Guitare,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,VU Piano/appareil musique,Valeur usage BD,,,sans_equivalent,"Valeur d'usage des biens durables : l'ENV ne reprend que les ACHATS (repris de la section 12), pas la valeur d'usage."
+ehcvm_conso,Alimentation fêtes,Achat,62,Depenses pour les mariages et les baptemes,proche,Fetes non qualifiees rattachees au poste ceremonies generique (mariage/bapteme) le plus proche.
+ehcvm_conso,Alimentation mariage/baptême/comm.,Achat,62,Depenses pour les mariages et les baptemes,exact,exp_transf_marriage couvre explicitement mariages/baptemes.
+ehcvm_conso,Alimentation funérailles/autres,Achat,61,Depenses aux funerailles ou autres ceremonies,exact,exp_transf_funerails couvre explicitement funerailles/ceremonies.
+ehcvm_conso,Boisson fêtes,Achat,62,Depenses pour les mariages et les baptemes,proche,Fetes non qualifiees rattachees au poste ceremonies generique (mariage/bapteme) le plus proche.
+ehcvm_conso,Boisson mariage/baptême/comm.,Achat,62,Depenses pour les mariages et les baptemes,exact,exp_transf_marriage couvre explicitement mariages/baptemes.
+ehcvm_conso,Boisson funérailles/autres,Achat,61,Depenses aux funerailles ou autres ceremonies,exact,exp_transf_funerails couvre explicitement funerailles/ceremonies.
+ehcvm_conso,Habits/chaussures mar./bapt./comm.,Achat,62,Depenses pour les mariages et les baptemes,exact,exp_transf_marriage couvre explicitement mariages/baptemes.
+ehcvm_conso,Habits/chaussures funér./autres,Achat,61,Depenses aux funerailles ou autres ceremonies,exact,exp_transf_funerails couvre explicitement funerailles/ceremonies.
+ehcvm_conso,Location salle/chaise fêtes,Achat,62,Depenses pour les mariages et les baptemes,proche,Fetes non qualifiees rattachees au poste ceremonies generique (mariage/bapteme) le plus proche.
+ehcvm_conso,Location salle/chaise mar./bapt./comm.,Achat,62,Depenses pour les mariages et les baptemes,exact,exp_transf_marriage couvre explicitement mariages/baptemes.
+ehcvm_conso,Location salle/chaise funér./autres,Achat,61,Depenses aux funerailles ou autres ceremonies,exact,exp_transf_funerails couvre explicitement funerailles/ceremonies.
+s12,Salon  (Fauteuils et table basse),,110,Salon ordinaire,agrege,Rattache a exp_equip_K36 Salon ordinaire (regroupe fauteuils + table basse).
+s12,Table à manger  (table + chaises),,112,Table,agrege,Rattache a exp_equip_K38 Table (regroupe avec K39 Chaise).
+s12,Lit,,114,Lit,exact,
+s12,Matelas simple,,115,Matelas,exact,
+s12,Armoires et autres meubles,,,,sans_equivalent,Pas de poste armoire/mobilier de rangement dans la liste K1-K45.
+s12,Tapis,,117,Natte,proche,"Rattache a exp_equip_K43 Natte (revetement de sol), faute de poste tapis specifique."
+s12,Fer à repasser électrique,,,,sans_equivalent,Pas de poste fer a repasser dans la liste K1-K45.
+s12,Fer à repasser à charbon,,,,sans_equivalent,Idem Fer a repasser electrique.
+s12,Cuisinière à gaz ou électrique,,85,Cuisinière,exact,
+s12,Bonbonne de gaz,,,,sans_equivalent,"Le contenant gaz n'est pas dans la liste des biens durables K1-K45 (le gaz domestique en tant que depense recurrente est exp_comb_gaz, hors champ durable)."
+s12,Réchaud (plaque) à gaz ou électrique,,,,sans_equivalent,Pas de poste rechaud/plaque dans K1-K45.
+s12,Four à micro-onde ou électrique,,,,sans_equivalent,Pas de poste four micro-ondes dans K1-K45.
+s12,Foyers améliorés,,,,sans_equivalent,Pas de poste foyer de cuisson ameliore dans K1-K45.
+s12,Robot de cuisine électrique (Moulinex),,,,sans_equivalent,Pas de poste robot de cuisine dans K1-K45.
+s12,Mixeur/Presse-fruits non électrique,,,,sans_equivalent,Pas de poste mixeur/presse-fruits dans K1-K45.
+s12,Réfrigérateur,,80,Refrigerateur,exact,
+s12,Congélateur,,81,Congelateur,exact,
+s12,Ventilateur sur pied,,82,Ventilateur,exact,
+s12,Radio simple/Radiocassette,,78,Radio,exact,
+s12,Appareil TV,,77,Television,exact,
+s12,Magnétoscope/CD/DVD,,79,Lecteur VCD/DVD,exact,exp_equip_K5 Lecteur VCD/DVD.
+s12,Antenne parabolique / décodeur,,86,Antenne parabolique,exact,
+s12,"Lave-linge, sèche linge",,,,sans_equivalent,Pas de poste lave-linge/seche-linge dans K1-K45.
+s12,Aspirateur,,,,sans_equivalent,"Pas de poste aspirateur dans K1-K45 (le libelle COICOP de K28 mentionne 'aspirateurs' mais le produit K28 reel est 'Machine a coudre' : incoherence de source, signalee)."
+s12,Climatiseurs/splits,,83,Climatiseur,exact,
+s12,Tondeuse à gazon et autre article de jardinage,,101,Tondeuse a gazon,exact,exp_equip_K27 Tondeuse a gazon.
+s12,Groupe électrogène,,,,sans_equivalent,Pas de poste groupe electrogene dans K1-K45.
+s12,Voiture personnelle,,87,Voiture,exact,
+s12,"Cyclomoteur/Vélomoteur, motocyclette",,90,Velomoteur,agrege,"exp_equip_K16 Velomoteur (regroupe cyclomoteur/motocyclette, l'ENV ne distingue pas)."
+s12,Bicyclette,,89,Bicyclette,exact,
+s12,Appareil photo,,104,Appareil photo numerique,exact,exp_equip_K30 Appareil photo numerique (hypothese : appareils argentiques negligeables en 2021).
+s12,Camescope,,105,Camera,exact,exp_equip_K31 Camera.
+s12,Chaîne Hi Fi,,106,Chaine HIFI,exact,
+s12,Téléphone fixe,,76,Telephone fixe,exact,
+s12,Téléphone portable,,75,Telephone portable,exact,
+s12,Tablette,,100,Tablette,exact,
+s12,Ordinateur,,84,Ordinateur,exact,
+s12,Imprimante/Fax,,,,sans_equivalent,Pas de poste imprimante/fax dans K1-K45.
+s12,Caméra Vidéo,,105,Camera,agrege,Regroupe avec Camescope sous exp_equip_K31 Camera.
+s12,Pirogue et hors-bord (bateaux de plaisance),,92,Pirogue,agrege,Rattache a exp_equip_K18 Pirogue (regroupe avec K23 Bateau de plaisance).
+s12,Fusils de chasse,,,,sans_equivalent,Pas de poste arme a feu dans K1-K45.
+s12,Guitare,,,,sans_equivalent,Pas de poste instrument de musique (achat) dans K1-K45 malgre l'existence d'une valeur d'usage correspondante.
+s12,Piano et autre appareil de musique,,,,sans_equivalent,Idem Guitare : pas de poste achat correspondant dans K1-K45.
+s12,Immeuble/Maison,,,,sans_equivalent,"Bien immobilier, hors nomenclature des biens durables mobiliers K1-K45."
+s12,Terrain non bâti,,,,sans_equivalent,Idem Immeuble/Maison : bien immobilier.

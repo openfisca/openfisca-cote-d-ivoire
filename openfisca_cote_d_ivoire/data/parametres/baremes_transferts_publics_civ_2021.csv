@@ -1,0 +1,15 @@
+code_s15,programme,traitement,montant_unitaire,unite,plafond_unites,attribution,effectif_admin_2021,unite_effectif_admin,depense_admin_2021,source,preuve
+1,Don de céréales,exclu_bareme_non_etabli,,,,,,,,"PAM, barème prévu 0,54 USD/personne/jour x 90 jours ; application 2021 non établie (public-policy-guides/cote-divoire docs/notes/ceq-baremes-2021-s15.md, ligne 1)",rang 3 prévu
+2,Don de farines de céréales,exclu_bareme_non_etabli,,,,,,,,idem ligne 1,rang 3 prévu
+3,Nourriture à l'école (cantines),hors_revenu_en_nature,,,,,,,,"transfert en nature (éducation), hors TaxeIneq_inc_harm",
+4,Nourriture contre travail,zero_inactif_2021,0,,,,0,,0,"PAM, 2021 Annual Country Report : activité FFA non mise en oeuvre en 2021",rang 3 lu
+5,Supplément nutritionnel,exclu_indecidable,,,,,,,,aucun barème ni valeur unitaire publiés (ceq-baremes-2021-s15.md ligne 4),indécidable
+6,HIMO (cash for work),impute,55000,mois,6,beneficiaires_declares_montant_plein,5977,jeunes,572701939,"2 500 FCFA/jour, ≈ 55 000 FCFA/mois, 6 mois (barème lu fin 2020 et 2023, PAS 2021) ; effectif et dépense 2021 : AEJ, RAP 2021 DGBF p. 1283 imprimée",rang 2-3 barème 2021 non lu
+7,Transferts en cash du gouvernement/ONG,impute,36000,paiement,4,menage,192000,ménages,32790000000,"PFSP : 36 000 FCFA/trimestre (filets-sociaux-productifs) ; 192 000 ménages payés 4 trimestres, 32,79 Mds exécutés : RAP 2021 ministère de la Solidarité, DGBF p. 1509-1515 imprimées",rang 2-3 lu
+8,Prise en charge des femmes enceintes,hors_revenu_en_nature,,,,,,,,"transfert en nature (santé), hors TaxeIneq_inc_harm",
+9,Soins des moins de 5 ans,hors_revenu_en_nature,,,,,,,,"transfert en nature (santé), hors TaxeIneq_inc_harm",
+10,Soutien COVID-19,impute,75000,versement_unique,1,menage,136810,ménages,10260750000,"75 000 FCFA par ménage, une fois en 2021 (soutien-covid-19 ; 10 260 750 000 / 136 810)",rang 2 lu
+11,Moustiquaires,hors_revenu_en_nature,,,,,,,,"transfert en nature (santé), hors TaxeIneq_inc_harm",
+12,code 12 sans libellé,exclu_sans_libelle,,,,,,,,"codes 12-14 sans libellé dans la collection ni dans le questionnaire (vague 1, section 15 : programmes 01-11)",
+13,code 13 sans libellé,exclu_sans_libelle,,,,,,,,idem,
+14,code 14 sans libellé,exclu_sans_libelle,,,,,,,,idem,
