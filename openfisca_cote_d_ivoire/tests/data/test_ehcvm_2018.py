@@ -202,8 +202,9 @@ def test_produits_schema_et_cles(prdt, df):
 @pytest.mark.parametrize("achats_durables", ["s12", "conso"])
 def test_produits_aucun_retrait_silencieux(achats_durables):
     """Montant gardé + montants retraits (par motif) = montant des deux sources (``ehcvm_conso:depan`` et
-    ``s12:s12q08``, toutes lignes) ; aucun motif inconnu. Couverture 2018 BEAUCOUP plus faible que 2021 (motif
-    ``sans_equivalent`` majoritaire sur ``ehcvm_conso``, voir :func:`ehcvm_2018.correspondance_2018`)."""
+    ``s12:s12q08``, toutes lignes) ; aucun motif inconnu. Depuis le lot 3 (mapping sémantique), le motif
+    ``sans_equivalent`` sur ``ehcvm_conso`` ne représente plus que 4,9 % de la valeur pondérée (voir
+    :func:`ehcvm_2018.correspondance_2018`)."""
     demo = ehcvm_2018.demographie(DOSSIER)
     prdt_, retraits = ehcvm_2018._produits_et_retraits_2018(DOSSIER, demo, achats_durables)
     source = (ehcvm_2018.table(DOSSIER, "ehcvm_conso_civ2018", ["depan"])["depan"].sum()
@@ -215,15 +216,57 @@ def test_produits_aucun_retrait_silencieux(achats_durables):
 
 
 def test_produits_couverture_correspondance(prdt):
-    """Couverture réelle de la correspondance 2018 (limite documentée, voir :func:`ehcvm_2018.correspondance_2018`) :
-    moins de la moitié de la valeur pondérée de consommation est rattachée à un ``prod_id`` ENV 2015, le reste
-    est en ``sans_equivalent`` faute de mapping sémantique (pas une vraie absence d'équivalent)."""
+    """Couverture réelle de la correspondance 2018 (A3 lot 3, 22/12/2026, voir :func:`ehcvm_2018.correspondance_2018`) :
+    95 % de la valeur pondérée de ``ehcvm_conso`` est maintenant rattachée à un ``prod_id`` ENV 2015 (mapping
+    sémantique des 314 couples ``sans_equivalent`` du lot 2, via la correspondance 2021 ou directement quand 2021
+    n'a pas d'équivalent), le reste (valeurs d'usage des biens durables + ~13 postes sans catégorie ENV, cf.
+    :func:`ehcvm_2018.correspondance_2018`) restant sans équivalent réel."""
     demo = ehcvm_2018.demographie(DOSSIER)
     menages = demo[["hh_id", "pond_i"]].drop_duplicates("hh_id")
     j = prdt.merge(menages, on="hh_id", how="left")
     total_pondere = (j["depense"] * j["pond_i"]).sum()
-    assert total_pondere == pytest.approx(5708e9, rel=0.02)
+    assert total_pondere == pytest.approx(12886e9, rel=0.02)
     corr = ehcvm_2018.correspondance_2018()
     conso_corr = corr[corr["source"] == "ehcvm_conso"]
-    part_sans_equivalent = (conso_corr["methode"] == "sans_equivalent").mean()
-    assert part_sans_equivalent > 0.4  # limite constatée, pas un objectif
+    agg = ehcvm_2018.table(DOSSIER, "ehcvm_conso_civ2018", ["codpr", "modep", "depan", "hhweight"])
+    agg = agg.assign(codpr=agg["codpr"].astype("string"), modep=agg["modep"].astype("string"),
+                     pond=agg["depan"] * agg["hhweight"])
+    agg = agg.groupby(["codpr", "modep"], as_index=False, observed=True)["pond"].sum()
+    m = conso_corr.merge(agg, on=["codpr", "modep"], how="left")
+    m["pond"] = m["pond"].fillna(0.0)
+    part_rattachee = 1 - m.loc[m["methode"] == "sans_equivalent", "pond"].sum() / m["pond"].sum()
+    assert part_rattachee > 0.95  # seuil d'arrêt de la consigne A3 lot 3
+
+
+def test_correspondance_prod_id_et_blocs_alimentaires_2018():
+    """Garde OBLIGATOIRE (A3 lot 3) : tout ``prod_id`` rattaché existe dans la nomenclature ENV 2015, le bloc
+    (Achat/Don/Autoconso) correspond au bon préfixe de variable, un même aliment garde le même numéro ``M`` dans
+    les trois blocs, et quelques rattachements sensibles ciblés sont cohérents avec leur libellé ENV (contre les
+    erreurs trouvées à la relecture en 2021 : numéro M pris pour un prod_id, ex. repas hors ménage -> Pilon et
+    mortier, whisky -> Fauteuil)."""
+    corr = ehcvm_2018.correspondance_2018()
+    env = pd.read_csv(Path(ehcvm_2018.__file__).parent / "parametres" / "produits_env_2015.csv")
+    variable = env.set_index("prod_id")["variable"]
+    avec = corr.dropna(subset=["prod_id"])
+    assert avec["prod_id"].isin(variable.index).all()
+    var = avec["prod_id"].astype(int).map(variable)
+    blocs = {"Achat": "exp_food_M", "Don": "exp_food_gift_M", "Autoconso": "exp_autoconso_M"}
+    aliment = var.str.match(r"exp_(food|food_gift|autoconso)_M\d+$")
+    for modep, prefixe in blocs.items():
+        sel = aliment & (avec["modep"] == modep)
+        assert var[sel].str.startswith(prefixe).all(), modep
+    numero = var[aliment].str.extract(r"M(\d+)$")[0]
+    par_codpr = numero.groupby(avec.loc[aliment, "codpr"]).nunique()
+    assert (par_codpr == 1).all(), par_codpr[par_codpr > 1]
+
+    attendu = {
+        ("Repas hors menage", "Achat"): "Plats exterieurs",
+        ("Riz importé 1", "Achat"): "Riz importe denicachia",
+        ("Riz importé 2", "Achat"): "Riz importe de luxe",
+        ("Carburant pour motocyclette", "Achat"): "Carburant",
+        ("Whisky et autres liqueurs", "Achat"): "Autres boisson alcoolisee",
+        ("Bières industrielles", "Achat"): "Biere",
+    }
+    idx = avec.set_index(["codpr", "modep"])["label_env"]
+    for cle, attendu_label in attendu.items():
+        assert idx.loc[cle] == attendu_label, cle

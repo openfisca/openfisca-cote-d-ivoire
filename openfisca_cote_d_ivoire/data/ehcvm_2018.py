@@ -565,27 +565,37 @@ def construire():
 
 def correspondance_2018():
     """Table ``(source, codpr, modep) -> prod_id`` ENV 2015 pour 2018 (``correspondance_ehcvm2018_env2015.csv``,
-    597 lignes, construite le 22/12/2026, voir A3 lot 2) :
+    597 lignes). Deux lots :
 
-    - ``s12`` (45 articles durables) : libellés IDENTIQUES à 2021 (vérifié, les 45 articles du questionnaire 2018
-      sont un sous-ensemble exact des 45 de 2021) — reprise directe des ``prod_id`` de
-      ``correspondance_ehcvm2021_env2015.csv``, méthode ``identique_2021``.
-    - ``ehcvm_conso`` (552 couples codpr×modep 2018) : 238 couples (43 %, 5 547 Md FCFA pondérés sur 13 391, soit
-      41 %) ont un libellé IDENTIQUE à 2021 après normalisation (accents/casse/espaces, PAS de rapprochement
-      sémantique) : repris directement (``identique_2021``). Les 314 couples restants (7 843 Md, 59 % de la
-      valeur) sont marqués ``sans_equivalent`` : **CE N'EST PAS UNE ABSENCE RÉELLE D'ÉQUIVALENT ENV2015**, c'est
-      un rapprochement SÉMANTIQUE NON FAIT, faute de temps — la nomenclature ``codpr`` 2018 est structurellement
-      différente de 2021 pour l'alimentaire : 2018 utilise des catégories génériques (``Riz importé 1``,
-      ``Poisson frais type 2``) là où 2021 nomme les variétés/espèces (``Riz importé brisure``, ``Poisson frais
-      Appolo``) : AUCUN essai de rapprochement automatique (bag-of-words) n'a été retenu malgré des scores élevés
-      pour certains couples, car un échantillonnage manuel a montré des faux positifs sérieux (ex. ``Sucre`` ->
-      ``Lait concentré sucré``, ``Pate dentifrice`` -> ``Pate d'arachide``, ``Frais scolarite secondaire1`` ->
-      ``Poisson frais Appolo`` par homonymie française ``frais``) : retenir ces appariements aurait été une
-      analogie de nom, interdite par la consigne du projet. **REPORTÉ (gros chantier, du même ordre que la
-      correspondance 2021 initiale) : mapping COICOP produit par produit des ~190 postes alimentaires et de
-      consommation courante 2018 restants**, prioritairement les plus lourds (repas hors ménage ~1 992 Md, riz
-      importé/local ~440 Md, poisson frais/fumé ~440 Md, carburant moto ~223 Md, médicaments ~205 Md, transport
-      urbain taxi ~190 Md, bois de chauffe ~178 Md).
+    - A3 lot 2 (22/12/2026) : ``s12`` (45 articles durables) repris à l'identique de 2021 (``identique_2021``) ;
+      238/552 couples ``ehcvm_conso`` (41 % de la valeur pondérée) au libellé identique à 2021 après
+      normalisation, le reste marqué ``sans_equivalent`` faute de mapping sémantique (budget de temps).
+    - A3 lot 3 (22/12/2026) : mapping sémantique des 314 couples restants, PRODUIT PAR PRODUIT, vérifié par le
+      libellé lu dans deux sources officielles : (1) le DDI ``CIV_2018_EHCVM_v03_M.json`` (catalogue de valeurs
+      de la variable ``codpr``, 338 catégories) et (2) le questionnaire ``S7b_Conso_Al``/``S9a``-``S9f`` de
+      ``civ_ehcvm1_qnr_household_excel_vague1.xlsx``, qui donne pour certains codes le libellé COMPLET quand le
+      DDI l'a renommé en catégorie générique — ex. le DDI appelle ``Poisson frais type 1`` le code 35, dont le
+      libellé réel du questionnaire est ``Tilapia frais (carpe grise importée)`` ; même mécanisme pour les 4
+      catégories de riz (``Riz local type 1/2`` = petit/gros grain ; ``Riz importé 1/2`` = populaire/autre), les
+      2 de poisson fumé et les 4 ``Feuilles locales 1-4`` (= oseille/dah, patate, épinards, kplala — codes
+      85-88 du DDI). Méthode : rattacher d'abord le produit 2018 (par son sens, pas son nom) à un codpr 2021 de
+      ``correspondance_ehcvm2021_env2015.csv`` et reprendre son ``prod_id`` (colonne ``justification`` commençant
+      par ``via 2021 :``) ; à défaut (poste absent du codpr 2021, ex. l'assurance maladie) rattachement direct à
+      un ``prod_id`` ENV justifié. PAS de rapprochement automatique par mots-clés (essai rejeté au lot 2 : faux
+      positifs comme Sucre -> Lait concentré sucré). Résultat (poids de ``ehcvm_conso``, 13 391 Md) : 95,1 %
+      rattaché (identique_2021 238, exact 83, proche 87, agrege 70, coicop 13 couples), 4,9 % ``sans_equivalent``
+      (655,98 Md) dont 600,6 Md de valeurs d'usage des biens durables (règle 2021 : hors périmètre par
+      construction, l'ENV ne reprend que les achats de s12) et ~55 Md de postes réellement sans catégorie ENV
+      (assurance vie, photocopies, légalisation de documents, parking, déménagement, réparations diverses — la
+      plupart déjà ``sans_equivalent`` dans le fichier 2021 lui-même, vérifié). Incertitudes documentées dans la
+      ``justification`` de chaque ligne : poisson/riz générique rattaché au groupe le plus proche faute de mieux
+      (ex. les 4 variétés de poisson frais 2018 rattachées à Appolo, seule catégorie ENV de poisson frais
+      disponible hors carpe rouge/capitaine) ; plusieurs postes 2018 agrègent 2-3 postes distincts de 2021
+      (repas hors ménage, repas de fêtes, habits de fêtes, jus de fruits, crabes/crevettes) : la catégorie
+      majoritaire est retenue, signalé ligne par ligne. Garde testée (``test_correspondance_prod_id_et_blocs_
+      alimentaires_2018``) : tout ``prod_id`` existe dans la nomenclature ENV, le numéro M d'un aliment est le
+      même dans les 3 blocs achat/don/autoconsommation, et quelques rattachements sensibles (repas hors ménage,
+      riz, carburant, alcool) sont vérifiés un par un contre leur libellé ENV.
     """
     from importlib.resources import files
 
@@ -667,9 +677,8 @@ def _produits_et_retraits_2018(dossier, demo, achats_durables):
 
 def produits(dossier, demo, achats_durables="s12"):
     """``TaxeIneq_prdt_CIV`` 2018 : une ligne par ménage × ``prod_id`` ENV 2015, même schéma que
-    :func:`ehcvm_2021.produits` (voir :func:`correspondance_2018` pour la couverture 2018, nettement plus
-    faible que 2021 : 41 % de la valeur de consommation rattachée contre 2021 où la correspondance a été faite
-    produit par produit)."""
+    :func:`ehcvm_2021.produits` (voir :func:`correspondance_2018` : 95,1 % de la valeur pondérée de
+    ``ehcvm_conso`` rattachée depuis le lot 3, contre 41 % au lot 2)."""
     prdt, retraits = _produits_et_retraits_2018(dossier, demo, achats_durables)
     LOG.info("TaxeIneq_prdt_CIV (EHCVM 2018, achats_durables=%s) : %d lignes gardées ; retraits : %s",
              achats_durables, len(prdt),
