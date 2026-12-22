@@ -1,5 +1,25 @@
 # Changelog
 
+### 2.1.0
+
+* Évolution du système socio-fiscal (ajout de paramètres).
+* Zones impactées :
+  - `parameters/prelevements_obligatoires/impot_foncier/irf_personnes_physiques.yaml` (nouveau)
+  - `parameters/prelevements_obligatoires/impots_indirects/droits_douane.yaml`
+  - `parameters/prelevements_obligatoires/impots_indirects/droits_accises/tsu_litre.yaml` (nouveau)
+  - `parameters/prelevements_obligatoires/impots_indirects/droits_accises/tsu_kilogramme.yaml` (nouveau)
+* Détails :
+  - Impôt sur le revenu foncier des personnes physiques : 3 % de la valeur locative au 1er janvier 2014
+    (annexe fiscale 2014, loi n° 2013-908, art. 9 à 11, d'après les notes d'historique du CGI ; texte non lu,
+    valeur d'après DGI, Le système fiscal ivoirien, p. 39).
+  - Droits de douane : documentation corrigée (le PUA et le PCS à 0,8 % sont dans
+    `impots_indirects.prelevements_communautaires`) ; le doublon `droits_douane.prelevement_communautaire_de_solidarite`
+    (1 %, lu par aucune formule) est signalé, conservé pour ne rien casser.
+  - Taxe spécifique unique sur les produits pétroliers : tarifs légaux de l'art. 408 du CGI (ordonnance
+    n° 2014-50, datés de sa signature, le 4 février 2014, borne inférieure) par litre (super 85 F, essence
+    auto 75 F, gas-oil 25 F, huiles minérales 25 F) et par kilogramme (DDO 45 F, fuel-oil 10 F, graisses
+    20 F). La part du Budget, modulée par arrêté mensuel, et la part électricité de 2025 ne sont pas saisies.
+
 ### 2.0.1
 
 * Amélioration de la documentation des paramètres.
