@@ -135,6 +135,22 @@ def test_schema_colonnes(df):
     assert len(COLONNES_INC) == 39
 
 
+def test_beneficiaires_transferts_publics_2018(df):
+    """s15 2018 : bénéficiaires déclarés par programme, SANS montant (aucun barème 2018 lu) ; 10 programmes
+    contrôlés par libellé, moustiquaire = code 10 en 2018 et 11 en 2021 ; lignes = décomptage direct de s15q02."""
+    demo = ehcvm_2018.demographie(DOSSIER)
+    benef = ehcvm_2018.beneficiaires_transferts_publics(DOSSIER, demo)
+    assert list(benef.index) == list(range(1, 11))
+    assert benef.loc[10, "code_2021"] == 11 and (benef.loc[1:9, "code_2021"] == range(1, 10)).all()
+    assert benef["lignes"].to_dict() == {1: 184, 2: 23, 3: 39, 4: 109, 5: 111, 6: 22, 7: 60, 8: 62, 9: 1630,
+                                         10: 7101}
+    brut = pd.read_parquet(Path(DOSSIER) / "s15_me_civ2018.parquet", columns=["s15q02"])
+    assert benef["lignes"].sum() == (brut["s15q02"] == "Oui").sum()
+    assert (benef["individus_hors_perimetre"] == 0).all()
+    assert (benef["menages_ponderes"] <= demo.drop_duplicates("hh_id")["pond_i"].sum()).all()
+    assert df["rev_i_transferts_publics"].isna().all()
+
+
 def test_plafonds_par_conso(df):
     """Règle du 22/12/2026 (k = 10 écrit avant calcul, commune à 2021) : lignes bornées à [−2, 10] × dtot, comptées.
     Sans plafond : transferts 2 633,1 Md (une ligne de 250 M FCFA/mois = 2 028 Md), indépendants taxés 4 957,7 Md."""

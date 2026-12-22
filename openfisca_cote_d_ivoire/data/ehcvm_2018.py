@@ -89,8 +89,9 @@ attribué par individu plutôt qu'à la marge du ménage (:func:`ehcvm_2021._mar
 et ne doit pas changer son résultat). Totaux pondérés 2018 : cultures 959,5 Md, élevage 10,6 Md, pêche 23,9 Md
 (2021 : 1 310,3 / 32,3 / 10,0 Md) — pas d'agrégat externe de revenu agricole trouvé pour recoupement, comme 2021.
 
-Colonnes volontairement à NaN (comme 2021, périmètre non traité dans ce lot) : ``rev_i_transferts_publics``
-(programmes sociaux, section 15, pas de montant direct, barème externe requis — section non ouverte dans ce lot),
+Colonnes volontairement à NaN : ``rev_i_transferts_publics`` (section 15 sans montant ; les barèmes de 2021 ne
+sont pas transposés à 2018 sans source datée ; les bénéficiaires déclarés par programme sont tout de même
+décomptés par :func:`beneficiaires_transferts_publics`, 9 341 lignes « Oui » dont 7 101 moustiquaires),
 ``cov_i_categorie_CGU``, ``cov_i_secteur_calage``, ``cov_i_secteur_activite`` (mêmes raisons que 2021).
 
 Nomenclatures catégorielles (``cov_m_region``, ``cov_i_sexe``...) : codes par rang d'apparition dans la collection
@@ -500,12 +501,93 @@ def agricoles(dossier, demo):
     return m_cultures + m_elevage + m_peche, n_avec, n_sans
 
 
+# Section 15 (programmes de protection sociale), 2018. Questions RENUMÉROTÉES par rapport à 2021 (libellés DDI
+# ``CIV_2018_EHCVM_v03_M.json`` vérifiés) : s15q02 bénéficié (2021 : s15q05), s15q03 ménage/individu (s15q07),
+# s15q04__0-3 bénéficiaires listés (s15q08__0-3), s15q05 nombre de réceptions (s15q09), s15q06a/b durée et unité
+# « Mois »/« Jours » (s15q10a/b, « Jour » en 2021). 10 programmes, sans code COVID : les codes 1-9 ont le même
+# libellé qu'en 2021, le code 10 (moustiquaire) est le code 11 de 2021.
+LIBELLES_S15_2018 = {  # code 2018 -> (début du libellé dans la collection, code 2021 de même libellé)
+    1: ("Don de céréales", 1), 2: ("Don de farines", 2), 3: ("Don de nourriture pour les élèves", 3),
+    4: ("Nourriture contre travail", 4), 5: ("Supplément alimentaire", 5),
+    6: ("Travaux publics à haute intensité", 6), 7: ("Transferts en cash", 7),
+    8: ("Programme de prise en charge des femmes", 8), 9: ("Soins gratuits pour les enfants", 9),
+    10: ("Don de moustiquaire", 11),
+}
+
+
+def _s15_beneficiaires(dossier, demo):
+    """Lignes s15 2018 « bénéficié au cours des 12 derniers mois » (``s15q02`` = Oui) du périmètre, avec le code
+    2018 et le code 2021 de même libellé (:data:`LIBELLES_S15_2018`, contrôlé sur les modalités)."""
+    colonnes_ind = [f"s15q04__{i}" for i in range(4)]
+    s15 = table(dossier, "s15_me_civ2018",
+                ["grappe", "menage", "vague", "s15q01", "s15q02", "s15q03", *colonnes_ind, "s15q05", "s15q06a",
+                 "s15q06b"])
+    categories = list(s15["s15q01"].cat.categories)
+    if len(categories) != len(LIBELLES_S15_2018):
+        raise ValueError(f"s15q01 : {len(categories)} modalités, {len(LIBELLES_S15_2018)} attendues")
+    for code, (debut, _) in LIBELLES_S15_2018.items():
+        if not str(categories[code - 1]).startswith(debut):
+            raise ValueError(f"s15q01 : la modalité {code} est « {categories[code - 1]} », attendu « {debut}… »")
+    s15["code"] = s15["s15q01"].cat.codes.astype("int64") + 1
+    s15["code_2021"] = s15["code"].map({k: v[1] for k, v in LIBELLES_S15_2018.items()})
+    s15 = s15[s15["s15q02"] == "Oui"]
+    menages = demo[["grappe", "menage", "vague"]].drop_duplicates()
+    return s15.merge(menages, on=["grappe", "menage", "vague"], how="inner")
+
+
+def beneficiaires_transferts_publics(dossier, demo):
+    """Bénéficiaires DÉCLARÉS par programme s15 en 2018, SANS montant (``rev_i_transferts_publics`` reste NaN).
+
+    Pourquoi pas de montant : les barèmes de :func:`ehcvm_2021.baremes_transferts_publics` sont datés 2021
+    (PFSP, HIMO, COVID) ; aucun barème 2018 n'a été lu. Les appliquer à 2018 serait une analogie non sourcée.
+
+    Une ligne par code 2018 : ``code_2021`` (même libellé), ``programme`` (libellé de la collection), ``lignes``
+    (ménages déclarants, non pondéré), ``menages_ponderes`` (``pond_i`` du ménage), ``niveau_individu`` (lignes
+    déclarées au niveau individuel), ``individus_listes_ponderes`` (bénéficiaires listés dans ``s15q04__0-3``,
+    présents dans le périmètre, pondérés), ``individus_hors_perimetre`` (numéros listés absents d'``ehcvm_individu``,
+    non pondéré), ``receptions_mediane`` (``s15q05``) et ``duree_mois_mediane`` (``s15q06a``, jours / 30).
+    """
+    cle = ["grappe", "menage", "vague"]
+    s15 = _s15_beneficiaires(dossier, demo)
+    poids = demo[cle + ["pond_i"]].drop_duplicates(cle)
+    s15 = s15.merge(poids, on=cle, how="left", validate="m:1")
+    duree = s15["s15q06a"].astype("float64")
+    s15["duree_mois"] = np.where(s15["s15q06b"].astype("string") == "Jours", duree / 30.0, duree)
+
+    listes = s15.melt(id_vars=cle + ["code", "pond_i", "s15q03"], value_vars=[f"s15q04__{i}" for i in range(4)],
+                      value_name="numind").dropna(subset=["numind"])
+    listes = listes[listes["s15q03"] == "Individu"]
+    individus = demo[cle + ["numind"]].assign(_ok=1)
+    individus["numind"] = individus["numind"].astype("float64")
+    listes = listes.merge(individus, on=cle + ["numind"], how="left", validate="m:1")
+    dans = listes["_ok"].notna()
+
+    out = s15.groupby("code").agg(
+        code_2021=("code_2021", "first"), lignes=("pond_i", "size"), menages_ponderes=("pond_i", "sum"),
+        niveau_individu=("s15q03", lambda s: int((s == "Individu").sum())),
+        receptions_mediane=("s15q05", "median"), duree_mois_mediane=("duree_mois", "median"),
+    )
+    out["individus_listes_ponderes"] = listes[dans].groupby("code")["pond_i"].sum()
+    out["individus_hors_perimetre"] = (~dans).groupby(listes["code"]).sum()
+    programmes = pd.Series([LIBELLES_S15_2018[c][0] for c in LIBELLES_S15_2018], index=list(LIBELLES_S15_2018))
+    out = out.reindex(programmes.index)
+    out.insert(1, "programme", programmes)
+    out["code_2021"] = [LIBELLES_S15_2018[c][1] for c in out.index]
+    entiers = ["lignes", "niveau_individu", "individus_hors_perimetre"]
+    out[entiers] = out[entiers].fillna(0).astype("int64")
+    out[["menages_ponderes", "individus_listes_ponderes"]] = out[
+        ["menages_ponderes", "individus_listes_ponderes"]].fillna(0.0)
+    out.index.name = "code"
+    return out
+
+
 def construire():
     """Construit le tableau individuel (lot 1 : identifiants/démographie, consommation, salariés/pensions,
     transferts privés reçus, chômage/inactif, propriétaire/loyers imputés, autoconsommation, indépendants,
     agricoles).
 
-    Transferts publics : reportés (voir docstring du module), colonne à NaN.
+    Transferts publics : colonne à NaN, aucun barème 2018 lu ; bénéficiaires déclarés par programme, sans montant :
+    :func:`beneficiaires_transferts_publics`.
     """
     dossier = verifier()
     demo = demographie(dossier)
