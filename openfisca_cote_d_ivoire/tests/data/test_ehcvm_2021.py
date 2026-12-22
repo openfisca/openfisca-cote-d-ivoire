@@ -191,6 +191,16 @@ def test_transferts_prives_recus(df):
     assert sans_transfert.sum() > 0 and (~sans_transfert).sum() > 0
 
 
+def test_plafonds_par_conso(df):
+    """Règle du 22/12/2026 (k = 10 écrit avant calcul) : lignes bornées à [−2, 10] × dtot, toutes comptées."""
+    assert ehcvm_2021.JOURNAL_PLAFONDS["independants_2021"]["planchees"] == 122
+    assert ehcvm_2021.JOURNAL_PLAFONDS["independants_2021"]["plafonnees"] == 11
+    assert ehcvm_2021.JOURNAL_PLAFONDS["transferts_prives_2021"] == {
+        "plafonnees": 1, "planchees": 0, "retire": pytest.approx(25_489_835.0)}
+    assert 455e9 < (df["rev_i_independants_taxe"] * df["pond_i"]).sum() < 456e9
+    assert 483e9 < (df["rev_i_autres_transferts"] * df["pond_i"]).sum() < 485e9
+
+
 def test_transferts_publics(df):
     """rev_i_transferts_publics (s15 × barèmes 2021) : seuls les programmes 06, 07, 10 imputés ; conservation
     lignes s15 → individus (au flottant près) ; couverture de l'enquête sous les effectifs administratifs."""

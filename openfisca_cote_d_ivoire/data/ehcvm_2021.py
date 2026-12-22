@@ -206,6 +206,35 @@ def _annualiser(montant, unite):
     return (montant.astype("float64") * facteur).fillna(0.0)
 
 
+PLANCHER_DEFICIT_CONSO = -2.0
+"""Déficit annuel d'une entreprise borné à −2 × dtot du ménage (règle du 22/12/2026, voir :func:`independants`)."""
+PLAFOND_POSITIF_CONSO = 10.0
+"""Flux annuel positif d'une ligne source (marge d'entreprise, versement reçu) borné à 10 × dtot du ménage.
+
+Règle écrite avant calcul le 22/12/2026 (journal ``plan-ehcvm-taxineq.md``) : au-delà, un seul flux impliquerait un
+taux d'épargne > 90 % ; vise les erreurs de saisie ou d'unité (EHCVM 2018 : un versement de 250 M FCFA par mois, une
+entreprise à 350 M FCFA de services par mois), pas les hauts revenus. Même k pour 2018 et 2021, à soumettre aux
+coauteurs avec le plancher des déficits."""
+JOURNAL_PLAFONDS = {}
+"""Dernier comptage par famille : ``{famille: {"plafonnees": n, "planchees": n, "retire": montant non pondéré}}``."""
+
+
+def borner_par_conso(montant, dtot, famille, plancher=True):
+    """Borne chaque ligne source à ``[−2 × dtot, 10 × dtot]`` (plancher optionnel) et compte les lignes touchées
+    dans :data:`JOURNAL_PLAFONDS` (rien n'est modifié en silence)."""
+    montant = np.asarray(montant, dtype="float64")
+    dtot = np.asarray(dtot, dtype="float64")  # NaN (ménage hors périmètre, ligne écartée ensuite) : pas de borne
+    haut = np.where(np.isnan(dtot), np.inf, PLAFOND_POSITIF_CONSO * dtot)
+    bas = np.where(np.isnan(dtot) | (not plancher), -np.inf, PLANCHER_DEFICIT_CONSO * dtot)
+    borne = np.minimum(np.maximum(montant, bas), haut)
+    JOURNAL_PLAFONDS[famille] = {
+        "plafonnees": int((montant > haut).sum()), "planchees": int((montant < bas).sum()),
+        "retire": float((montant - borne).sum()),
+    }
+    LOG.info("%s : %s", famille, JOURNAL_PLAFONDS[famille])
+    return borne
+
+
 def demographie(dossier):
     """Identifiants, poids, démographie et ménage (colonnes directes de la cartographie), restreints au périmètre
     ``ehcvm_welfare`` (12 965 ménages, cross-section)."""
@@ -408,6 +437,9 @@ def independants(dossier, demo):
     extrêmes (41 côté taxé, 81 côté non taxé), laisse inchangés les 1 543 autres déficits. Effet : total pondéré
     ``rev_i_independants_taxe`` passe de −351,7 Md à +461,7 Md FCFA ; ``rev_i_independants_Ntaxe`` de 1 484,5 Md à
     1 912,5 Md.
+
+    Plafond des marges positives (22/12/2026, :data:`PLAFOND_POSITIF_CONSO`, k = 10 écrit avant calcul) : 11
+    entreprises au-delà de 10 × dtot ; taxés 461,7 → 455,5 Md, non taxés 1 912,5 → 1 828,8 Md.
     """
     b = table(dossier, "s10b_me_civ2021",
               ["grappe", "menage", "vague", "s10q15__0", "s10q46", "s10q47", "s10q48", "s10q49", "s10q50",
@@ -425,9 +457,8 @@ def independants(dossier, demo):
     net_annuel = revenu_mensuel * nb_mois - z("s10q55") - z("s10q56")
 
     dtot = b[["grappe", "menage", "vague"]].merge(wel, on=["grappe", "menage", "vague"], how="left")["dtot"]
-    dtot = dtot.astype("float64").fillna(0.0).to_numpy()
-    plafond = -2.0 * dtot
-    net_annuel = np.maximum(net_annuel.to_numpy(), plafond)
+    dtot = dtot.astype("float64").to_numpy()
+    net_annuel = borner_par_conso(net_annuel.to_numpy(), dtot, "independants_2021")
 
     taxe = (b["s10q30"] == "Oui") | (b["s10q31"] == "Oui") | (z("s10q55") > 0)
 
@@ -636,6 +667,11 @@ def transferts_prives_recus(dossier, demo):
     s13["numind"] = s13["s13q11"].astype("int64")
     facteur = s13["s13q22b"].astype("string").map(FREQUENCE_PAR_AN)
     s13["montant_annuel"] = s13["s13q22a"].astype("float64").fillna(0.0) * facteur.fillna(1.0)
+    wel = table(dossier, "ehcvm_welfare_civ2021", ["grappe", "menage", "vague", "dtot"])
+    dtot = s13[["grappe", "menage", "vague"]].merge(wel, on=["grappe", "menage", "vague"], how="left")["dtot"]
+    s13["montant_annuel"] = borner_par_conso(s13["montant_annuel"].to_numpy(),
+                                             dtot.astype("float64").to_numpy(),
+                                             "transferts_prives_2021", plancher=False)
 
     cles = demo[["grappe", "menage", "vague", "numind"]].drop_duplicates()
     apparies = s13.merge(cles.assign(_ok=1), on=["grappe", "menage", "vague", "numind"], how="left")
