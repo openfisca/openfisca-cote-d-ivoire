@@ -19,4 +19,5 @@ metadata:
 unit: /1
 values:
   1950-01-01: 0.8
-  2024-01-01: null
+  2024-01-01:
+    value: null

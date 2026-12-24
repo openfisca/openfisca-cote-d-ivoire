@@ -1,5 +1,19 @@
 # Changelog
 
+### 2.3.2
+
+* Métadonnées seulement ; valeurs et résultats inchangés.
+* Détails : rend les paramètres lisibles par l'explorateur de législation de LexImpact (openfisca-json-model),
+  en vue de parameters.ci.tax-benefit.org.
+  - `units.yaml` : unités des paramètres (`/1`, `currency` en francs CFA, `hour`, `year`, `month`, `day`,
+    `parts`).
+  - `index.yaml` : un titre pour chacun des 18 dossiers.
+  - `abattement`, `abattement_igr`, `impot_salaires` : la valeur `2024-01-01: null` s'écrit
+    `2024-01-01: {value: null}` (même sens ; la forme courte est refusée par json-model).
+  - `droits_douane` : le `href` du nœud devient `reference`.
+  - `attestee_le` est conservé (lu par la chaîne des guides) ; la construction de l'explorateur le convertit en
+    note datée.
+
 ### 2.3.1
 
 * Évolution du système socio-fiscal (bornage d'une variable).
