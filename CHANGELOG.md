@@ -1,5 +1,20 @@
 # Changelog
 
+### 2.3.5
+
+* Évolution du système socio-fiscal (datation des paramètres du tarif extérieur commun d'après les textes UEMOA).
+* Zones impactées :
+  - `parameters/prelevements_obligatoires/impots_indirects/droits_douane.yaml`
+  - `parameters/prelevements_obligatoires/impots_indirects/prelevements_communautaires/prelevement_communautaire_solidarite.yaml`
+  - `parameters/prelevements_obligatoires/impots_indirects/prelevements_communautaires/redevance_statistique.yaml`
+* Détails :
+  - Catégories 0 à 3 du droit de douane : 2000-01-01 (règlement n° 02/97/CM/UEMOA, art. 7 et 14) au lieu de la
+    date conventionnelle 2007-01-01 ; taux inchangés (0, 5, 10, 20 %). Valeurs désormais définies de 2000 à 2006.
+  - PCS : 1 % au 2000-01-01 (acte additionnel n° 07/99), 0,8 % au 2017-07-01 (acte additionnel n° 03/2017) au lieu
+    de 0,8 % au 2018-01-01 seulement.
+  - Redevance statistique : 1 % dès le 2000-01-01 (règlement n° 02/97, art. 8 ; règlement n° 02/2000).
+  - Aucune variable ne lit ces paramètres : résultats de simulation inchangés.
+
 ### 2.3.4
 
 * Métadonnées seulement ; valeurs et résultats inchangés.

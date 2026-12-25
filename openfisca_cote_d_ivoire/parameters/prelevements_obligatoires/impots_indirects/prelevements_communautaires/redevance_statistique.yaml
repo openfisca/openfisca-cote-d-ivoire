@@ -4,8 +4,8 @@ documentation: |
   Datation :
   - 2015-01-01 : entrée en vigueur du TEC de la CEDEAO (circulaire n° 1687 du 29/12/2014, date de
     référence) : 1 % ; taux confirmé par les circulaires n° 1883 (2017) et n° 2258 (2023).
-    Déjà perçue sous le TEC de l'UEMOA (depuis 2000 ; texte ivoirien de mise en œuvre non retrouvé),
-    taux antérieur à 2015 non saisi.
+  - 2000-01-01 : 1 % sous le TEC de l'UEMOA (règlement n° 02/97/CM/UEMOA, art. 8 et 14 ; maintenu par le
+    règlement n° 02/2000, art. 8 nouveau). Saisi depuis la version 2.3.5.
   Paramètre unique de la redevance statistique depuis la version 1.6.0 : le doublon
   droits_douane.redevance_statistique (1 % depuis 2007, attesté au 1er janvier 2015) est supprimé.
   Aucune variable du modèle n'utilise encore ce paramètre.
@@ -15,6 +15,10 @@ metadata:
   - Circulaire n° 1687/MPMB/DGD du 29 décembre 2014 des Douanes ivoiriennes (entrée en vigueur du TEC CEDEAO au 1er janvier 2015), p. 1-2 (RST 1 %, PCC 0,5 %, PCS 1 % transitoire) - https://www.douanes.ci/sites/default/files/tec/circulaires/2488.pdf
   - Circulaire n° 1883 du 12 décembre 2017 des Douanes ivoiriennes (TEC CEDEAO base SH 2017 ; RS 1 %, PCC 0,5 %, PCS 0,8 %, PUA 0,2 %), p. 1-2 - https://www.douanes.ci/sites/default/files/base_documentaire/3786.pdf
   - Circulaire n° 2258/MBPE/DGD du 31 juillet 2023 des Douanes ivoiriennes (TEC CEDEAO base SH 2022 au 8 août 2023 ; mêmes taux), p. 2 - https://www.douanes.ci/sites/default/files/base_documentaire/c_2258.pdf
+  - Règlement n° 02/97/CM/UEMOA du 28 novembre 1997 portant adoption du tarif extérieur commun de l'UEMOA, art. 7 (catégories 0 à 3, 0 %, 5 %, 10 %, 20 %), art. 8 (RS 1 %), art. 14 (art. 7 et 8 en vigueur le 1er janvier 2000) - https://senegalcommerce.sec.gouv.sn/Documents/ELEVAGE/R%C3%A8glements/Adoption%20du%20Tarif%20Ext%C3%A9rieur%20Commun%20de%20l'UEMOA.PDF
+  - Règlement n° 02/2000/CM/UEMOA du 29 juin 2000 modifiant et complétant le règlement n° 02/97/CM/UEMOA, art. 8 nouveau (RS 1 %) - https://www.dge.gouv.ci/sites/default/files/tableau/TEXTES%20COMMUNAUTAIRES%20CLASSSIFIES/UEMOA/REGLEMENT/R%C3%A8glement%20n%C2%B0%2002-%202000-CM-UEMOA%20modifiant%20et%20compl%C3%A9tant%20le%20r%C3%A8glement%2002-97-CM-UEMOA.pdf
 values:
+  2000-01-01:
+    value: 0.01
   2015-01-01:
     value: 0.01

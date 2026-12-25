@@ -11,10 +11,10 @@ documentation: |
   Datation :
   - 2015-01-01 (circulaire n° 1687) : catégorie 4 (35 %), créée par le TEC CEDEAO (acte additionnel
     A/SA.1/06/09 du 22 juin 2009) ; non définie avant.
-  - Catégories 0 à 3, PCS : taux attestés au 1er janvier 2015, déjà en
-    vigueur sous le TEC de l'UEMOA (quatre bandes de 0, 5, 10 et 20 %, depuis 2000 ; texte ivoirien
-    de mise en œuvre non retrouvé). La date conventionnelle de 2007 est conservée, la date
-    d'attestation étant notée en métadonnée (clé attestee_le).
+  - 2000-01-01 (règlement n° 02/97/CM/UEMOA, art. 7 et 14) : catégories 0 à 3 (0, 5, 10 et 20 %) du TEC
+    de l'UEMOA, reprises telles quelles par le TEC de la CEDEAO en 2015 ; le règlement est d'application
+    directe (circulaire ivoirienne de mise en œuvre non retrouvée). Remplace la date conventionnelle de
+    2007 (version 2.3.5).
   - PCS : le paramètre prelevement_communautaire_de_solidarite ci-dessous (1 %, lu par aucune formule)
     double prelevements_communautaires.prelevement_communautaire_solidarite, qui porte le taux de 0,8 %
     daté du 2018-01-01 (convention : date de passage de 1 % à 0,8 % non établie). Conservé pour ne pas
@@ -24,6 +24,7 @@ metadata:
   - Circulaire n° 1687/MPMB/DGD du 29 décembre 2014, Direction générale des Douanes, entrée en vigueur du TEC de la CEDEAO au 1er janvier 2015, p. 1-2 du PDF - https://www.douanes.ci/sites/default/files/tec/circulaires/2488.pdf
   - Circulaire n° 1883/SEPMBPE/DGD du 12 décembre 2017, Direction générale des Douanes, TEC de la CEDEAO basé sur le SH 2017 au 1er janvier 2018, p. 1-2 du PDF - https://www.douanes.ci/sites/default/files/base_documentaire/3786.pdf
   - http://www.dgi.cgici.com/indexs.htm
+  - Règlement n° 02/97/CM/UEMOA du 28 novembre 1997 portant adoption du tarif extérieur commun de l'UEMOA, art. 7 (catégories 0 à 3, 0 %, 5 %, 10 %, 20 %), art. 8 (RS 1 %), art. 14 (art. 7 et 8 en vigueur le 1er janvier 2000) - https://senegalcommerce.sec.gouv.sn/Documents/ELEVAGE/R%C3%A8glements/Adoption%20du%20Tarif%20Ext%C3%A9rieur%20Commun%20de%20l'UEMOA.PDF
   order:
   - exonere
   - equipements
@@ -34,35 +35,31 @@ metadata:
 exonere:
   description: Biens sociaux essentiels
   values:
-    2007-01-01:
+    2000-01-01:
       value: 0
   metadata:
     unit: /1
-    attestee_le: '2015-01-01'
 equipements:
   description: Produits de première nécessité, matières premières de base, biens d’équipement, intrants spécifiques
   values:
-    2007-01-01:
+    2000-01-01:
       value: 0.05
   metadata:
     unit: /1
-    attestee_le: '2015-01-01'
 consommation_intermediaire:
   description: Intrants et produits intermédiaires
   values:
-    2007-01-01:
+    2000-01-01:
       value: 0.10
   metadata:
     unit: /1
-    attestee_le: '2015-01-01'
 consommation_finale:
   description: Biens de consommation finale
   values:
-    2007-01-01:
+    2000-01-01:
       value: 0.20
   metadata:
     unit: /1
-    attestee_le: '2015-01-01'
 biens_specifiques:
   description: Biens spécifiques pour le développement économique
   values:
