@@ -1,17 +1,20 @@
 description: Taux réduit de TVA (hors taxe)
 documentation: |
-  9 % : attesté en vigueur fin 2011 (l'annexe fiscale pour 2012 en étend le champ) et en 2022.
-  Datation : 2003-01-01, date conventionnelle de l'étape « régime codifié au CGI » des repères
-  (réforme de la TVA de 2003) ; texte de rétablissement du taux réduit non retrouvé, date d'effet
-  réelle inconnue. Le 28/12/2011 (ordonnance n° 2011-480 portant budget 2012, dont l'annexe constate
-  le taux en vigueur) est une date de référence : clé attestee_le, et non date de la valeur.
+  9 % : institué à titre permanent par l'annexe fiscale à l'ordonnance n° 2008-381 du 18 décembre 2008
+  portant budget 2009 (art. 2, qui complète l'art. 359 du CGI : lait, pâtes alimentaires à base de semoule
+  de blé dur à 100 %). Date d'effet : 1er janvier 2009, déduite (budget de la gestion 2009 ; l'exposé des
+  motifs dit les mesures temporaires de 2008 « arrivées à expiration au 31 décembre 2008 ») ; le texte lu ne
+  porte pas de formule d'entrée en vigueur. En 2008, un 9 % temporaire (ordonnances n° 2008-219 du
+  16 juillet 2008 et n° 2008-283 du 22 octobre 2008, citées par cet exposé des motifs, non lues) ;
+  non saisi. Champ étendu ensuite (toutes les catégories de lait en 2011, matériels solaires en 2012,
+  viande limitée à la viande de luxe en 2025).
   Historique connu mais non saisi faute de dates sûres : taux réduit égal à la moitié du taux
   normal TTC dès 1962 (Banque mondiale DRD-227, p. 12), soit 10 % TTC en 1982-1993 ; 11 % au
   31/12/1997 (FMI SCR 98/46) ; taux unique de 20 % HT posé par la loi de finances 2001 (art. 6).
-  Avant 2003 : non défini (historique ci-dessus non saisi faute de dates sûres).
+  Avant 2009 : non défini (historique ci-dessus non saisi).
 metadata:
-  attestee_le: '2011-12-28'
   reference:
+  - Annexe fiscale à l'ordonnance n° 2008-381 du 18 décembre 2008 portant Budget de l'État pour la gestion 2009, art. 2 (art. 359 du CGI complété, taux réduit de 9 %), JORCI numéro spécial du 16 avril 2009, p. 5 du PDF (copie Droit-Afrique) - https://www.fichier-pdf.fr/2015/09/08/rci-annexe-fiscale-2009/
   - Annexe fiscale à l'ordonnance n° 2011-480 du 28 décembre 2011 (Budget 2012), art. 2, p. 34-35 du PDF - https://www.dgbf.ci/wp-content/uploads/2022/03/ANNEXE-FISCALE-2012.pdf
   - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, TVA, taux réduit 9 % (art. 359 du CGI), p. 47-48 du PDF - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
   - FMI, SCR 98/46, Summary of the Tax System as of December 31, 1997, 5.1.1 VAT (reduced 11 %), p. 44 (p. 46 du PDF) - https://www.imf.org/external/pubs/ft/scr/1998/cr9846.pdf
@@ -19,4 +22,4 @@ metadata:
   - Annexe fiscale à la loi de finances n° 2024-1109 du 18 décembre 2024 portant Budget de l'État pour l'année 2025, art. 1-4° (art. 359 du CGI modifié, alinéa 2, champ du taux réduit limité à la viande de luxe ; taux de 18 % et 9 % inchangés), p. 48 du PDF - https://www.dgbf.ci/wp-content/uploads/2025/01/Annexe1-Annexe-Fiscale.pdf
 unit: /1
 values:
-  2003-01-01: 0.09
+  2009-01-01: 0.09
