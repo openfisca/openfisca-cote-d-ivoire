@@ -1,5 +1,16 @@
 # Changelog
 
+### 2.3.3
+
+* Métadonnées et paramètres non utilisés ; valeurs et résultats inchangés.
+* Détails :
+  - `impot_salaires`, `contribution_nationale`, `bareme` (IGR) : référence à l'ordonnance n° 2023-719 qui
+    les clôt au 2024-01-01 (fusion dans l'ITS).
+  - `tva/taux_normal` : référence à la loi de finances n° 2001-338 (annexe fiscale, art. 6 : taux unique de
+    20 % hors taxe).
+  - Nouveaux paramètres `prestations/bourses_scolaires/bourse_entiere` (36 000 F) et `demi_bourse`
+    (18 000 F), barème publié le 15 juillet 2021 ; aucune variable ne les utilise encore.
+
 ### 2.3.2
 
 * Métadonnées seulement ; valeurs et résultats inchangés.
