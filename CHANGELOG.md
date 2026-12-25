@@ -1,5 +1,12 @@
 # Changelog
 
+### 2.3.9
+
+* Amélioration technique (métadonnées).
+* Zones impactées : `parameters/prelevements_obligatoires/impot_revenu/bareme_its.yaml`
+* Détails : la description du barème de l'ITS est aussi posée à la racine (elle n'était que sous `metadata`) ;
+  les interfaces qui lisent `description` (Public Policy Lab) affichaient un libellé brut. Aucune valeur changée.
+
 ### 2.3.8
 
 * Évolution du système socio-fiscal (datation d'un paramètre).
