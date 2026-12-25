@@ -1,5 +1,11 @@
 # Changelog
 
+### 2.3.7
+
+* Métadonnées seulement ; valeurs et résultats inchangés.
+* Détails : `tva/taux_normal` et `tva/taux_reduit` citent l'annexe fiscale pour 2025 (loi n° 2024-1109, art. 1-4°),
+  dernière modification de l'art. 359 du CGI qui fixe les deux taux.
+
 ### 2.3.6
 
 * Évolution du système socio-fiscal (datation d'un paramètre déprécié).
