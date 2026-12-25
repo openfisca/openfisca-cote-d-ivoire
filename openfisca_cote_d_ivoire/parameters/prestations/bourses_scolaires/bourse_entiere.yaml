@@ -1,0 +1,15 @@
+description: Bourse entière du secondaire général, par boursier et par an
+metadata:
+  unit: currency
+  reference:
+  - data.gouv.ci, Informations sur le renouvellement des bourses scolaires (MENA, service statistique), jeu créé le 15 juillet 2021, Licence ouverte - https://data.gouv.ci/data-fair/api/v1/datasets/informations-sur-le-renouvellement-des-bourses-scolaires/lines?size=100&format=csv
+  - Abidjan.net, Education nationale - le ministère engagé à faire de l'orientation, de l'affectation et des bourses scolaires un levier d'équité et de mérite (36 000 FCFA la bourse entière, 18 000 FCFA la demi-bourse, versés en une fois) - https://news.abidjan.net/articles/747765/education-nationale-le-ministere-engage-a-faire-de-lorientation-de-laffectation-et-des-bourses-scolaires-un-levier-dequite-et-de-merite
+  documentation: >
+    Attribution : moyenne générale annuelle d'au moins 12 au premier cycle (5e, 4e, 3e) ou d'au moins 11 au second cycle (1re, terminale). Montant versé en une fois par an. Le texte qui fixe le montant n'a pas été
+    retrouvé (l'arrêté n° 0048/MEN/DOB du 21 mai 2012 fixe les conditions d'attribution, texte non
+    consulté) : 2021-07-15 est la date de publication du barème sur data.gouv.ci (date de référence, pas
+    date d'effet). Montant inchangé en avril 2026 (presse).
+    Aucune variable du modèle n'utilise encore ce paramètre.
+values:
+  2021-07-15:
+    value: 36000
