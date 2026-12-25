@@ -1,5 +1,11 @@
 # Changelog
 
+### 2.3.4
+
+* Métadonnées seulement ; valeurs et résultats inchangés.
+* Détails : la référence à l'ordonnance n° 2023-719 ajoutée en 2.3.3 (`impot_salaires`, `contribution_nationale`,
+  `bareme`) contenait « : » et se lisait comme un dictionnaire YAML ; elle redevient une chaîne.
+
 ### 2.3.3
 
 * Métadonnées et paramètres non utilisés ; valeurs et résultats inchangés.
