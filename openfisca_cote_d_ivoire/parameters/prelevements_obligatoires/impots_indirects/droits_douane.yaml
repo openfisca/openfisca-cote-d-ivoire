@@ -18,7 +18,9 @@ documentation: |
   - PCS : le paramètre prelevement_communautaire_de_solidarite ci-dessous (1 %, lu par aucune formule)
     double prelevements_communautaires.prelevement_communautaire_solidarite, qui porte le taux de 0,8 %
     daté du 2018-01-01 (convention : date de passage de 1 % à 0,8 % non établie). Conservé pour ne pas
-    casser les réformes qui le lisent ; à retirer dans une version majeure.
+    casser les réformes qui le lisent ; à retirer dans une version majeure. Daté du 2000-01-01 (acte
+    additionnel n° 07/99 : 1 %) depuis la version 2.3.6 ; le passage à 0,8 % (2017-07-01) n'est porté que par
+    prelevements_communautaires.prelevement_communautaire_solidarite.
 metadata:
   reference:
   - Circulaire n° 1687/MPMB/DGD du 29 décembre 2014, Direction générale des Douanes, entrée en vigueur du TEC de la CEDEAO au 1er janvier 2015, p. 1-2 du PDF - https://www.douanes.ci/sites/default/files/tec/circulaires/2488.pdf
@@ -70,8 +72,7 @@ biens_specifiques:
 prelevement_communautaire_de_solidarite:
   description: Prélèvement Communautaire de Solidarité (PCS)
   values:
-    2007-01-01:
+    2000-01-01:
       value: 0.01
   metadata:
     unit: /1
-    attestee_le: '2015-01-01'
