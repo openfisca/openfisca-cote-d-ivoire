@@ -1,5 +1,13 @@
 # Changelog
 
+### 2.3.6
+
+* Évolution du système socio-fiscal (datation d'un paramètre déprécié).
+* Zones impactées : `parameters/prelevements_obligatoires/impots_indirects/droits_douane.yaml`
+* Détails : `droits_douane.prelevement_communautaire_de_solidarite` (doublon déprécié du PCS, 1 %) est daté du
+  2000-01-01 (acte additionnel n° 07/99) au lieu de la date conventionnelle 2007-01-01, comme les catégories 0 à 3
+  en 2.3.5. Aucune variable ne le lit : résultats inchangés.
+
 ### 2.3.5
 
 * Évolution du système socio-fiscal (datation des paramètres du tarif extérieur commun d'après les textes UEMOA).
