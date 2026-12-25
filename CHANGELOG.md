@@ -1,5 +1,13 @@
 # Changelog
 
+### 2.3.8
+
+* Évolution du système socio-fiscal (datation d'un paramètre).
+* Zones impactées : `parameters/prelevements_obligatoires/impots_indirects/tva/taux_reduit.yaml`
+* Détails : le taux réduit de TVA de 9 % est daté du 2009-01-01 (annexe fiscale pour 2009, ordonnance
+  n° 2008-381, art. 2, qui complète l'art. 359 du CGI) au lieu de la date conventionnelle 2003-01-01 ;
+  `attestee_le` retiré. Avant 2009 le paramètre n'est plus défini.
+
 ### 2.3.7
 
 * Métadonnées seulement ; valeurs et résultats inchangés.
