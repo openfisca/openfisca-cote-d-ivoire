@@ -749,7 +749,7 @@ wheels = [
 
 [[package]]
 name = "openfisca-cote-d-ivoire"
-version = "2.4.1"
+version = "2.4.4"
 source = { editable = "." }
 dependencies = [
     { name = "openfisca-core" },
