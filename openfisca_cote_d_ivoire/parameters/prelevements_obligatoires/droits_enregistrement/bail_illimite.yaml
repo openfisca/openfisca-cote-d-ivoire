@@ -2,9 +2,9 @@ description: Bail à vie ou à durée illimitée
 documentation: |
   Bail à vie ou à durée illimitée — loyers (art. 715 du CGI).
   Datation :
-  - 1950-01-01 (convention, clé attestee_le) : valeur attestée en vigueur au 2011-12-31 (étape « avant 2012 »), date d'effet non établie, appliquée par défaut avant
+  - 1950-01-01 (convention, clé last_value_still_valid_on) : valeur attestée en vigueur au 2011-12-31 (étape « avant 2012 »), date d'effet non établie, appliquée par défaut avant
 metadata:
-  attestee_le: '2011-12-31'
+  last_value_still_valid_on: '2011-12-31'
   reference:
   - Annexe fiscale à l'ordonnance n° 2011-480 du 28 décembre 2011 (budget 2012), art. 21 — exposé des
     motifs (mutation 10 %, bail 2,5 %), p. 75 du PDF (page imprimée 42) - https://www.dgbf.ci/wp-content/uploads/2022/03/ANNEXE-FISCALE-2012.pdf

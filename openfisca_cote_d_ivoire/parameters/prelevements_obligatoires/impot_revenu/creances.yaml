@@ -32,12 +32,12 @@ comptes_de_depots_inferieur_a_1_an:
 comptes_de_depots_inferieur_a_1_an_particuliers:
   description: Taux appliqué aux revenus des comptes de dépôts des particuliers à échéance inférieure ou égale à 1 an
   documentation: |
-    Valeur lue dans le CGI version 2026 (clé attestee_le) ; date d'effet non établie : la note de
+    Valeur lue dans le CGI version 2026 (clé last_value_still_valid_on) ; date d'effet non établie : la note de
     l'article cite l'ord. 87-260, l'ord. 2007-488, les lois 2012-1179 et 2018-984 sans dire lequel de
     ces textes a introduit le taux des particuliers. Appliquée depuis la date conventionnelle 2008-01-01
     des autres taux de l'article.
   metadata:
-    attestee_le: '2026-01-01'
+    last_value_still_valid_on: '2026-01-01'
     reference:
     - Code général des impôts, version 2026, art. 193-2° a (comptes de dépôts, échéance inférieure ou égale à 1 an, particuliers 13,5 %) - https://dgi.cgici.com/V2026/page-57.html
   values:
