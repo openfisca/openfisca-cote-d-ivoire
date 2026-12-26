@@ -1,5 +1,18 @@
 # Changelog
 
+### 2.4.5
+
+* Amélioration technique (métadonnées et une valeur de paramètre inutilisé).
+* Zones impactées : `parameters/prelevements_obligatoires/impot_revenu/` (`creances.yaml`, `abattement.yaml`,
+  `abattement_igr.yaml`).
+* Détails : (1) `creances.bons_et_obligations_tresor_*` (10 %, 5 %, sans source) : référencés à l'annexe fiscale
+  2019 (loi n° 2018-984, art. 12, p. 41 du PDF), qui rappelle ces taux de l'art. 193-2° c du CGI puis abroge cet
+  alinéa et exonère de l'IRC les intérêts des bons et obligations du Trésor souscrits par les personnes physiques
+  (art. 236 ter) : valeur 0 au 2019-01-01 (date déduite du budget de la gestion 2019). Aucune variable n'emploie ces
+  paramètres. (2) `abattement` (20 %) et `abattement_igr` (85 %) : la clôture au 2024-01-01 est référencée à
+  l'ordonnance n° 2023-719 (art. 1 et 2) et à l'annexe fiscale 2025 (art. 16 A, p. 78 du PDF). Aucune formule
+  touchée.
+
 ### 2.4.4
 
 * Amélioration technique (métadonnées des paramètres).

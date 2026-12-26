@@ -88,10 +88,44 @@ comptes_courants_entreprises:
 
 bons_et_obligations_tresor_moins_1_an:
   description: Taux appliqué aux bons et obligations trésor à 3 mois, 6 mois ou 12 mois d’échéance
+  documentation: |
+    Art. 193-2° c du CGI : 10 % pour les bons et obligations du Trésor de 3, 6, 9 ou 12 mois souscrits par les personnes
+    physiques (produits créés en 2004 selon l'exposé des motifs de l'annexe fiscale 2019). Abrogé par l'annexe
+    fiscale 2019 (art. 12), qui exonère de l'IRC ces intérêts (art. 236 ter) : 0 à partir du 1er janvier 2019,
+    date déduite (budget de la gestion 2019 ; le texte ne porte pas de formule d'entrée en vigueur). Date de
+    début du taux non établie (date conventionnelle 2008-01-01). Pour les personnes morales, non modélisé.
+    Aucune variable du modèle n'utilise ce paramètre.
+  metadata:
+    notes:
+      2008-01-01:
+      - 'attestee_le: 2018-12-28 (taux rappelé en vigueur par l''annexe fiscale 2019 ; date d''effet non établie, appliqué par défaut depuis 2008-01-01)'
+    reference:
+      2018-12-28:
+      - Annexe fiscale à la loi n° 2018-984 du 28 décembre 2018 portant Budget de l'État pour l'année 2019, art. 12 (exposé des motifs : taux de l'art. 193-2° c rappelés, PDF p. 41 ; texte B-1/ abrogeant l'art. 193-2° c et B-2/ créant l'art. 236 ter, exonération des intérêts des bons et obligations du Trésor souscrits par les personnes physiques), p. 41 du PDF (page imprimée 17) ; exposé général, p. 9 du PDF (page imprimée 6) - https://budget.gouv.ci/doc/loi/ANNEXE%20FISCALE%202019.pdf
+      2019-01-01:
+      - Annexe fiscale à la loi n° 2018-984 du 28 décembre 2018 portant Budget de l'État pour l'année 2019, art. 12 (exposé des motifs : taux de l'art. 193-2° c rappelés, PDF p. 41 ; texte B-1/ abrogeant l'art. 193-2° c et B-2/ créant l'art. 236 ter, exonération des intérêts des bons et obligations du Trésor souscrits par les personnes physiques), p. 41 du PDF (page imprimée 17) ; exposé général, p. 9 du PDF (page imprimée 6) - https://budget.gouv.ci/doc/loi/ANNEXE%20FISCALE%202019.pdf
   values:
-    2008-01-01: 0.1  # TODO date ?
+    2008-01-01: 0.1  # TODO date ?
+    2019-01-01: 0
 
 bons_et_obligations_tresor_entre_1_an_et_5_ans:
   description: Taux appliqué aux bons et obligations trésor de 3 à 5 ans d’échéance supérieure à 3 ans et inférieure à 5 ans.
+  documentation: |
+    Art. 193-2° c du CGI : 5 % pour les bons et obligations du Trésor de 3 à 5 ans d'échéance souscrits par les personnes
+    physiques (produits créés en 2004 selon l'exposé des motifs de l'annexe fiscale 2019). Abrogé par l'annexe
+    fiscale 2019 (art. 12), qui exonère de l'IRC ces intérêts (art. 236 ter) : 0 à partir du 1er janvier 2019,
+    date déduite (budget de la gestion 2019 ; le texte ne porte pas de formule d'entrée en vigueur). Date de
+    début du taux non établie (date conventionnelle 2008-01-01). Pour les personnes morales, non modélisé.
+    Aucune variable du modèle n'utilise ce paramètre.
+  metadata:
+    notes:
+      2008-01-01:
+      - 'attestee_le: 2018-12-28 (taux rappelé en vigueur par l''annexe fiscale 2019 ; date d''effet non établie, appliqué par défaut depuis 2008-01-01)'
+    reference:
+      2018-12-28:
+      - Annexe fiscale à la loi n° 2018-984 du 28 décembre 2018 portant Budget de l'État pour l'année 2019, art. 12 (exposé des motifs : taux de l'art. 193-2° c rappelés, PDF p. 41 ; texte B-1/ abrogeant l'art. 193-2° c et B-2/ créant l'art. 236 ter, exonération des intérêts des bons et obligations du Trésor souscrits par les personnes physiques), p. 41 du PDF (page imprimée 17) ; exposé général, p. 9 du PDF (page imprimée 6) - https://budget.gouv.ci/doc/loi/ANNEXE%20FISCALE%202019.pdf
+      2019-01-01:
+      - Annexe fiscale à la loi n° 2018-984 du 28 décembre 2018 portant Budget de l'État pour l'année 2019, art. 12 (exposé des motifs : taux de l'art. 193-2° c rappelés, PDF p. 41 ; texte B-1/ abrogeant l'art. 193-2° c et B-2/ créant l'art. 236 ter, exonération des intérêts des bons et obligations du Trésor souscrits par les personnes physiques), p. 41 du PDF (page imprimée 17) ; exposé général, p. 9 du PDF (page imprimée 6) - https://budget.gouv.ci/doc/loi/ANNEXE%20FISCALE%202019.pdf
   values:
-    2008-01-01: 0.05  # TODO date ?
+    2008-01-01: 0.05  # TODO date ?
+    2019-01-01: 0
