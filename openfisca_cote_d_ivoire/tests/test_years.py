@@ -17,8 +17,10 @@ YEARS = [
     "2018", "2019", "2021", "2022", "2023", "2024",
     ]
 
-# Variables dont une entrée vient d'un autre paquet : aucune (les variables CEQ sont dans ce dépôt).
-OUTSIDE_MODEL: set[str] = set()
+# Variables dont une entrée vient d'un autre paquet. Règle (roadmap, 26/12/2026) : revenus = entrées de l'injecteur ;
+# impôts indirects = cadre CEQ (openfisca-ceq-afrique-ouest calcule `tva` et `droits_douane` à partir de la
+# consommation et des taux effectifs) ; `impots_indirects` ne se calcule donc pas dans le modèle seul.
+OUTSIDE_MODEL: set[str] = {"impots_indirects"}
 
 # Deux modes : inversion du salaire net en brut (défaut) et calcul direct depuis le brut.
 MODES = {"inversion": {"inversion": True}, "direct": {"inversion": False}}
@@ -44,21 +46,15 @@ def _connu(variables, modes, annees):
             KNOWN_FAILURES.setdefault((variable, mode), set()).update(annees)
 
 
-# (1) Paramètres absents avant 2008 (date conventionnelle 2008-01-01, aucun texte antérieur saisi ; seules les années testées antérieures sont listées) : impot_revenu[foncier] et impot_revenu.creances[taux] ne sont pas définis
-#     (ParameterNotFoundError), alors que les formules les lisent sans découpage par régime.
+# (1) Paramètres absents avant 2008 (date conventionnelle 2008-01-01) : impot_revenu[foncier] et
+#     impot_revenu.creances[taux] ne sont pas définis (ParameterNotFoundError), alors que les formules les lisent
+#     sans découpage par régime. Décision de l'auteur (26/12/2026, option D puis A) : les notes d'historique du CGI
+#     (DGI, V2026, art. 156 et 193) listent les textes modificatifs sans valeur ni date d'effet ; aucun texte en
+#     libre accès ne date ces taux avant 2008 (IRF : premier texte cité, ord. 2008-381 ; IRC : ord. 87-260 et
+#     2007-488 citées, non lues). Le défaut reste déclaré jusqu'à un texte ; ni zéro silencieux ni date reculée.
 _connu(["impot_revenu", "impot_revenu_foncier", "impots_directs"], ["direct", "inversion"], AVANT_2008)
 _connu(["revenu_foncier_brut"], ["inversion"], AVANT_2008)
 _connu(["impot_revenu_creances", "autres_revenus_du_capital_brut"], ["direct", "inversion"], AVANT_2008)
-# (2) Entrées absentes du modèle seul (variables apportées par openfisca-ceq-afrique-ouest, ou non définies) :
-#     VariableNotFoundError pour revenu_foncier_brut (mode direct), autres_revenus_du_capital (inversion),
-#     autres_revenus_du_capital_brut (direct), revenu_non_salarie (inversion), tva (tous modes).
-_connu(["impot_revenu", "impot_revenu_foncier", "impots_directs"], ["direct"], DEPUIS_2015)
-_connu(["impot_revenu", "impot_revenu_creances", "impots_directs", "autres_revenus_du_capital_brut"],
-       ["inversion"], DEPUIS_2015)
-_connu(["impot_revenu_creances"], ["direct"], DEPUIS_2015)
-_connu(["revenu_non_salarie_brut"], ["inversion"], TOUTES)
-_connu(["impots_indirects"], ["direct", "inversion"], TOUTES)
-
 
 def _situation(mode: str, year: str, case: dict) -> dict:
     """Ménage de deux personnes (référence et conjoint) et un enfant."""

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.4.0
+
+* Évolution technique (entrées du modèle).
+* Zones impactées : `openfisca_cote_d_ivoire/variables/revenus.py`, `openfisca_cote_d_ivoire/tests/test_years.py`
+* Détails : règle « revenus = entrées de l'injecteur ; impôts indirects = cadre CEQ » (décision du 26/12/2026). Nouvelles
+  variables d'entrée `autres_revenus_du_capital` et `revenu_non_salarie` (nettes), et versions brutes
+  `autres_revenus_du_capital_brut`, `revenu_foncier_brut`, `revenu_non_salarie_brut` déclarées en entrée pour le calcul
+  direct (en inversion, elles restent calculées par `inversion.py`). `impots_indirects` (TVA et droits de douane calculés
+  par openfisca-ceq-afrique-ouest) est exclu du balayage du modèle seul. Défauts déclarés retirés du test par année ; seul
+  reste le défaut des taux fonciers et des créances avant 2008 (aucun texte en libre accès ne les date : notes du CGI
+  art. 156 et 193 lues). Aucune valeur ni formule changée.
+
 ### 2.3.11
 
 * Amélioration technique (tests).
