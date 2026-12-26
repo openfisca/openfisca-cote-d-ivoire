@@ -1,5 +1,12 @@
 # Changelog
 
+### 2.4.7
+
+* Amélioration technique (suppression d'un paramètre inutilisé).
+* Zones impactées : `parameters/prelevements_obligatoires/impot_revenu/bareme_pwc.yaml` (supprimé).
+* Détails : barème à 7 tranches (0 à 60 %) sans source, sans date (valeur depuis 1950) ni usage dans le code ; ses
+  seuils sont ceux de l'IGR sur salaires de 1979, sans la tranche à 10 %. `bareme.yaml` porte le barème sourcé.
+
 ### 2.4.6
 
 * Amélioration technique (métadonnées).
