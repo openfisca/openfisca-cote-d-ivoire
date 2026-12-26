@@ -11,13 +11,15 @@ documentation: |
 metadata:
   unit: /1
   reference:
-  - Circulaire n° 1883 du 12 décembre 2017 des Douanes ivoiriennes (TEC CEDEAO base SH 2017 ; RS 1 %, PCC 0,5 %, PCS 0,8 %, PUA 0,2 %), p. 1-2 - https://www.douanes.ci/sites/default/files/base_documentaire/3786.pdf
-  - Circulaire n° 2258/MBPE/DGD du 31 juillet 2023 des Douanes ivoiriennes (TEC CEDEAO base SH 2022 au 8 août 2023 ; mêmes taux), p. 2 - https://www.douanes.ci/sites/default/files/base_documentaire/c_2258.pdf
-  - Circulaire n° 1687/MPMB/DGD du 29 décembre 2014 des Douanes ivoiriennes (entrée en vigueur du TEC CEDEAO au 1er janvier 2015), p. 1-2 (RST 1 %, PCC 0,5 %, PCS 1 % transitoire) - https://www.douanes.ci/sites/default/files/tec/circulaires/2488.pdf
-  - Acte additionnel n° 07/99 du 8 décembre 1999, art. 1er (PCS porté à 1 %) et art. 2 (en vigueur le 1er janvier 2000) - https://www.dge.gouv.ci/sites/default/files/tableau/TEXTES%20COMMUNAUTAIRES%20CLASSSIFIES/UEMOA/ACTE%20ADDITIONNEL/Acte%20additionnel%20n%C2%B0%2007-%2099%20portant%20pr%C3%A9levement...pdf
-  - Acte additionnel n° 03/2017/CCEG/UEMOA du 10 avril 2017 portant réduction du prélèvement communautaire de solidarité, art. 1er (0,8 % à compter du 1er juillet 2017) - https://www.dge.gouv.ci/sites/default/files/tableau/TEXTES%20COMMUNAUTAIRES%20CLASSSIFIES/UEMOA/ACTE%20ADDITIONNEL/Acte%20additionnel%20n%C2%B003-2017--CCEG-UEMOA%20portant%20r%C3%A9duction%20du%20pr%C3%A9l%C3%A8vement%20communautaire%20de%20solidarit%C3%A9%20(PCS).pdf
-  - Acte additionnel n° 01/2018/CCEG/UEMOA fixant le taux du prélèvement communautaire de solidarité, art. 1er (maintenu à 0,8 % à compter du 1er janvier 2019, pour un an) - https://www.dge.gouv.ci/sites/default/files/tableau/TEXTES%20COMMUNAUTAIRES%20CLASSSIFIES/UEMOA/ACTE%20ADDITIONNEL/Acte%20additionnel%20n%C2%B001-2018-CCEG-Uemoa%20fixant%20le%20taux%20du%20pr%C3%A9l%C3%A8vement%20communautaire%20(Pcs)..pdf
-  - Acte additionnel n° 01/2019/CCEG/UEMOA du 12 juillet 2019 fixant le taux du prélèvement communautaire de solidarité, art. 1er (maintenu à 0,80 % à compter du 1er janvier 2020), Bulletin officiel de l'UEMOA n° 105 - https://www.uemoa.int/sites/default/files/bibliotheque/bulletin_officiel_ndeg105.pdf
+    2000-01-01:
+    - Circulaire n° 1687/MPMB/DGD du 29 décembre 2014 des Douanes ivoiriennes (entrée en vigueur du TEC CEDEAO au 1er janvier 2015), p. 1-2 (RST 1 %, PCC 0,5 %, PCS 1 % transitoire) - https://www.douanes.ci/sites/default/files/tec/circulaires/2488.pdf
+    - Acte additionnel n° 07/99 du 8 décembre 1999, art. 1er (PCS porté à 1 %) et art. 2 (en vigueur le 1er janvier 2000) - https://www.dge.gouv.ci/sites/default/files/tableau/TEXTES%20COMMUNAUTAIRES%20CLASSSIFIES/UEMOA/ACTE%20ADDITIONNEL/Acte%20additionnel%20n%C2%B0%2007-%2099%20portant%20pr%C3%A9levement...pdf
+    2017-07-01:
+    - Circulaire n° 1883 du 12 décembre 2017 des Douanes ivoiriennes (TEC CEDEAO base SH 2017 ; RS 1 %, PCC 0,5 %, PCS 0,8 %, PUA 0,2 %), p. 1-2 - https://www.douanes.ci/sites/default/files/base_documentaire/3786.pdf
+    - Circulaire n° 2258/MBPE/DGD du 31 juillet 2023 des Douanes ivoiriennes (TEC CEDEAO base SH 2022 au 8 août 2023 ; mêmes taux), p. 2 - https://www.douanes.ci/sites/default/files/base_documentaire/c_2258.pdf
+    - Acte additionnel n° 03/2017/CCEG/UEMOA du 10 avril 2017 portant réduction du prélèvement communautaire de solidarité, art. 1er (0,8 % à compter du 1er juillet 2017) - https://www.dge.gouv.ci/sites/default/files/tableau/TEXTES%20COMMUNAUTAIRES%20CLASSSIFIES/UEMOA/ACTE%20ADDITIONNEL/Acte%20additionnel%20n%C2%B003-2017--CCEG-UEMOA%20portant%20r%C3%A9duction%20du%20pr%C3%A9l%C3%A8vement%20communautaire%20de%20solidarit%C3%A9%20(PCS).pdf
+    - Acte additionnel n° 01/2018/CCEG/UEMOA fixant le taux du prélèvement communautaire de solidarité, art. 1er (maintenu à 0,8 % à compter du 1er janvier 2019, pour un an) - https://www.dge.gouv.ci/sites/default/files/tableau/TEXTES%20COMMUNAUTAIRES%20CLASSSIFIES/UEMOA/ACTE%20ADDITIONNEL/Acte%20additionnel%20n%C2%B001-2018-CCEG-Uemoa%20fixant%20le%20taux%20du%20pr%C3%A9l%C3%A8vement%20communautaire%20(Pcs)..pdf
+    - Acte additionnel n° 01/2019/CCEG/UEMOA du 12 juillet 2019 fixant le taux du prélèvement communautaire de solidarité, art. 1er (maintenu à 0,80 % à compter du 1er janvier 2020), Bulletin officiel de l'UEMOA n° 105 - https://www.uemoa.int/sites/default/files/bibliotheque/bulletin_officiel_ndeg105.pdf
 values:
   2000-01-01:
     value: 0.01

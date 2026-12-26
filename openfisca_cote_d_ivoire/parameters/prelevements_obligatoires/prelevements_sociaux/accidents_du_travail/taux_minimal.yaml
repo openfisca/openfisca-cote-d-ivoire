@@ -18,11 +18,15 @@ documentation: |
 metadata:
   official_journal_date:
     1999-09-06: "1999-09-02"
+  notes:
+    1950-01-01:
+    - 'Valeur par défaut sans source (aucun texte antérieur à 1999 lu).'
+    - 'FMI, SM/86/128, Côte d''Ivoire - Recent Economic Developments (10 juin 1986), Appendix I « Summary of the Tax System, as at January 1986 », 2 « Social Security contributions », p. 84 du PDF (2,5 %, taux unique, non utilisé pour distinguer minimum et maximum) - https://archivescatalog.imf.org/Details/ArchiveExecutive/125080507'
   reference:
-  - Loi n° 99-477 du 2 août 1999 portant modification du Code de prévoyance sociale (JORCI du 2 septembre 1999), art. 13 et 17, p. 3 du PDF (JO p. 707) - https://www.cnps.ci/wp-content/uploads/2020/08/Loi-n%C2%B0-99-477-du-02-ao%C3%BBt-1999-portant-modification-du-Code-de-Pr%C3%A9voyance-Sociale-Amendment-to-the-Social-Security-Code.pdf
-  - Décret n° 61-175 du 18 mai 1961 fixant les modes de publication des lois et actes réglementaires (JORCI du 8 juin 1961), art. 1er (exécution trois jours francs après la publication au JO) - https://lexterra.ci/data/textes_autres/Publication/1961-05-18_D61-175_Publication.pdf
-  - CNPS, Guide de l'assuré social (2021), p. 9 du PDF (AT 2 à 5 %) - https://www.cnps.ci/wp-content/uploads/2021/04/GUIDE-ASSURE-SOCIAL.pdf
-  - FMI, SM/86/128, Côte d'Ivoire - Recent Economic Developments (10 juin 1986), Appendix I « Summary of the Tax System, as at January 1986 », 2 « Social Security contributions », p. 84 du PDF (2,5 %, taux unique, non utilisé pour distinguer minimum et maximum) - https://archivescatalog.imf.org/Details/ArchiveExecutive/125080507
+    1999-09-06:
+    - Loi n° 99-477 du 2 août 1999 portant modification du Code de prévoyance sociale (JORCI du 2 septembre 1999), art. 13 et 17, p. 3 du PDF (JO p. 707) - https://www.cnps.ci/wp-content/uploads/2020/08/Loi-n%C2%B0-99-477-du-02-ao%C3%BBt-1999-portant-modification-du-Code-de-Pr%C3%A9voyance-Sociale-Amendment-to-the-Social-Security-Code.pdf
+    - Décret n° 61-175 du 18 mai 1961 fixant les modes de publication des lois et actes réglementaires (JORCI du 8 juin 1961), art. 1er (exécution trois jours francs après la publication au JO) - https://lexterra.ci/data/textes_autres/Publication/1961-05-18_D61-175_Publication.pdf
+    - CNPS, Guide de l'assuré social (2021), p. 9 du PDF (AT 2 à 5 %) - https://www.cnps.ci/wp-content/uploads/2021/04/GUIDE-ASSURE-SOCIAL.pdf
 unit: /1
 values:
   1950-01-01: .02

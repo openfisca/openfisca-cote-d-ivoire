@@ -15,10 +15,14 @@ documentation: |
 metadata:
   unit: currency
   reference:
-  - Communiqué du Conseil des ministres du 26 juillet 2017 (décret portant revalorisation du montant des allocations familiales versées par la CNPS), p. 2-3 du PDF - https://www.gouv.ci/uploads/publications/1501147088CCM%20du%2026%2007%2017-V4%20DEF%20(1).pdf
-  - Décret n° 2017-486 du 26 juillet 2017 portant revalorisation du montant des allocations familiales versées par la CNPS (numéro relevé sur NATLEX, texte non retrouvé en libre accès)
-  - CNPS, Bulletin d'informations statistiques sur les prestations familiales, juin 2022, p. 1 du PDF - https://www.cnps.ci/wp-content/uploads/2023/04/BULLETIN-DINFORMATIONS-STATISTIQUES-SUR-LES-PRESTATIONS-FAMILIALES-JUIN-2022.pdf
-  - CNPS, fiche « Allocations familiales », p. 1 du PDF - https://www.cnps.ci/wp-content/uploads/2022/11/ALLOCATIONS-FAMILIALES-V2.pdf
+    2015-01-01:
+    - Communiqué du Conseil des ministres du 26 juillet 2017 (décret portant revalorisation du montant des allocations familiales versées par la CNPS), p. 2-3 du PDF - https://www.gouv.ci/uploads/publications/1501147088CCM%20du%2026%2007%2017-V4%20DEF%20(1).pdf
+    - Décret n° 2017-486 du 26 juillet 2017 portant revalorisation du montant des allocations familiales versées par la CNPS (numéro relevé sur NATLEX, texte non retrouvé en libre accès)
+    2016-07-01:
+    - Communiqué du Conseil des ministres du 26 juillet 2017 (décret portant revalorisation du montant des allocations familiales versées par la CNPS), p. 2-3 du PDF - https://www.gouv.ci/uploads/publications/1501147088CCM%20du%2026%2007%2017-V4%20DEF%20(1).pdf
+    - Décret n° 2017-486 du 26 juillet 2017 portant revalorisation du montant des allocations familiales versées par la CNPS (numéro relevé sur NATLEX, texte non retrouvé en libre accès)
+    - CNPS, Bulletin d'informations statistiques sur les prestations familiales, juin 2022, p. 1 du PDF - https://www.cnps.ci/wp-content/uploads/2023/04/BULLETIN-DINFORMATIONS-STATISTIQUES-SUR-LES-PRESTATIONS-FAMILIALES-JUIN-2022.pdf
+    - CNPS, fiche « Allocations familiales », p. 1 du PDF - https://www.cnps.ci/wp-content/uploads/2022/11/ALLOCATIONS-FAMILIALES-V2.pdf
 values:
   2015-01-01:
     value: 2500

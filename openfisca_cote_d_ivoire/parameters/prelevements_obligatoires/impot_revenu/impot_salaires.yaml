@@ -15,12 +15,14 @@ metadata:
     1950-01-01:
     - 'attestee_le: 1978-01-01 (valeur attestée en vigueur à cette date ; date d''effet non établie, appliquée par défaut depuis 1950-01-01)'
   reference:
-  - Banque mondiale, rapport 3113, Finance in the development of the Ivory Coast, vol. 3, Annex II (31/12/1981), Annex Table 12 « Ivory Coast - Summary of the tax system, January 1978 », ITS (Tax Code art. 47-66), p. 44-49 du PDF - https://documents1.worldbank.org/curated/en/604881468020381349/pdf/multi0page.pdf
-  - FMI, SM/86/128, Ivory Coast - Recent Economic Developments (10 juin 1986), Appendix I « Summary of the Tax System, as at January 1986 », p. 83-89 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125080507
-  - FMI, SM/92/224, Côte d'Ivoire - Recent Economic Developments (23 décembre 1992), Annex II « Summary of Ivoirien Tax System », ITS, p. 136-137 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125104102
-  - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, 2.1.1 IS, p. 18 du PDF - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
-  - FMI, SCR 98/46, Summary of the Tax System as of December 31, 1997, 1.2.2 ITS, p. 41 (p. 43 du PDF) - https://www.imf.org/external/pubs/ft/scr/1998/cr9846.pdf
-  - Ordonnance n° 2023-719 du 13 septembre 2023 portant réforme des impôts sur les traitements et salaires (fusion de l'IS, de la CN et de l'IGR sur salaires dans l'ITS à partir des revenus de 2024, paramètre clos au 2024-01-01) - https://cotedivoirepaie.ci/wp-content/uploads/2023/10/ORDONNANCE-2023-719-DU-13-09-23-REFORME-DES-IMPOTS.pdf
+    1978-01-01:
+    - Banque mondiale, rapport 3113, Finance in the development of the Ivory Coast, vol. 3, Annex II (31/12/1981), Annex Table 12 « Ivory Coast - Summary of the tax system, January 1978 », ITS (Tax Code art. 47-66), p. 44-49 du PDF - https://documents1.worldbank.org/curated/en/604881468020381349/pdf/multi0page.pdf
+    - FMI, SM/86/128, Ivory Coast - Recent Economic Developments (10 juin 1986), Appendix I « Summary of the Tax System, as at January 1986 », p. 83-89 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125080507
+    - FMI, SM/92/224, Côte d'Ivoire - Recent Economic Developments (23 décembre 1992), Annex II « Summary of Ivoirien Tax System », ITS, p. 136-137 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125104102
+    - Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, 2.1.1 IS, p. 18 du PDF - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043
+    - FMI, SCR 98/46, Summary of the Tax System as of December 31, 1997, 1.2.2 ITS, p. 41 (p. 43 du PDF) - https://www.imf.org/external/pubs/ft/scr/1998/cr9846.pdf
+    2024-01-01:
+    - Ordonnance n° 2023-719 du 13 septembre 2023 portant réforme des impôts sur les traitements et salaires (fusion de l'IS, de la CN et de l'IGR sur salaires dans l'ITS à partir des revenus de 2024, paramètre clos au 2024-01-01) - https://cotedivoirepaie.ci/wp-content/uploads/2023/10/ORDONNANCE-2023-719-DU-13-09-23-REFORME-DES-IMPOTS.pdf
 unit: /1
 values:
   1950-01-01: 0.015
