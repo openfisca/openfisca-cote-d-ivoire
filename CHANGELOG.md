@@ -1,5 +1,16 @@
 # Changelog
 
+### 2.3.10
+
+* Amélioration technique (tests).
+* Zones impactées : `openfisca_cote_d_ivoire/tests/test_years.py`
+* Détails : test « chaque variable à formule se calcule pour chaque année d'enquête ou de cas type »
+  (1978, 1985-1988, 2015, 2016, 2018, 2019, 2021-2024), en inversion et en calcul direct, pour un actif et un
+  retraité (52 cas). Il trouve des défauts du modèle, non corrigés ici et déclarés dans `KNOWN_FAILURES` :
+  paramètres `impot_revenu[foncier]` et `impot_revenu.creances[taux]` absents avant 1989 ; entrées
+  `tva`, `revenu_non_salarie`, `autres_revenus_du_capital`, `revenu_foncier_brut` absentes du modèle seul.
+  Aucune valeur ni formule changée.
+
 ### 2.3.9
 
 * Amélioration technique (métadonnées).
