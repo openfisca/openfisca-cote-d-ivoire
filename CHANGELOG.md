@@ -1,5 +1,14 @@
 # Changelog
 
+### 2.4.8
+
+* Amélioration technique (date et métadonnées d'un paramètre).
+* Zones impactées : `parameters/prelevements_obligatoires/droits_enregistrement/droits_sociaux.yaml`.
+* Détails : annexe fiscale 2016 lue (loi n° 2015-840 du 18 décembre 2015, et non du 28 ; art. 12, page imprimée 22) :
+  elle crée l'art. 764 bis du CGI (1 % sur les cessions de droits sociaux). Date d'effet portée du 2016-01-01 au
+  2016-01-04, jour fixé par la note de service DGI n° 4060 jointe à l'annexe (exécution trois jours francs après le
+  JO du 31 décembre 2015). Valeur inchangée.
+
 ### 2.4.7
 
 * Amélioration technique (suppression d'un paramètre inutilisé).
