@@ -1,5 +1,18 @@
 # Changelog
 
+### 2.4.4
+
+* Amélioration technique (métadonnées des paramètres).
+* Zones impactées : 31 fichiers de `openfisca_cote_d_ivoire/parameters/` (droits d'enregistrement, impôt foncier,
+  impôt sur le revenu, droits d'accises, prélèvements communautaires, TVA, prélèvements sociaux, SMIG,
+  allocations familiales) et `creances.yaml`.
+* Détails : (1) 30 paramètres à plusieurs dates de valeur : `metadata.reference` (liste) devient un dictionnaire
+  indexé par la date de valeur que chaque référence atteste ; une référence qui atteste plusieurs valeurs est
+  répétée sous chaque date. Les références qui attestent la valeur de la première date (conventionnelle, 1950-01-01)
+  sont rangées sous cette date (valeur attestée en vigueur à une date ultérieure, cf. `metadata.notes`).
+  (2) 3 taux de `creances.yaml` sans référence (comptes de dépôts à plus d'1 an) : référence au CGI, version 2026,
+  art. 193-2° a (valeurs 10 %, 5 % et 1 % vérifiées). Aucune valeur, date de valeur ni formule touchée.
+
 ### 2.4.3
 
 * Amélioration technique (métadonnées des paramètres).

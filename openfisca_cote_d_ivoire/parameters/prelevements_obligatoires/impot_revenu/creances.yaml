@@ -45,16 +45,28 @@ comptes_de_depots_inferieur_a_1_an_particuliers:
 
 comptes_de_depots_entre_1_et_3_ans:
   description: Taux appliqué aux revenus des comptes de dépôts à échéance supérieure à 1 an et inférieure ou égale à 3 ans
+  metadata:
+    last_value_still_valid_on: '2026-01-01'
+    reference:
+    - Code général des impôts, version 2026, art. 193-2° a (comptes de dépôts, échéance supérieure à 1 an et inférieure ou égale à 3 ans, particuliers et entreprises 10 %) - https://dgi.cgici.com/V2026/page-57.html
   values:
     2008-01-01: 0.1  # TODO date ?
 
 comptes_de_depots_entre_3_et_5_ans:
   description: Taux appliqué aux revenus des comptes de dépôts à échéance supérieure à 3 ans et inférieure ou égale à 5 ans
+  metadata:
+    last_value_still_valid_on: '2026-01-01'
+    reference:
+    - Code général des impôts, version 2026, art. 193-2° a (comptes de dépôts, échéance supérieure à 3 ans et inférieure ou égale à 5 ans, particuliers et entreprises 5 %) - https://dgi.cgici.com/V2026/page-57.html
   values:
     2008-01-01: 0.05  # TODO date ?
 
 comptes_de_depots_superieur_a_5_ans:
   description: Taux appliqué aux revenus des comptes de dépôts à échéances supérieure à 5 ans
+  metadata:
+    last_value_still_valid_on: '2026-01-01'
+    reference:
+    - Code général des impôts, version 2026, art. 193-2° a (comptes de dépôts, échéance supérieure à 5 ans, particuliers et entreprises 1 %) - https://dgi.cgici.com/V2026/page-57.html
   values:
     2008-01-01: 0.01  # TODO date ?
 

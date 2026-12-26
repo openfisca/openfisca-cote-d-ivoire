@@ -12,9 +12,11 @@ documentation: |
 metadata:
   unit: currency
   reference:
-  - Décret n° 2013-791 du 20 novembre 2013 portant revalorisation du salaire minimum interprofessionnel
-    garanti, en abrégé SMIG, art. 1er - https://www.sgg.gouv.ci/photo_doc/1399281753Decret_N_2013_711_du_18_octobre_2013.pdf
-  - Décret n° 2022-986 du 21 décembre 2022 portant revalorisation du SMIG (non lu) - https://wagetable.com/minimum-wage/c-te-divoire/2026/
+    2013-11-20:
+    - Décret n° 2013-791 du 20 novembre 2013 portant revalorisation du salaire minimum interprofessionnel
+      garanti, en abrégé SMIG, art. 1er - https://www.sgg.gouv.ci/photo_doc/1399281753Decret_N_2013_711_du_18_octobre_2013.pdf
+    2023-01-01:
+    - Décret n° 2022-986 du 21 décembre 2022 portant revalorisation du SMIG (non lu) - https://wagetable.com/minimum-wage/c-te-divoire/2026/
 values:
   1994-01-01:
     value: 36607
