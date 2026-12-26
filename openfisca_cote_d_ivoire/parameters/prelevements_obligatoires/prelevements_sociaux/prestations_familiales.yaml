@@ -25,7 +25,7 @@ metadata:
   threshold_unit: currency
   rate_unit: /1
   reference:
-    1950-01-01:
+    1986-01-01:
     - FMI, SM/86/128, Côte d'Ivoire - Recent Economic Developments (10 juin 1986), Appendix I « Summary of the Tax System, as at January 1986 », 2 « Social Security contributions », p. 84 du PDF (5,5 %, plafond de 840 000 F par an) - https://archivescatalog.imf.org/Details/ArchiveExecutive/125080507
     1999-09-06:
     - Loi n° 99-477 du 2 août 1999 portant modification du Code de prévoyance sociale (JORCI du 2 septembre 1999), art. 12, p. 2 du PDF (JO p. 706) - https://www.cnps.ci/wp-content/uploads/2020/08/Loi-n%C2%B0-99-477-du-02-ao%C3%BBt-1999-portant-modification-du-Code-de-Pr%C3%A9voyance-Sociale-Amendment-to-the-Social-Security-Code.pdf

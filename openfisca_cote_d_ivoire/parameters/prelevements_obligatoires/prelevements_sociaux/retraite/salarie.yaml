@@ -22,14 +22,10 @@ metadata:
   notes:
     1950-01-01:
     - 'attestee_le: 2013-01-01 (valeur attestée en vigueur à cette date ; date d''effet non établie, appliquée par défaut depuis 1950-01-01)'
+    - 'FMI, SM/86/128, Côte d''Ivoire - Recent Economic Developments (10 juin 1986), Appendix I « Summary of the Tax System, as at January 1986 », 2 « Social Security contributions », p. 84 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125080507 (état antérieur non saisi : 1,2 % salarié au 1er janvier 1986)'
   threshold_unit: currency
   rate_unit: /1
   reference:
-    1950-01-01:
-    - Ordonnance n° 2012-03 du 11 janvier 2012 modifiant les articles 22, 50, 95, 149 à 163 ter et complétant l'article 168 de la loi n° 99-477, art. 22 nouveau, p. 1-2 du PDF (copie ressaisie, portail eRegulations Côte d'Ivoire) - https://cotedivoire.eregulations.org/media/ordonnance_code_prevoyance_sociale_225.pdf
-    - CNPS, Guide de l'assuré social (2021), p. 9 du PDF (14 %, 7,7 % / 6,3 %) - https://www.cnps.ci/wp-content/uploads/2021/04/GUIDE-ASSURE-SOCIAL.pdf
-    - CNPS, Guide de l'employeur (2021), p. 12 du PDF (répartition 55/45 ; plafond de 1 647 315 F) - https://www.cnps.ci/wp-content/uploads/2021/04/GUIDE-EMPLOYEUR.pdf
-    - FMI, SM/86/128, Côte d'Ivoire - Recent Economic Developments (10 juin 1986), Appendix I « Summary of the Tax System, as at January 1986 », 2 « Social Security contributions », p. 84 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125080507
     2012-01-11:
     - Ordonnance n° 2012-03 du 11 janvier 2012 modifiant les articles 22, 50, 95, 149 à 163 ter et complétant l'article 168 de la loi n° 99-477, art. 22 nouveau, p. 1-2 du PDF (copie ressaisie, portail eRegulations Côte d'Ivoire) - https://cotedivoire.eregulations.org/media/ordonnance_code_prevoyance_sociale_225.pdf
     - Communiqué du Conseil des ministres du 11 janvier 2012 (8 % avant la réforme, 12 % en 2012, 14 % dès janvier 2013), p. 2-3 du PDF - https://www.gouv.ci/uploads/publications/1372331568CCM_11_01_2012.pdf
