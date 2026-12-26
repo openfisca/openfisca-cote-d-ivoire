@@ -1,5 +1,12 @@
 # Changelog
 
+### 2.3.11
+
+* Amélioration technique (tests).
+* Zones impactées : `openfisca_cote_d_ivoire/tests/test_years.py`
+* Détails : libellé corrigé : les paramètres `impot_revenu[foncier]` et `impot_revenu.creances[taux]` sont absents avant
+  2008 (date conventionnelle 2008-01-01), et non avant 1989. Aucune valeur ni formule changée.
+
 ### 2.3.10
 
 * Amélioration technique (tests).
