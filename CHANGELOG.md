@@ -1,5 +1,15 @@
 # Changelog
 
+### 2.4.1
+
+* Amélioration technique (paramètres).
+* Zones impactées : `openfisca_cote_d_ivoire/parameters/prelevements_obligatoires/impot_revenu/creances.yaml`
+* Détails : CGI version 2026, art. 193-2° a : le taux des comptes de dépôts à 1 an au plus distingue les particuliers
+  (13,5 %) des entreprises (16,5 %). Nouveau paramètre `comptes_de_depots_inferieur_a_1_an_particuliers` (13,5 %,
+  `attestee_le: 2026-01-01`, date d'effet non établie, valeur appliquée depuis la date conventionnelle 2008-01-01) ;
+  `comptes_de_depots_inferieur_a_1_an` est désormais décrit comme le taux des entreprises. Aucune formule ne lit ces
+  taux : aucun résultat changé.
+
 ## 2.4.0
 
 * Évolution technique (entrées du modèle).
