@@ -1,5 +1,15 @@
 # Changelog
 
+### 2.4.6
+
+* Amélioration technique (métadonnées).
+* Zones impactées : `parameters/prelevements_obligatoires/impot_foncier/` (`ipf_productif_personnes_physiques`,
+  `irf_entreprises`, `irf_personnes_physiques`) et `parameters/prestations/soutien_covid_19/transfert_menage.yaml`.
+* Détails : annexe fiscale 2014 (loi n° 2013-908, JORCI du 27 décembre 2013, p. 335) lue : ses art. 9 à 11 touchent
+  au champ des impôts fonciers (art. 156 et 158 du CGI ; l'art. 11 soumet à l'IPF les immeubles bâtis productifs),
+  aucun taux n'y est fixé ; référence ajoutée et documentation corrigée (la date de 2014 n'est pas celle des taux
+  de l'IRF). COVID-19 : la date du 1er mai 2020 est dite date d'annonce. Aucune valeur ni formule touchée.
+
 ### 2.4.5
 
 * Amélioration technique (métadonnées et une valeur de paramètre inutilisé).
