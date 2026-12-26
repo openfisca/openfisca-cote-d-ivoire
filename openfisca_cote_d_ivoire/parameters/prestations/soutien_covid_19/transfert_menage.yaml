@@ -10,6 +10,8 @@ metadata:
     une fois (136 810 ménages). Les bénéficiaires des filets sociaux productifs sont exclus. Fin du dispositif non
     datée sur pièce : aucun versement documenté après 2021 ; la variable `soutien_covid_transfert` est bornée
     à 2020-2021 (`end`), la valeur du paramètre reste ouverte.
+    Date du 1er mai 2020 : mois de l'annonce des premiers versements (article de l'UGP du 4 mai 2020), pas une
+    date d'effet lue sur un texte (jour conventionnel).
 values:
   2020-05-01:
     value: 75000

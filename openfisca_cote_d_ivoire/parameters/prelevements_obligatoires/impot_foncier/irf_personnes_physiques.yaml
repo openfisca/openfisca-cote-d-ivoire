@@ -2,11 +2,12 @@ description: Impôt sur le revenu foncier, personnes physiques
 documentation: |
   Impôt sur le revenu foncier, personnes physiques — immeubles productifs de revenus — valeur locative.
   Datation :
-  - 2014-01-01 : étape « 2014-2023 ». D'après les notes d'historique du CGI, le taux provient de l'annexe
-    fiscale 2014 (loi n° 2013-908, art. 9 à 11), non disponible en libre accès : texte de loi non lu, date
-    d'effet à vérifier ; valeur d'après DGI, Le système fiscal ivoirien (2024), p. 39 du PDF. Date du JO inconnue.
+  - 2014-01-01 : étape « 2014-2023 ». Les notes d'historique du CGI citent l'annexe fiscale 2014 (loi n° 2013-908,
+    art. 9 à 11), lue (JORCI du 27/12/2013, p. 335) : ces articles touchent au champ (art. 156 et 158 du CGI), pas au
+    taux de 3 % ; la date de 2014 n'est donc pas celle du taux (date d'effet non établie, à vérifier) ; valeur d'après DGI, Le système fiscal ivoirien (2024), p. 39 du PDF. Date du JO inconnue.
 metadata:
   reference:
+  - Annexe fiscale à la loi n° 2013-908 du 26 décembre 2013 portant Budget de l'État pour l'année 2014, art. 9 (art. 156 du CGI, alinéa 2 supprimé), 10 et 11 (art. 158 : l'impôt sur le patrimoine foncier porte sur « des immeubles bâtis productifs de revenus fonciers »), JORCI du 27 décembre 2013, p. 335 (copie Droit-Afrique, archive web du 29/06/2024, scan, lu par OCR) ; aucun taux d'impôt foncier n'y est fixé - http://web.archive.org/web/20240629200046/http://droit-afrique.com/upload/doc/cote-divoire/RCI-Annexe-fiscale-2014.pdf
   - DGI, Le système fiscal ivoirien (2024) — impôts fonciers, p. 36-43 du PDF (IRF p. 39 ; IPF bâti p.
     39-40 ; non bâti p. 41 ; TVHA p. 43) - https://dgi.gouv.ci/assets/documents/LE%20SYSTEME%20FISCAL%20IVOIRIEN.pdf
   - Annexe fiscale à la loi n° 2019-1080 du 18 décembre 2019 (budget 2020), art. 8 (SCI de copropriété
