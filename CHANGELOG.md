@@ -1,5 +1,15 @@
 # Changelog
 
+### 2.4.2
+
+* Amélioration technique (métadonnées des paramètres).
+* Zones impactées : 9 fichiers de `openfisca_cote_d_ivoire/parameters/prelevements_obligatoires/` (droits
+  d'enregistrement : associations, bail_duree_limitee, bail_illimite, fonds_commerce, immeubles_etranger, partage ;
+  impôt sur le revenu : creances, foncier ; prélèvement de l'Union africaine).
+* Détails : `metadata.attestee_le`, refusée par openfisca-json-model (l'explorateur de paramètres ne se construit pas),
+  renommée `last_value_still_valid_on`, la clé OpenFisca du même fait, là où la date attestée n'est pas antérieure à la
+  dernière valeur (`ppg-explorer fix --tier A`). Aucune valeur ni formule touchée.
+
 ### 2.4.1
 
 * Amélioration technique (paramètres).
