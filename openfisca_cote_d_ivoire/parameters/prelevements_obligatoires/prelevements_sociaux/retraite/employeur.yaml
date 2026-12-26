@@ -6,7 +6,7 @@ documentation: |
   Datation :
   - 2013-01-01 (ordonnance n° 2012-03 du 11 janvier 2012, art. 22 nouveau : 14 % au-delà du
     31 décembre 2012, répartition 55/45) : taux de 7,7 %, attesté aussi par les guides de la CNPS
-    (2021) et la fiche « Recouvrement » (2018). Appliqué par défaut depuis 1950 (clé attestee_le),
+    (2021) et la fiche « Recouvrement » (2018). Appliqué par défaut depuis 1950 (note attestee_le de metadata.notes),
     faute de saisie de l'historique ci-dessous.
   - 2012-01-11 (même ordonnance, à compter de sa signature et jusqu'au 31 décembre 2012) : 12 %,
     répartis 55/45, soit 6,6 % à la charge de l'employeur.
@@ -19,7 +19,9 @@ documentation: |
   CNPS). Le plafond intermédiaire de 2 700 000 F (45 x 60 000 F, guide de l'assuré social de 2021)
   n'est pas saisi : sa date d'effet n'est pas établie (SMIG de 60 000 F au 20 novembre 2013).
 metadata:
-  attestee_le: '2013-01-01'
+  notes:
+    1950-01-01:
+    - 'attestee_le: 2013-01-01 (valeur attestée en vigueur à cette date ; date d''effet non établie, appliquée par défaut depuis 1950-01-01)'
   threshold_unit: currency
   rate_unit: /1
   reference:

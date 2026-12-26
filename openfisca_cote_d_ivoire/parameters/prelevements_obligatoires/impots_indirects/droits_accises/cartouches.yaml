@@ -9,10 +9,11 @@ metadata:
   official_journal_date:
     1970-04-26: "1970-04-15"
   reference:
-  - Direction des douanes, circulaire n° 66 du 30 avril 1970 (loi de finances pour 1970, n° 70-209, art. 19), « Date d'application » - https://www.douanes.ci/sites/default/files/base_documentaire/2708.pdf
-  - DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, p. 53 (eau) et p. 55 (cartouches) du PDF - https://dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf
-  - DGI, Le système fiscal ivoirien (2024), p. 54 du PDF (eau) - https://dgi.gouv.ci/assets/documents/LE%20SYSTEME%20FISCAL%20IVOIRIEN.pdf
-  - Code général des impôts (HTML DGI 2026), art. 418-IV - https://dgi.cgici.com/V2026/page-124.html
+    1970-04-26:
+      - Direction des douanes, circulaire n° 66 du 30 avril 1970 (loi de finances pour 1970, n° 70-209, art. 19), « Date d'application » - https://www.douanes.ci/sites/default/files/base_documentaire/2708.pdf
+      - DGI, Impôts et taxes en Côte d'Ivoire, édition 2025, p. 53 (eau) et p. 55 (cartouches) du PDF - https://dgi.gouv.ci/assets/documents/IMPOTS%20ET%20TAXES%20EN%20COTE%20D'IVOIRE%20.pdf
+      - DGI, Le système fiscal ivoirien (2024), p. 54 du PDF (eau) - https://dgi.gouv.ci/assets/documents/LE%20SYSTEME%20FISCAL%20IVOIRIEN.pdf
+      - Code général des impôts (HTML DGI 2026), art. 418-IV - https://dgi.cgici.com/V2026/page-124.html
   unit: currency
 values:
   1970-04-26:

@@ -2,12 +2,14 @@ description: Droit de vente d'immeubles
 documentation: |
   Droit de vente d'immeubles — prix de cession (art. 760 du CGI).
   Datation :
-  - 1950-01-01 (convention, clé attestee_le) : valeur attestée en vigueur au 2011-12-31 (étape « avant 2012 »), date d'effet non établie, appliquée par défaut avant
+  - 1950-01-01 (convention, note attestee_le de metadata.notes) : valeur attestée en vigueur au 2011-12-31 (étape « avant 2012 »), date d'effet non établie, appliquée par défaut avant
   - 2013-05-19 : étape « 2013-2015 (baisse du droit de mutation immobilière) » ; date d'effet calculée (trois jours francs après le JO n° 03 spécial du 15/05/2013, p. 29, décret n° 61-175 ; JO identifié aux index, non lu) ; le 24/04/2013 est la date de signature de l'ordonnance n° 2013-280 (date de référence) (statut annonce dans les repères : texte de loi non lu, date d'après les sources citées)
   - 2014-04-22 : étape « 2013-2015 (baisse du droit de mutation immobilière) » ; date d'effet calculée (trois jours francs après le JO n° 4 spécial du 18/04/2014, décret n° 61-175) (statut annonce dans les repères : texte de loi non lu, date d'après les sources citées) ; texte rattaché : Ordonnance n° 2014-163 du 2 avril 2014 (transcription par l'étude notariale Angoua, source non officielle)
   - 2015-04-14 : étape « 2013-2015 (baisse du droit de mutation immobilière) » ; date d'effet calculée (trois jours francs après le JO n° 05 spécial du 10/04/2015, p. 64, décret n° 61-175) (statut annonce dans les repères : texte de loi non lu, date d'après les sources citées) ; texte rattaché : Communiqué du Conseil des ministres du 22 avril 2015 (ratification de l'ordonnance n° 2015-206 du 24 mars 2015 modifiant l'article 760 du CGI, tel que modifié par l'ordonnance n° 2014-163), p. 3 du PDF
 metadata:
-  attestee_le: '2011-12-31'
+  notes:
+    1950-01-01:
+    - 'attestee_le: 2011-12-31 (valeur attestée en vigueur à cette date ; date d''effet non établie, appliquée par défaut depuis 1950-01-01)'
   official_journal_date:
     2013-05-19: "2013-05-15"
     2014-04-22: "2014-04-18"

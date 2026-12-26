@@ -4,15 +4,17 @@ documentation: |
   revenu net imposable avant déduction de l'IGR lui-même (DGI 2022, p. 20). Seuls les versements
   volontaires de retraite et primes d'assurance vie (dans la limite de 6 % du revenu net) sont en
   outre déductibles : non modélisés. Les cotisations sociales obligatoires ne sont pas déduites.
-  Datation : formule attestée en décembre 1992 (FMI SM/92/224 : « R = [80% B-(IS+CN)]*85% » ; clé
-  attestee_le), au 31/12/1997 (FMI) et en 2022 (DGI). Appliquée par défaut depuis 1950, faute de
+  Datation : formule attestée en décembre 1992 (FMI SM/92/224 : « R = [80% B-(IS+CN)]*85% » ; note
+  attestee_le de metadata.notes), au 31/12/1997 (FMI) et en 2022 (DGI). Appliquée par défaut depuis 1950, faute de
   source : en 1978-1986, les résumés du système fiscal (Banque mondiale, FMI) ne citent que des
   déductions de retraite (jusqu'à 6 %) et de « specified expenses (up to 15 per cent) », peut-être
   l'origine du facteur 85 %, sans mention de la déduction de l'IS et de la CN. Les résultats avant
   1992 reposent donc sur la formule de 1992. Sans objet à partir de 2024 (IGR sur salaires
   fusionné dans l'ITS) : clos au 2024-01-01 (valeur null : non défini ensuite).
 metadata:
-  attestee_le: '1992-12-23'
+  notes:
+    1950-01-01:
+    - 'attestee_le: 1992-12-23 (valeur attestée en vigueur à cette date ; date d''effet non établie, appliquée par défaut depuis 1950-01-01)'
   reference:
   - FMI, SM/92/224, Côte d'Ivoire - Recent Economic Developments (23 décembre 1992), Annex II « Summary of Ivoirien Tax System », IGR, p. 136-137 du PDF - https://archivescatalog.imf.org/Details/ArchiveExecutive/125104102
   - Banque mondiale, rapport 3113, Finance in the development of the Ivory Coast, vol. 3, Annex II (31/12/1981), Annex Table 12 « Ivory Coast - Summary of the tax system, January 1978 », IGR (déductions), p. 44-49 du PDF - https://documents1.worldbank.org/curated/en/604881468020381349/pdf/multi0page.pdf

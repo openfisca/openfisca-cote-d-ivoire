@@ -9,11 +9,13 @@ documentation: |
   inconnues). Le 1er janvier est une convention pour 1982, 1994 et 2003 (année seule connue).
   18 % à partir de 2003 : loi de finances 2003 non consultée ; taux attesté en vigueur fin 2011 et
   en 2022.
-  Valeur par défaut avant 1982 : le taux de 1982 (25 % HT) est appliqué depuis 1950 (clé
-  attestee_le), faute de saisie des taux antérieurs ci-dessus ; à corriger si l'on simule avant
+  Valeur par défaut avant 1982 : le taux de 1982 (25 % HT) est appliqué depuis 1950 (note
+  attestee_le de metadata.notes), faute de saisie des taux antérieurs ci-dessus ; à corriger si l'on simule avant
   1982.
 metadata:
-  attestee_le: '1982-01-01'
+  notes:
+    1950-01-01:
+    - 'attestee_le: 1982-01-01 (valeur attestée en vigueur à cette date ; date d''effet non établie, appliquée par défaut depuis 1950-01-01)'
   reference:
   - Banque mondiale, DRD-227, Heian et Monson, The Value-Added Tax in the Côte d'Ivoire, février 1987, p. 12 (taux TTC, p. 19 du PDF) et tableau 6 (p. 27 du PDF) - https://documents1.worldbank.org/curated/en/632961468770351612/pdf/multi-page.pdf
   - Banque mondiale, rapport 13115-CI, 7 juin 1994, p. 11 du PDF (réforme de janvier 1994, 25 % → 20 %) - https://documents1.worldbank.org/curated/en/794961468244804646/pdf/multi-page.pdf

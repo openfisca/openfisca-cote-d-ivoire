@@ -5,8 +5,9 @@ documentation: |
   - 2019-01-01 : étape « Marbres, véhicules ≥ 13 CV — depuis 2019 »
 metadata:
   reference:
-  - Annexe fiscale à la loi n° 2018-984 du 28 décembre 2018 (budget 2019), art. 9, p. 8 (note) et p. 37
-    (texte) du PDF - https://tresor.gouv.ci/tres/wp-content/uploads/2019/01/Annexe_fiscale_2019-1.pdf
+    2019-01-01:
+      - Annexe fiscale à la loi n° 2018-984 du 28 décembre 2018 (budget 2019), art. 9, p. 8 (note) et p. 37
+        (texte) du PDF - https://tresor.gouv.ci/tres/wp-content/uploads/2019/01/Annexe_fiscale_2019-1.pdf
   unit: /1
 values:
   2019-01-01:
