@@ -32,8 +32,8 @@ PERSON_CASES = {"actif": {"age": 40}, "retraite": {"age": 67, "pension_retraite"
 
 # Défauts connus du modèle, constatés par ce balayage et NON corrigés ici (une PR par sujet) :
 # {(variable, mode): années}. Chaque défaut reste visible ici ; le retirer en le corrigeant.
-AVANT_1989 = {"1978", "1985", "1986", "1987", "1988"}
-DEPUIS_2015 = set(YEARS) - AVANT_1989
+AVANT_2008 = {"1978", "1985", "1986", "1987", "1988"}
+DEPUIS_2015 = set(YEARS) - AVANT_2008
 TOUTES = set(YEARS)
 KNOWN_FAILURES: dict[tuple[str, str], set[str]] = {}
 
@@ -44,11 +44,11 @@ def _connu(variables, modes, annees):
             KNOWN_FAILURES.setdefault((variable, mode), set()).update(annees)
 
 
-# (1) Paramètres absents avant 1989 : impot_revenu[foncier] et impot_revenu.creances[taux] ne sont pas définis
+# (1) Paramètres absents avant 2008 (date conventionnelle 2008-01-01, aucun texte antérieur saisi ; seules les années testées antérieures sont listées) : impot_revenu[foncier] et impot_revenu.creances[taux] ne sont pas définis
 #     (ParameterNotFoundError), alors que les formules les lisent sans découpage par régime.
-_connu(["impot_revenu", "impot_revenu_foncier", "impots_directs"], ["direct", "inversion"], AVANT_1989)
-_connu(["revenu_foncier_brut"], ["inversion"], AVANT_1989)
-_connu(["impot_revenu_creances", "autres_revenus_du_capital_brut"], ["direct", "inversion"], AVANT_1989)
+_connu(["impot_revenu", "impot_revenu_foncier", "impots_directs"], ["direct", "inversion"], AVANT_2008)
+_connu(["revenu_foncier_brut"], ["inversion"], AVANT_2008)
+_connu(["impot_revenu_creances", "autres_revenus_du_capital_brut"], ["direct", "inversion"], AVANT_2008)
 # (2) Entrées absentes du modèle seul (variables apportées par openfisca-ceq-afrique-ouest, ou non définies) :
 #     VariableNotFoundError pour revenu_foncier_brut (mode direct), autres_revenus_du_capital (inversion),
 #     autres_revenus_du_capital_brut (direct), revenu_non_salarie (inversion), tva (tous modes).
