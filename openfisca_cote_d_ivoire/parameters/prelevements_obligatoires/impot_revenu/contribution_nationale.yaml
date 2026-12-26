@@ -16,7 +16,7 @@ documentation: |
   - Avant 1979 : barème de janvier 1978 (Banque mondiale, rapport 3113), composante progressive
     mensuelle de l'ITS : 0 % jusqu'à 30 000 F, 1,5 % jusqu'à 100 000 F, 5 % jusqu'à 150 000 F,
     10 % au-delà (la source écrit les tranches 30 000-100 000 et 101 000-150 000). Appliqué par
-    défaut depuis 1950 (clé attestee_le) : le barème antérieur à 1978 n'est pas sourcé, et la CN
+    défaut depuis 1950 (note attestee_le de metadata.notes) : le barème antérieur à 1978 n'est pas sourcé, et la CN
     n'existe que depuis 1962 (non traduit dans le paramètre).
   Assiette : 80 % du brut (paramètre abattement), attestée seulement à partir de 1992 et appliquée
   telle quelle avant, faute de source (les résumés de 1978-1986 ne précisent pas l'assiette).
@@ -24,7 +24,9 @@ documentation: |
   que l'ITS), « temporaire jusqu'au 31/12/1983 » dans les résumés FMI de 1983 à 1986, écartée en
   1990, présente en 1992 et 1995 ; ses dates de vigueur ne sont pas établies.
 metadata:
-  attestee_le: '1978-01-01'
+  notes:
+    1950-01-01:
+    - 'attestee_le: 1978-01-01 (valeur attestée en vigueur à cette date ; date d''effet non établie, appliquée par défaut depuis 1950-01-01)'
   threshold_unit: currency
   rate_unit: /1
   reference:

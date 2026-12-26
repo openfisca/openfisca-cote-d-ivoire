@@ -1,5 +1,18 @@
 # Changelog
 
+### 2.4.3
+
+* Amélioration technique (métadonnées des paramètres).
+* Zones impactées : 34 fichiers de `openfisca_cote_d_ivoire/parameters/` (droits d'enregistrement, impôt foncier,
+  impôt sur le revenu, droits d'accises, prélèvements communautaires, TVA, prélèvements sociaux).
+* Détails : (1) 14 `metadata.attestee_le` (refusées par openfisca-json-model) qui attestent la première valeur,
+  appliquée par défaut depuis 1950, passées en `metadata.notes` sous cette première date
+  (`attestee_le: <date> (…)`), forme lue par le socle des guides ; l'explorateur de paramètres se construit.
+  (2) 20 références non datées de paramètres à une seule date de valeur indexées par cette date
+  (`ppg-explorer fix --tier B --conventional-date 2008-01-01`), après un sondage de 23 cas contre les textes ;
+  14 propositions écartées (dates conventionnelles, d'adoption ou de publication, références décrivant un état
+  antérieur, ou loi non lue). Aucune valeur ni formule touchée.
+
 ### 2.4.2
 
 * Amélioration technique (métadonnées des paramètres).
