@@ -1,5 +1,14 @@
 # Changelog
 
+### 2.4.9
+
+* Correction d'un crash (métadonnées de paramètres).
+* Zones impactées : `parameters/prelevements_obligatoires/impot_foncier/{ipf_productif_personnes_physiques,irf_entreprises,irf_personnes_physiques}.yaml`,
+  `parameters/prelevements_obligatoires/impot_revenu/{abattement,abattement_igr,creances}.yaml`, `tests/test_metadata_references.py` (nouveau).
+* Détails : onze références non citées contenaient « : » (deux-points puis espace) ; YAML les lisait comme un dictionnaire
+  {début: suite}, et la construction de l'explorateur de paramètres (json-model) échouait. Elles sont mises entre guillemets,
+  texte inchangé. Un test vérifie que toute entrée de `reference` ou `notes` est une chaîne ou un objet title/href/note.
+
 ### 2.4.8
 
 * Amélioration technique (date et métadonnées d'un paramètre).
