@@ -142,3 +142,108 @@ class salaire_net_a_payer(Variable):
             - person('impot_traitements_salaires', period)
             - person('contribution_nationale', period)
             )
+
+
+class chiffre_affaires(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    default_value = 0
+    label = "Chiffre d'affaires annuel TTC de l'activité non salariée (entrée)"
+
+
+class adherent_cga(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    default_value = False
+    label = "Adhérent d'un centre de gestion agréé (CGA)"
+
+
+class activite_commerciale(Variable):
+    value_type = bool
+    entity = Person
+    definition_period = YEAR
+    default_value = False
+    label = "Activité de commerce ou de négoce (sinon : autres activités)"
+
+
+class impot_synthetique(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Impôt synthétique des petits contribuables (CGI art. 75-80), jusqu'en 2020"
+    reference = "CGI (édition postérieure à 2007), art. 77 et 80, copie eregulations - https://cotedivoire.eregulations.org/media/Art.%2077-82%20CGI.pdf"
+
+    def formula_2000_01_01(person, period, parameters):
+        # Champ : CA de 5 000 001 à 50 000 000 F (le barème donne 0 en dehors). Forfait x coefficient,
+        # réduit de moitié pour un adhérent de CGA. Minimum de perception, exclusions, établissements
+        # multiples et part des collectivités : non modélisés.
+        p = parameters(period).prelevements_obligatoires.petits_contribuables
+        ca = person('chiffre_affaires', period)
+        forfait = p.impot_synthetique_forfait.calc(ca)
+        coefficient = p.impot_synthetique_coefficient.calc(ca)
+        cga = person('adherent_cga', period)
+        return forfait * coefficient * where(cga, p.impot_synthetique_reduction_cga, 1)
+
+    def formula_2021_01_01(person, period):
+        # Remplacé par le régime de l'entreprenant (annexe fiscale 2021, art. 33).
+        return person.empty_array()
+
+
+class taxe_communale_entreprenant(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Taxe communale de l'entreprenant (TCE), à partir de 2021 (CA jusqu'à 5 millions)"
+    reference = "Annexe fiscale à la loi n° 2020-972 du 23 décembre 2020, art. 33 (source secondaire : DGI, synoptique 2022, p. 107-109)"
+
+    def formula_2021_01_01(person, period, parameters):
+        p = parameters(period).prelevements_obligatoires.petits_contribuables
+        ca = person('chiffre_affaires', period)
+        taux = where(person('activite_commerciale', period), p.tce_taux_commerce, p.tce_taux_autres)
+        return where((ca > 0) * (ca <= p.tce_plafond), ca * taux, 0)
+
+
+class taxe_etat_entreprenant(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Taxe d'État de l'entreprenant (TEE), à partir de 2021 (CA de 5 000 001 à 50 000 000 F)"
+    reference = "Annexe fiscale à la loi n° 2020-972 du 23 décembre 2020, art. 33 ; CGI art. 72-84 (source secondaire : DGI, synoptique 2022, p. 107-109)"
+
+    def formula_2021_01_01(person, period, parameters):
+        p = parameters(period).prelevements_obligatoires.petits_contribuables
+        ca = person('chiffre_affaires', period)
+        taux = where(person('activite_commerciale', period), p.tee_taux_commerce, p.tee_taux_autres)
+        taux = taux * where(person('adherent_cga', period), p.tee_reduction_cga, 1)
+        return where((ca > p.tce_plafond) * (ca <= p.tee_plafond), ca * taux, 0)
+
+
+class impot_microentreprises(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Impôt des microentreprises (IME), à partir de 2021 (CA de 50 000 001 à 200 000 000 F)"
+    reference = "CGI art. 71 bis ; annexe fiscale à la loi n° 2021-899 du 21 décembre 2021, art. 1 - https://budget.gouv.ci/doc/loi/An2022.pdf"
+
+    def formula_2021_01_01(person, period, parameters):
+        p = parameters(period).prelevements_obligatoires.petits_contribuables
+        ca = person('chiffre_affaires', period)
+        taux = where(person('adherent_cga', period), p.ime_taux_cga, p.ime_taux)
+        return where((ca > p.tee_plafond) * (ca <= p.ime_plafond), ca * taux, 0)
+
+
+class impot_petits_contribuables(Variable):
+    value_type = float
+    entity = Person
+    definition_period = YEAR
+    label = "Imposition forfaitaire des petits contribuables non salariés (somme des régimes)"
+
+    def formula(person, period):
+        return (
+            person('impot_synthetique', period)
+            + person('taxe_communale_entreprenant', period)
+            + person('taxe_etat_entreprenant', period)
+            + person('impot_microentreprises', period)
+            )

@@ -1,0 +1,15 @@
+description: Impôt synthétique, facteur appliqué à la cotisation des adhérents d'un centre de gestion agréé (réduite de moitié)
+metadata:
+  unit: /1
+  reference:
+    2002-01-01:
+      - "Code général des impôts (édition postérieure à 2007), livre I, art. 80 (loi n° 2001-338, annexe fiscale, art. 34), copie eregulations, p. 1-2 - https://cotedivoire.eregulations.org/media/Art.%2077-82%20CGI.pdf"
+  notes:
+    2000-01-01:
+      - "Facteur 1 (aucune réduction) avant la loi n° 2001-338 du 14 juin 2001, qui institue la réduction de moitié (CGI art. 80)."
+    2002-01-01:
+      - "Date d'effet non lue : la loi n° 2001-338 est citée par le CGI ; 2002-01-01 (premier exercice après son vote) est une date déduite, non lue sur le texte."
+      - "attestee_le: 2018-01-01 (réduction de moitié lue dans le CGI postérieur à 2007 et le dépliant DGI ; texte de la loi non lu)"
+values:
+  2000-01-01: 1
+  2002-01-01: 0.5

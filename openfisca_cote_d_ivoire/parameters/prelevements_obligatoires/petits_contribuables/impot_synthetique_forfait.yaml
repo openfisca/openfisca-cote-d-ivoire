@@ -1,0 +1,236 @@
+description: Impôt synthétique, forfait annuel par tranche de chiffre d'affaires annuel TTC (de X 000 001 à Y 000 000 F) ; néant jusqu'à 5 millions, régime réel au-delà de 50 millions
+metadata:
+  type: single_amount
+  threshold_unit: currency
+  amount_unit: currency
+  reference:
+    2000-01-01:
+      - "Code général des impôts (édition postérieure à 2007), livre I, art. 77 et 80, copie eregulations, p. 1-2 (tarif de l'art. 77 ; renvoi à l'ordonnance n° 2000-252 du 28 mars 2000, annexe fiscale, art. 19-5°) - https://cotedivoire.eregulations.org/media/Art.%2077-82%20CGI.pdf"
+      - "Ministère du Budget, DGI, dépliant « Impôt synthétique » (postérieur au SYSCOHADA révisé, 2018), concordance - https://www.dgi.gouv.ci/assets/documents/depliants/depliant_impot_synthetique.pdf"
+  notes:
+    2000-01-01:
+      - "Date d'effet exacte non lue : 2000-01-01 est la date de départ retenue d'après l'ordonnance n° 2000-252 du 28 mars 2000 (annexe fiscale, art. 19-5°), citée par le CGI sous le tableau. Le tarif est en vigueur au moins dans l'édition du CGI postérieure à 2007, jusqu'au 31/12/2020."
+      - "attestee_le: 2018-01-01 (barème identique dans le CGI postérieur à 2007 et dans le dépliant DGI postérieur au SYSCOHADA révisé de 2018 ; valeur 2014 attestée par continuité, annexes fiscales 2014-2016 non lues ; texte de loi du tarif non retrouvé)"
+brackets:
+- threshold:
+    '2000-01-01':
+      value: 0
+  amount:
+    '2000-01-01':
+      value: 0
+- threshold:
+    '2000-01-01':
+      value: 5000001
+  amount:
+    '2000-01-01':
+      value: 491400
+- threshold:
+    '2000-01-01':
+      value: 6000001
+  amount:
+    '2000-01-01':
+      value: 573300
+- threshold:
+    '2000-01-01':
+      value: 7000001
+  amount:
+    '2000-01-01':
+      value: 655200
+- threshold:
+    '2000-01-01':
+      value: 8000001
+  amount:
+    '2000-01-01':
+      value: 737100
+- threshold:
+    '2000-01-01':
+      value: 9000001
+  amount:
+    '2000-01-01':
+      value: 819000
+- threshold:
+    '2000-01-01':
+      value: 10000001
+  amount:
+    '2000-01-01':
+      value: 900000
+- threshold:
+    '2000-01-01':
+      value: 11000001
+  amount:
+    '2000-01-01':
+      value: 982000
+- threshold:
+    '2000-01-01':
+      value: 12000001
+  amount:
+    '2000-01-01':
+      value: 1064000
+- threshold:
+    '2000-01-01':
+      value: 13000001
+  amount:
+    '2000-01-01':
+      value: 1146600
+- threshold:
+    '2000-01-01':
+      value: 14000001
+  amount:
+    '2000-01-01':
+      value: 1228500
+- threshold:
+    '2000-01-01':
+      value: 15000001
+  amount:
+    '2000-01-01':
+      value: 1310000
+- threshold:
+    '2000-01-01':
+      value: 16000001
+  amount:
+    '2000-01-01':
+      value: 1392000
+- threshold:
+    '2000-01-01':
+      value: 17000001
+  amount:
+    '2000-01-01':
+      value: 1474200
+- threshold:
+    '2000-01-01':
+      value: 18000001
+  amount:
+    '2000-01-01':
+      value: 1556100
+- threshold:
+    '2000-01-01':
+      value: 19000001
+  amount:
+    '2000-01-01':
+      value: 1638000
+- threshold:
+    '2000-01-01':
+      value: 20000001
+  amount:
+    '2000-01-01':
+      value: 1719900
+- threshold:
+    '2000-01-01':
+      value: 21000001
+  amount:
+    '2000-01-01':
+      value: 1801800
+- threshold:
+    '2000-01-01':
+      value: 22000001
+  amount:
+    '2000-01-01':
+      value: 1883700
+- threshold:
+    '2000-01-01':
+      value: 23000001
+  amount:
+    '2000-01-01':
+      value: 1965600
+- threshold:
+    '2000-01-01':
+      value: 24000001
+  amount:
+    '2000-01-01':
+      value: 2047500
+- threshold:
+    '2000-01-01':
+      value: 25000001
+  amount:
+    '2000-01-01':
+      value: 2129400
+- threshold:
+    '2000-01-01':
+      value: 26000001
+  amount:
+    '2000-01-01':
+      value: 2211300
+- threshold:
+    '2000-01-01':
+      value: 27000001
+  amount:
+    '2000-01-01':
+      value: 2293200
+- threshold:
+    '2000-01-01':
+      value: 28000001
+  amount:
+    '2000-01-01':
+      value: 2375100
+- threshold:
+    '2000-01-01':
+      value: 29000001
+  amount:
+    '2000-01-01':
+      value: 2457000
+- threshold:
+    '2000-01-01':
+      value: 30000001
+  amount:
+    '2000-01-01':
+      value: 2480000
+- threshold:
+    '2000-01-01':
+      value: 32000001
+  amount:
+    '2000-01-01':
+      value: 2640000
+- threshold:
+    '2000-01-01':
+      value: 34000001
+  amount:
+    '2000-01-01':
+      value: 2800000
+- threshold:
+    '2000-01-01':
+      value: 36000001
+  amount:
+    '2000-01-01':
+      value: 2960000
+- threshold:
+    '2000-01-01':
+      value: 38000001
+  amount:
+    '2000-01-01':
+      value: 3120000
+- threshold:
+    '2000-01-01':
+      value: 40000001
+  amount:
+    '2000-01-01':
+      value: 3280000
+- threshold:
+    '2000-01-01':
+      value: 42000001
+  amount:
+    '2000-01-01':
+      value: 3400000
+- threshold:
+    '2000-01-01':
+      value: 44000001
+  amount:
+    '2000-01-01':
+      value: 3600000
+- threshold:
+    '2000-01-01':
+      value: 46000001
+  amount:
+    '2000-01-01':
+      value: 3760000
+- threshold:
+    '2000-01-01':
+      value: 48000001
+  amount:
+    '2000-01-01':
+      value: 3920000
+- threshold:
+    '2000-01-01':
+      value: 50000001
+  amount:
+    '2000-01-01':
+      value: 0

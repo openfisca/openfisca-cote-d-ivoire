@@ -1,0 +1,32 @@
+description: Impôt synthétique, coefficient appliqué au forfait selon le chiffre d'affaires (0,5 jusqu'à 10 millions ; 0,7 de 10 à 15 millions ; 1 au-delà)
+metadata:
+  type: single_amount
+  threshold_unit: currency
+  amount_unit: /1
+  reference:
+    2000-01-01:
+      - "Code général des impôts (édition postérieure à 2007), livre I, art. 77 et 80, copie eregulations, p. 1-2 (tarif de l'art. 77 ; renvoi à l'ordonnance n° 2000-252 du 28 mars 2000, annexe fiscale, art. 19-5°) - https://cotedivoire.eregulations.org/media/Art.%2077-82%20CGI.pdf"
+      - "Ministère du Budget, DGI, dépliant « Impôt synthétique » (postérieur au SYSCOHADA révisé, 2018), concordance - https://www.dgi.gouv.ci/assets/documents/depliants/depliant_impot_synthetique.pdf"
+  notes:
+    2000-01-01:
+      - "Date d'effet exacte non lue : 2000-01-01 est la date de départ retenue d'après l'ordonnance n° 2000-252 du 28 mars 2000 (annexe fiscale, art. 19-5°), citée par le CGI sous le tableau. Le tarif est en vigueur au moins dans l'édition du CGI postérieure à 2007, jusqu'au 31/12/2020."
+      - "attestee_le: 2018-01-01 (barème identique dans le CGI postérieur à 2007 et dans le dépliant DGI postérieur au SYSCOHADA révisé de 2018 ; valeur 2014 attestée par continuité, annexes fiscales 2014-2016 non lues ; texte de loi du tarif non retrouvé)"
+brackets:
+- threshold:
+    '2000-01-01':
+      value: 0
+  amount:
+    '2000-01-01':
+      value: 0.5
+- threshold:
+    '2000-01-01':
+      value: 10000001
+  amount:
+    '2000-01-01':
+      value: 0.7
+- threshold:
+    '2000-01-01':
+      value: 15000001
+  amount:
+    '2000-01-01':
+      value: 1
