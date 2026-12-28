@@ -1,0 +1,11 @@
+description: Taxe d'État de l'entreprenant, facteur appliqué à la cotisation des adhérents d'un centre de gestion agréé (moitié)
+metadata:
+  unit: /1
+  reference:
+    2021-01-01:
+      - "Annexe fiscale à la loi n° 2020-972 du 23 décembre 2020 portant budget de l'État pour 2021, art. 33 (régime de l'entreprenant, en lieu et place de la taxe forfaitaire des petits commerçants et artisans et de l'impôt synthétique) ; source secondaire : Ministère du Budget, DGI, Impôts et taxes en Côte d'Ivoire (tableau synoptique), édition 2022, p. 107-109 du PDF - https://www.ccge-ci.com/nos-ressources/item/download/8_029539181e06212e20f87a24cd712043"
+  notes:
+    2021-01-01:
+      - "Texte de l'art. 33 de l'annexe fiscale 2021 non lu : valeur d'après le synoptique DGI 2022 (source secondaire), p. 107-109. La DGI date le régime « depuis le 8 janvier 2021 » ; la date d'effet retenue est 2021-01-01 (annexe fiscale du budget 2021)."
+values:
+  2021-01-01: 0.5

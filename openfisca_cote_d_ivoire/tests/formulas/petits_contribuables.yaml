@@ -1,0 +1,65 @@
+# Valeurs attendues tirées des textes (CGI art. 77 et 80 ; annexes fiscales 2021 et 2022), non du code.
+- name: Impôt synthétique 2014, CA 4 M (sous le seuil) -> néant
+  period: 2014
+  input: {chiffre_affaires: 4000000}
+  output: {impot_synthetique: 0, impot_petits_contribuables: 0}
+- name: Impôt synthétique 2014, CA 8,5 M -> 737 100 x 0,5
+  period: 2014
+  input: {chiffre_affaires: 8500000}
+  output: {impot_synthetique: 368550}
+- name: Impôt synthétique 2014, CA 12,5 M -> 1 064 000 x 0,7
+  period: 2014
+  input: {chiffre_affaires: 12500000}
+  output: {impot_synthetique: 744800}
+- name: Impôt synthétique 2014, CA 49 M -> 3 920 000
+  period: 2014
+  input: {chiffre_affaires: 49000000}
+  output: {impot_synthetique: 3920000}
+- name: Impôt synthétique 2014, CA 49 M adhérent CGA -> moitié
+  period: 2014
+  input: {chiffre_affaires: 49000000, adherent_cga: true}
+  output: {impot_synthetique: 1960000}
+- name: Impôt synthétique 2014, CA 60 M (régime réel) -> 0
+  period: 2014
+  input: {chiffre_affaires: 60000000}
+  output: {impot_synthetique: 0}
+- name: Impôt synthétique 2014, bornes de tranche (6 M, 6 000 001, 5 M, 5 000 001, 50 M, au-delà ; float32 impose de ne pas tester ±1 F au-delà de 16 M)
+  period: 2014
+  input: {chiffre_affaires: [6000000, 6000001, 5000000, 5000001, 50000000, 50100000]}
+  output: {impot_synthetique: [245700, 286650, 0, 245700, 3920000, 0]}
+- name: Régime de l'entreprenant, TCE commerce 4 M 2021
+  period: 2021
+  input: {chiffre_affaires: 4000000, activite_commerciale: true}
+  output: {taxe_communale_entreprenant: 80000, impot_synthetique: 0, impot_petits_contribuables: 80000}
+- name: TCE autres activités 4 M 2021 (2,5 %)
+  period: 2021
+  input: {chiffre_affaires: 4000000}
+  output: {taxe_communale_entreprenant: 100000}
+- name: TEE commerce 20 M 2021 (4 %)
+  period: 2021
+  input: {chiffre_affaires: 20000000, activite_commerciale: true}
+  output: {taxe_etat_entreprenant: 800000, taxe_communale_entreprenant: 0, impot_synthetique: 0}
+- name: TEE services 20 M 2021 (5 %)
+  period: 2021
+  input: {chiffre_affaires: 20000000}
+  output: {taxe_etat_entreprenant: 1000000}
+- name: TEE services 20 M adhérent CGA 2021 (moitié)
+  period: 2021
+  input: {chiffre_affaires: 20000000, adherent_cga: true}
+  output: {taxe_etat_entreprenant: 500000}
+- name: IME 100 M 2021 (7 %)
+  period: 2021
+  input: {chiffre_affaires: 100000000}
+  output: {impot_microentreprises: 7000000, taxe_etat_entreprenant: 0}
+- name: IME 100 M 2022 (6 %)
+  period: 2022
+  input: {chiffre_affaires: 100000000}
+  output: {impot_microentreprises: 6000000}
+- name: IME 100 M 2022 adhérent CGA (4 %)
+  period: 2022
+  input: {chiffre_affaires: 100000000, adherent_cga: true}
+  output: {impot_microentreprises: 4000000}
+- name: Au-delà de 200 M (régime réel) 2022
+  period: 2022
+  input: {chiffre_affaires: 250000000}
+  output: {impot_petits_contribuables: 0}

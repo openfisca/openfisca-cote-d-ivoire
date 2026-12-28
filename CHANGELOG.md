@@ -1,5 +1,11 @@
 # Changelog
 
+### 2.5.0
+
+* Nouvelle fonctionnalité : imposition forfaitaire des petits contribuables non salariés formels (impôt synthétique jusqu'en 2020 ; taxes communale et d'État de l'entreprenant et impôt des microentreprises depuis 2021).
+* Zones impactées : `parameters/prelevements_obligatoires/petits_contribuables/` (nouveau), `variables/prelevements_obligatoires/impots_directs.py`, `tests/formulas/petits_contribuables.yaml` (nouveau).
+* Détails : impôt synthétique, CGI art. 75-80 (tarif art. 77, réduction de moitié des adhérents de centre de gestion agréé art. 80), barème dès 2000 (ordonnance n° 2000-252 ; date d'effet exacte non lue) ; régime de l'entreprenant (annexe fiscale à la loi n° 2020-972, art. 33, source secondaire DGI 2022) dès 2021 ; IME (CGI art. 71 bis) : 7 % en 2021, 6 % dès 2022 (annexe fiscale à la loi n° 2021-899, art. 1). Variables d'entrée `chiffre_affaires`, `adherent_cga`, `activite_commerciale` ; sorties `impot_synthetique`, `taxe_communale_entreprenant`, `taxe_etat_entreprenant`, `impot_microentreprises`, `impot_petits_contribuables`. Non branchées sur les agrégats du ménage.
+
 ### 2.4.9
 
 * Correction d'un crash (métadonnées de paramètres).
